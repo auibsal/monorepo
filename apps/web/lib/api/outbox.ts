@@ -995,7 +995,7 @@ const PAPER_TEST_LINE = {
 } as const;
 
 const DAY_MS = 86_400_000;
-const SECRETARY = "secretary@auibsal.org";
+const SECRETARY = `secretary@${project.domain}`;
 
 /** Next Monday (Baghdad's calendar day), as yyyy-mm-dd, from a Wednesday. */
 const nextMonday = (now: Date) => {

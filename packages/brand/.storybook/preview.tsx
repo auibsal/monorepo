@@ -1,8 +1,14 @@
 import { DesignSystemProvider } from "@repo/brand";
+import { brand } from "@repo/config";
 import { withThemeByDataAttribute } from "@storybook/addon-themes";
 import type { Preview } from "@storybook/react";
 
 import "@repo/brand/styles/globals.css";
+
+// The brand the stories wear, as the app's <html> carries it (@repo/config).
+if (typeof document !== "undefined") {
+  document.documentElement.dataset.brand = brand;
+}
 
 /**
  * The design system (SAL-MED-02). Light and dark mode (ink, data-theme="dark")

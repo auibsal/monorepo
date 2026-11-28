@@ -1,3 +1,4 @@
+import { allInBrand, project } from "@repo/config";
 import { z } from "zod";
 import { type Client, currentDate, unwrap } from "./client";
 
@@ -43,7 +44,7 @@ export const certificateCopy: Record<
     society: string;
     titles: Record<CertificateKind, string>;
   }
-> = {
+> = allInBrand({
   ar: {
     body: ({ category, citation, kind }) =>
       kind === "qalam"
@@ -83,7 +84,7 @@ export const certificateCopy: Record<
       qalam: "Certificate of completion, Qalam",
     },
   },
-};
+});
 
 /**
  * A service letter's words (SAL-EXB-01; decisions.md), in the
@@ -109,7 +110,7 @@ export const serviceLetterCopy: Record<
     signerRoleFeminine: string;
     subject: string;
   }
-> = {
+> = allInBrand({
   ar: {
     body: ({ from, hours, name, role, to }) =>
       `خدم ${name} جمعية الفنون والآداب في الجامعة الأمريكية بصفة ${role}، ${to ? `من ${from} إلى ${to}` : `منذ ${from}`}${hours ? `، وقدّم ${hours} ساعة من الخدمة المؤكدة` : ""}.`,
@@ -132,7 +133,7 @@ export const serviceLetterCopy: Record<
     signerRoleFeminine: "Director of Membership",
     subject: "Service letter",
   },
-};
+});
 
 /** The academic year runs from September 1. */
 export const academicYearStart = (on: Date = currentDate()) => {
@@ -245,7 +246,7 @@ export const linkedInUrl = (input: {
     issueMonth: String(issued.getUTCMonth() + 1),
     issueYear: String(issued.getUTCFullYear()),
     name: input.name,
-    organizationName: "AUIB Society of Arts and Letters",
+    organizationName: project.name,
     startTask: "CERTIFICATION_NAME",
   });
   return `https://www.linkedin.com/profile/add?${params.toString()}`;

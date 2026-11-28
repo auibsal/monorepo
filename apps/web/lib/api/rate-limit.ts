@@ -1,3 +1,4 @@
+import { project } from "@repo/config";
 import "server-only";
 
 import { createHash } from "node:crypto";
@@ -129,7 +130,7 @@ export const pageWithinRateLimit = async (
   form: string,
   options: { max?: number; windowSeconds?: number } = {}
 ) => {
-  const request = new Request("https://auibsal.org", {
+  const request = new Request(project.url, {
     headers: await headers(),
   });
   return withinRateLimit(request, form, options);

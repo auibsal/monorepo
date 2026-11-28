@@ -1,3 +1,5 @@
+import { project } from "@repo/config";
+
 /**
  * Minimal RFC 5545 calendar writer: escaping, 75-octet line folding, CRLF
  * line endings and UTC timestamps.
@@ -75,7 +77,7 @@ export const renderCalendar = (
   const lines = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//AUIB Society of Arts and Letters//auibsal.org//EN",
+    `PRODID:-//${project.name}//${project.domain}//EN`,
     "CALSCALE:GREGORIAN",
     "METHOD:PUBLISH",
     `X-WR-CALNAME:${escapeText(name)}`,

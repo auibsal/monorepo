@@ -5,7 +5,12 @@ import { logoFiles } from "./lib/logos";
 import {
   type BrandTokens,
   brandTokensPath,
+  type DtcgNode,
+  flattenDtcg,
+  isalTokensPath,
   renderBrandTokens,
+  renderIsalBrandTokens,
+  renderIsalTokens,
   renderTokens,
   splitColors,
 } from "./scripts/tokens";
@@ -151,7 +156,7 @@ describe("SAL tokens (packages/brand/assets/tokens.json)", () => {
   test("tokens.css files are generated from packages/brand/assets/tokens.json", () => {
     expect(
       readFileSync(join(import.meta.dirname, "styles", "tokens.css"), "utf8")
-    ).toBe(renderTokens(tokens));
+    ).toBe(renderTokens(tokens) + renderIsalTokens(isal));
     expect(
       readFileSync(join(brandTokensPath, "..", "tokens.css"), "utf8")
     ).toBe(renderBrandTokens(tokens));
@@ -221,5 +226,101 @@ describe("AUIB's logo set (packages/brand/assets/logos/auib)", () => {
         file
       ).toBe(true);
     }
+  });
+});
+
+const isal = JSON.parse(readFileSync(isalTokensPath, "utf8")) as DtcgNode;
+const isalTokens = flattenDtcg(isal);
+const isalHex = (path: string) => String(isalTokens.get(path) ?? "");
+
+describe("ISAL-MED-02 tokens (packages/brand/assets/isal/tokens.json)", () => {
+  test("every token is W3C Design Tokens: a $value under a group with a $type", () => {
+    const untyped: string[] = [];
+    const walk = (node: DtcgNode, path: string[], type?: string) => {
+      const own = node.$type ?? type;
+      if ("$value" in node) {
+        if (!own) {
+          untyped.push(path.join("."));
+        }
+        return;
+      }
+      for (const [key, child] of Object.entries(node)) {
+        if (!key.startsWith("$") && child && typeof child === "object") {
+          walk(child as DtcgNode, [...path, key], own);
+        }
+      }
+    };
+    walk(isal, []);
+    expect(untyped).toEqual([]);
+  });
+
+  test("every brand color is a USWDS grade scale, 5 to 90, with its brand value on it", () => {
+    const brandValues: Record<string, [string, string]> = {
+      clay: ["50", "#A65A33"],
+      crimson: ["60", "#9C213E"],
+      green: ["60", "#2F6B45"],
+      lapis: ["70", "#1D3C78"],
+      ochre: ["60", "#8A6420"],
+      plum: ["70", "#6B3A5E"],
+      teal: ["60", "#1F6F6B"],
+    };
+    for (const [name, [grade, value]] of Object.entries(brandValues)) {
+      for (const step of ["5", "10", "20", "30", "40", "50", "60", "70", "80", "90"]) {
+        expect(isalHex(`color.${name}.${step}`), `${name}-${step}`).toMatch(
+          /^#[0-9A-F]{6}$/u
+        );
+      }
+      expect(isalHex(`color.${name}.${grade}`)).toBe(value);
+    }
+    expect(isalHex("color.paper")).toBe("#F5F2EE");
+    expect(isalHex("color.stone")).toBe("#E2DDD6");
+    expect(isalHex("color.ash")).toBe("#5C6568");
+    expect(isalHex("color.ink")).toBe("#273236");
+    expect(isalHex("color.dark.page")).toBe("#141A1D");
+    expect(isalHex("color.dark.text")).toBe("#ECE8E1");
+    expect(isalHex("color.dark.secondary")).toBe("#A3ACAF");
+    expect(isalHex("role.dark.accent")).toBe("#B1C9F2");
+  });
+
+  for (const theme of ["light", "dark"] as const) {
+    test(`every text pair passes WCAG 2.2 AA (${theme})`, () => {
+      for (const [fg, bg] of textPairs) {
+        expect(
+          ratio(isalHex(`role.${theme}.${fg}`), isalHex(`role.${theme}.${bg}`)),
+          `${fg} on ${bg}`
+        ).toBeGreaterThanOrEqual(4.5);
+      }
+    });
+  }
+
+  test("white text passes on every committee color, and on ink", () => {
+    for (const ground of [
+      "color.lapis.70",
+      "color.clay.50",
+      "color.crimson.60",
+      "color.teal.60",
+      "color.green.60",
+      "color.ochre.60",
+      "color.plum.70",
+      "color.ink",
+    ]) {
+      expect(ratio("#FFFFFF", isalHex(ground)), ground).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+
+  test("no brand color sits on ink: the dark page's text and links are not brand values", () => {
+    const brandColors = ["lapis.70", "clay.50", "crimson.60", "teal.60", "green.60", "ochre.60", "plum.70"].map(
+      (path) => isalHex(`color.${path}`)
+    );
+    for (const role of ["text", "text-secondary", "accent"]) {
+      expect(brandColors).not.toContain(isalHex(`role.dark.${role}`));
+    }
+    expect(isalHex("role.dark.footer")).toBe(isalHex("color.ink"));
+  });
+
+  test("the assets' tokens.css is generated from the DTCG file", () => {
+    expect(
+      readFileSync(join(isalTokensPath, "..", "tokens.css"), "utf8")
+    ).toBe(renderIsalBrandTokens(isal));
   });
 });

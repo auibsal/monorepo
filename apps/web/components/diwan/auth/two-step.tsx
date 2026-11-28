@@ -1,5 +1,6 @@
 "use client";
 
+import { project } from "@repo/config";
 import { Button } from "@repo/brand/components/ui/button";
 import { Input } from "@repo/brand/components/ui/input";
 import { Label } from "@repo/brand/components/ui/label";
@@ -120,7 +121,7 @@ const useSetup = () => {
       }
       const result = await supabase.auth.mfa.enroll({
         factorType: "totp",
-        friendlyName: "SAL",
+        friendlyName: project.shortName,
       });
       if (result.error) {
         throw result.error;

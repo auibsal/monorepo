@@ -1,5 +1,6 @@
 "use client";
 
+import { brand } from "@repo/config";
 import { Button } from "@repo/brand/components/ui/button";
 import { fonts } from "@repo/brand/lib/fonts";
 import { getDirection } from "@repo/internationalization/config";
@@ -48,7 +49,12 @@ const GlobalError = ({ error, reset }: GlobalErrorProperties) => {
   }, [error]);
 
   return (
-    <html className={fonts} dir={getDirection(locale)} lang={locale}>
+    <html
+      className={fonts}
+      data-brand={brand}
+      dir={getDirection(locale)}
+      lang={locale}
+    >
       <body className="flex min-h-svh flex-col items-center justify-center gap-4 p-6 text-center">
         {t ? (
           <>

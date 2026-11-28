@@ -1,5 +1,6 @@
 "use client";
 
+import { code, project } from "@repo/config";
 import { Letter } from "@repo/brand/components/sal/letter";
 import { Button } from "@repo/brand/components/ui/button";
 import { Input } from "@repo/brand/components/ui/input";
@@ -155,9 +156,9 @@ const LetterWriter = () => {
       </div>
       <div dir={ar ? "rtl" : "ltr"} lang={lang}>
         <Letter
-          code={`SAL-EXB-01 · F-${form.slice(1)}`}
+          code={`${code("EXB-01")} · F-${form.slice(1)}`}
           date={formatPlainDate(new Date(), lang)}
-          foot="hello@auibsal.org · auibsal.org"
+          foot={`${project.supportEmail} · ${project.domain}`}
           greeting={greeting}
           locale={lang}
           recipient={recipient.split("\n").filter((line) => line.trim())}

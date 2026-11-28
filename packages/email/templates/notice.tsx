@@ -12,6 +12,7 @@ import {
   Section,
   Text,
 } from "@react-email/components";
+import { allInBrand, project } from "@repo/config";
 import { siteUrl } from "@repo/internationalization";
 import { dirOf } from "@repo/internationalization/config";
 
@@ -97,17 +98,17 @@ const IN_BROWSER = {
   en: "View in your browser",
 };
 
-const NAME = {
+const NAME = allInBrand({
   ar: "جمعية الفنون والآداب",
   en: "AUIB Society of Arts and Letters",
-};
+});
 
 /**
  * The foot of every email: who sent it, the sustainability line and the
  * Society's postal address (decisions §6, Email: bulk mail carries it, as
  * CAN-SPAM asks; every email carries the same foot).
  */
-const FOOTER = {
+const FOOTER = allInBrand({
   ar: {
     address:
       "جمعية الفنون والآداب في الجامعة الأمريكية، بعناية مكتب شؤون الطلبة، الجامعة الأمريكية في بغداد، طريق المطار، بغداد، العراق.",
@@ -120,7 +121,7 @@ const FOOTER = {
     paperless: "Paperless by default. Printed with purpose.",
     sent: "Sent by the website of the AUIB Society of Arts and Letters, auibsal.org.",
   },
-};
+});
 
 /** The slogan links to the Sustainability page (decisions.md, Sustainability). */
 const sustainability = (lang: "ar" | "en") =>
@@ -134,7 +135,11 @@ const footerText = (lang: "ar" | "en") =>
  * every screen reader in plain-text mode read this one, and spam filters
  * trust a message more when both parts say the same.
  */
-export const noticeText = ({
+export const noticeText = (
+  props: Pick<NoticeProps, "blocks" | "browser" | "footer">
+) => noticeTextOf(allInBrand(props));
+
+const noticeTextOf = ({
   blocks,
   browser,
   footer = [],
@@ -303,7 +308,9 @@ const Block = ({ block }: { block: NoticeBlock }) => {
  * letter's signature), no tracking,
  * no exclamation marks.
  */
-export const Notice = ({
+export const Notice = (props: NoticeProps) => NoticeOf(allInBrand(props));
+
+const NoticeOf = ({
   blocks,
   browser,
   footer = [],
@@ -405,7 +412,7 @@ Notice.PreviewProps = {
   blocks: [
     {
       action: {
-        href: "https://auibsal.org/account",
+        href: `${project.url}/account`,
         label: "Open Membership",
       },
       heading: "You're booked for the reading",

@@ -1,3 +1,4 @@
+import { project } from "@repo/config";
 import { problem } from "@/lib/api/problem";
 import { withinRateLimit } from "@/lib/api/rate-limit";
 
@@ -26,7 +27,7 @@ export const GET = async (request: Request): Promise<Response> => {
   const upstream = await fetch(
     `https://api.pwnedpasswords.com/range/${prefix}`,
     {
-      headers: { "Add-Padding": "true", "User-Agent": "auibsal.org" },
+      headers: { "Add-Padding": "true", "User-Agent": project.domain },
       next: { revalidate: 86_400 },
     }
   ).catch(() => null);

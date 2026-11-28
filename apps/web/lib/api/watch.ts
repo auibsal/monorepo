@@ -1,3 +1,4 @@
+import { project } from "@repo/config";
 import "server-only";
 
 import { connect } from "node:tls";
@@ -6,7 +7,7 @@ import { diwanUrl } from "@repo/internationalization";
 import { baghdadDate, baghdadHour } from "./bot/posts";
 import { staffAlert } from "./bot/upkeep";
 
-const DOMAIN = "auibsal.org";
+const DOMAIN = project.domain;
 const DAY_MS = 864e5;
 /** Alert this many days before the domain or certificate runs out. */
 const WARN_DAYS = 30;

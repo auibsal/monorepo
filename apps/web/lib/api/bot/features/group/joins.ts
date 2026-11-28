@@ -1,3 +1,4 @@
+import { project } from "@repo/config";
 import type { Api } from "grammy";
 import { Composer, GrammyError, InlineKeyboard } from "grammy";
 import type { BotContext } from "../../context";
@@ -89,7 +90,7 @@ joins.on("chat_join_request", async (ctx) => {
   );
   const lang = langOf(person.language_code);
   const t = copy[lang];
-  const title = request.chat.title ?? "SAL";
+  const title = request.chat.title ?? project.shortName;
   let note = me ? t.joinMembersOnly(title) : t.joinWaiting(title);
   if (group.audience === "staff") {
     note = me ? t.joinStaffOnly(title) : t.joinStaffWaiting(title);

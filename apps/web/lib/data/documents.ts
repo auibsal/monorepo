@@ -1,3 +1,4 @@
+import { codeSuffix } from "@repo/config";
 import { type Client, unwrap } from "./client";
 import { sanitizeRichText, toPlainText } from "./sanitize";
 
@@ -75,14 +76,14 @@ export const allDocuments = async (client: Client) =>
 
 /** The website's policies (decisions.md): the Privacy Notice, the
  * Terms of Use and the Accessibility Statement. */
-const WEBSITE_POLICIES = new Set(["SAL-GOV-04", "SAL-GOV-05", "SAL-GOV-06"]);
+const WEBSITE_POLICIES = new Set(["GOV-04", "GOV-05", "GOV-06"]);
 
 /**
  * The Library keeps two shelves (decisions.md): the Society's own
  * documents, and the website's policies (SAL-GOV-04 to 06).
  */
 export const isWebsitePolicy = (doc: Pick<SalDocument, "code">) =>
-  WEBSITE_POLICIES.has(doc.code);
+  WEBSITE_POLICIES.has(codeSuffix(doc.code));
 
 /**
  * Who a document is for (decisions.md, the Library: everyone, members,
@@ -158,13 +159,13 @@ export interface DocumentRef {
   title: string;
 }
 
-const CODE = /SAL-[A-Z]{3}-\d{2}/u;
-const CODES = /SAL-[A-Z]{3}-\d{2}/gu;
+const CODE = /I?SAL-[A-Z]{3}-\d{2}/u;
+const CODES = /I?SAL-[A-Z]{3}-\d{2}/gu;
 const OPENING_PARAGRAPH = /^\s*<p>([\s\S]*?)<\/p>/u;
 // The lines a Notion page opens with for its editors: the other edition's
 // page, and the code, version and owner (the Library shows its own).
 const EDITORS_LINE =
-  /^(?:English edition|Arabic edition|النسخة العربية|النسخة الإنجليزية)\s*:|^SAL-[A-Z]{3}-\d{2}\s*·/u;
+  /^(?:English edition|Arabic edition|النسخة العربية|النسخة الإنجليزية)\s*:|^I?SAL-[A-Z]{3}-\d{2}\s*·/u;
 const NOTION_LINK =
   /(\s*)<a\b[^>]*href="https:\/\/(?:app\.|www\.)?notion\.(?:so|com|site)[^"]*"[^>]*>([\s\S]*?)<\/a>/gu;
 const TAG = /(<[^>]+>)/u;

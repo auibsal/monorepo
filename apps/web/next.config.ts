@@ -1,3 +1,4 @@
+import { brand } from "@repo/config";
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 import { env } from "@/env";
@@ -21,6 +22,16 @@ let nextConfig: NextConfig = {
   // Pages are prerendered around what each request needs; published
   // reads stay cached by tag and are refreshed on publish (lib/supabase.ts).
   cacheComponents: true,
+  // One brand's faces per build (@repo/config, `brand`): the brand package's
+  // fonts module is the brand's own file, so the other brand's are never loaded.
+  turbopack: {
+    resolveAlias: {
+      "@repo/brand/lib/fonts":
+        brand === "isal"
+          ? "@repo/brand/lib/fonts-isal"
+          : "@repo/brand/lib/fonts-sal",
+    },
+  },
   headers: async () => [
     // The API routes answer with JSON, CSV or a calendar (audit E5): the
     // sniffing headers the pages get, and never framed or indexed (HSTS is

@@ -1,3 +1,4 @@
+import { inBrand } from "@repo/config";
 import { createAdminClient } from "@repo/database/admin";
 import { memberFeed } from "@/lib/api/calendar";
 import { icsResponse, renderCalendar } from "@/lib/api/ics";
@@ -21,9 +22,10 @@ export const GET = async (
     return problem(404, "not_found");
   }
 
-  const name =
+  const name = inBrand(
     feed.locale === "ar"
       ? "جمعية الفنون والآداب"
-      : "SAL · AUIB Society of Arts and Letters";
+      : "SAL · AUIB Society of Arts and Letters"
+  );
   return icsResponse(renderCalendar(name, feed.events), "sal.ics");
 };

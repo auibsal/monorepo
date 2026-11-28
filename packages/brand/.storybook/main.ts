@@ -1,5 +1,6 @@
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
+import { brand } from "@repo/config";
 import type { StorybookConfig } from "@storybook/nextjs";
 
 const require = createRequire(import.meta.url);
@@ -41,6 +42,20 @@ const config: StorybookConfig = {
       to: "/auth-templates",
     },
   ],
+  // The brand's faces, as the app picks them (apps/web/next.config.ts).
+  webpackFinal: (webpack) => {
+    webpack.resolve ??= {};
+    webpack.resolve.alias = {
+      ...webpack.resolve.alias,
+      "@repo/brand/lib/fonts": join(
+        import.meta.dirname,
+        "..",
+        "lib",
+        brand === "isal" ? "fonts-isal.ts" : "fonts-sal.ts"
+      ),
+    };
+    return webpack;
+  },
   stories: [
     "../stories/**/*.mdx",
     "../stories/**/*.stories.@(js|jsx|mjs|ts|tsx)",

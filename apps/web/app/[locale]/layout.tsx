@@ -1,3 +1,4 @@
+import { brand } from "@repo/config";
 import "./styles.css";
 import { DesignSystemProvider } from "@repo/brand";
 import { fonts } from "@repo/brand/lib/fonts";
@@ -47,7 +48,13 @@ const LocaleLayout = async ({ children, params }: LocaleLayoutProperties) => {
 
   return (
     // The theme script sets data-theme on <html> before React hydrates.
-    <html className={fonts} dir={dir} lang={locale} suppressHydrationWarning>
+    <html
+      className={fonts}
+      data-brand={brand}
+      dir={dir}
+      lang={locale}
+      suppressHydrationWarning
+    >
       <head>
         <script
           // biome-ignore lint/security/noDangerouslySetInnerHtml: our own constant script, no input

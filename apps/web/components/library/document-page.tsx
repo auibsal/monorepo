@@ -1,3 +1,4 @@
+import { codeSuffix } from "@repo/config";
 import { DocumentHeader } from "@repo/brand/components/sal/document-header";
 import { type Locale, localizedPath } from "@repo/internationalization";
 import { dirOf } from "@repo/internationalization/config";
@@ -63,8 +64,8 @@ export const seatName = (owner: string, locale: string) =>
     : owner.replace("General Secretary", "Secretary");
 
 /** GOV-04 to GOV-06 took effect with the site (decisions §13). */
-const SITE_POLICIES = new Set(["SAL-GOV-04", "SAL-GOV-05", "SAL-GOV-06"]);
-const FOUNDING = new Set(["SAL-GOV-01", "SAL-GOV-02"]);
+const SITE_POLICIES = new Set(["GOV-04", "GOV-05", "GOV-06"]);
+const FOUNDING = new Set(["GOV-01", "GOV-02"]);
 const SITE_LAUNCH = "2026-11-08";
 
 type Doc = NonNullable<Awaited<ReturnType<typeof load>>>;
@@ -86,15 +87,15 @@ const DocumentLine = async ({ doc, locale }: { doc: Doc; locale: Locale }) => {
       date: formatPlainDate(doc.adopted_on, locale),
       version,
     });
-  } else if (SITE_POLICIES.has(doc.code)) {
+  } else if (SITE_POLICIES.has(codeSuffix(doc.code))) {
     status = t("effective", {
       date: formatPlainDate(SITE_LAUNCH, locale),
       version,
     });
-  } else if (doc.code === "SAL-GOV-07") {
+  } else if (codeSuffix(doc.code) === "GOV-07") {
     // decisions.md, Documents: GOV-07 takes effect the day it is published.
     status = t("onPublication", { version });
-  } else if (FOUNDING.has(doc.code)) {
+  } else if (FOUNDING.has(codeSuffix(doc.code))) {
     status = t("proposedFounding", { version });
   } else {
     status = t("proposedCouncil", { version });

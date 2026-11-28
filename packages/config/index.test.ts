@@ -23,4 +23,11 @@ describe("project config", () => {
     expect(project.supportEmail).toBe("hello@auibsal.org");
     expect(project.repoUrl).toBe("https://github.com/auibsal/monorepo");
   });
+
+  test("builds every address from the one domain", () => {
+    for (const address of Object.values(project.mailboxes)) {
+      expect(address.endsWith(`@${project.domain}`)).toBe(true);
+    }
+    expect(project.url).toBe(`https://${project.domain}`);
+  });
 });

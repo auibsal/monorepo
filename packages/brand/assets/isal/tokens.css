@@ -1,0 +1,214 @@
+/* Iraqi Society of Arts and Letters, ISAL-MED-02: design tokens. Generated from tokens.json (W3C Design Tokens) by packages/brand/scripts/tokens.ts; edit that file, not this one. */
+@import url('https://fonts.googleapis.com/css2?family=Kufam:wght@400;500;700&family=Scheherazade+New:wght@400;700&family=Ubuntu+Mono&family=Mrs+Saint+Delafield&family=Noto+Nastaliq+Urdu&display=swap');
+:root, [data-theme="light"] {
+  --lapis-5: #EBF3FF;
+  --lapis-10: #D9E6FF;
+  --lapis-20: #B1C9F2;
+  --lapis-30: #91ABD9;
+  --lapis-40: #7490C1;
+  --lapis-50: #5876AB;
+  --lapis-60: #3F5D96;
+  --lapis-70: #1D3C78;
+  --lapis-80: #112E65;
+  --lapis-90: #011646;
+  --clay-5: #FEF0E9;
+  --clay-10: #FEDFD0;
+  --clay-20: #F9BA9C;
+  --clay-30: #DD9A79;
+  --clay-40: #C57D5B;
+  --clay-50: #A65A33;
+  --clay-60: #914B26;
+  --clay-70: #713411;
+  --clay-80: #562000;
+  --clay-90: #310F00;
+  --crimson-5: #FFEEF0;
+  --crimson-10: #FEDEE0;
+  --crimson-20: #FDB4BB;
+  --crimson-30: #EE8E99;
+  --crimson-40: #D7707D;
+  --crimson-50: #BF5262;
+  --crimson-60: #9C213E;
+  --crimson-70: #891332;
+  --crimson-80: #660522;
+  --crimson-90: #3B0110;
+  --teal-5: #D0FBF7;
+  --teal-10: #C1EEEB;
+  --teal-20: #9FD1CE;
+  --teal-30: #7BB4B0;
+  --teal-40: #5B9995;
+  --teal-50: #3A807C;
+  --teal-60: #1F6F6B;
+  --teal-70: #064F4B;
+  --teal-80: #033735;
+  --teal-90: #011D1C;
+  --green-5: #D7FBE1;
+  --green-10: #C9EED3;
+  --green-20: #A8D1B4;
+  --green-30: #86B494;
+  --green-40: #689A78;
+  --green-50: #4A805C;
+  --green-60: #2F6B45;
+  --green-70: #184F2E;
+  --green-80: #03381C;
+  --green-90: #011E0C;
+  --ochre-5: #FFF0DB;
+  --ochre-10: #FDE1B8;
+  --ochre-20: #E2C395;
+  --ochre-30: #C5A571;
+  --ochre-40: #AD8951;
+  --ochre-50: #956F30;
+  --ochre-60: #8A6420;
+  --ochre-70: #5D3F04;
+  --ochre-80: #422C03;
+  --ochre-90: #251700;
+  --plum-5: #FFEDF9;
+  --plum-10: #FDDCF3;
+  --plum-20: #E2BED7;
+  --plum-30: #C69EB9;
+  --plum-40: #AD82A0;
+  --plum-50: #956788;
+  --plum-60: #7F4F71;
+  --plum-70: #6B3A5E;
+  --plum-80: #4B2241;
+  --plum-90: #2F0B27;
+  --gray-5: #F5F2EE;
+  --gray-10: #E2DDD6;
+  --gray-20: #CAC8C2;
+  --gray-30: #A9AAA8;
+  --gray-40: #8C908F;
+  --gray-50: #6F7678;
+  --gray-60: #5C6568;
+  --gray-70: #3D474A;
+  --gray-80: #273236;
+  --gray-90: #141B1D;
+  --white: #FFFFFF;
+  --state-info: #00BDE3;
+  --state-success: #00A91C;
+  --state-warning: #FFBE2E;
+  --state-error: #D54309;
+  --state-emergency: #9C3D10;
+  --dark-page: #141A1D;
+  --dark-reading: #1C2427;
+  --dark-line: #33403F;
+  --dark-text: #ECE8E1;
+  --dark-secondary: #A3ACAF;
+  --paper: #F5F2EE;
+  --stone: #E2DDD6;
+  --ash: #5C6568;
+  --ink: #273236;
+  --uswds-primary-lightest: #EBF3FF;
+  --uswds-primary-lighter: #D9E6FF;
+  --uswds-primary-light: #91ABD9;
+  --uswds-primary: #1D3C78;
+  --uswds-primary-dark: #112E65;
+  --uswds-primary-darker: #011646;
+  --uswds-accent-clay: #A65A33;
+  --uswds-accent-crimson: #9C213E;
+  --uswds-accent-teal: #1F6F6B;
+  --uswds-accent-green: #2F6B45;
+  --uswds-accent-ochre: #8A6420;
+  --uswds-accent-plum: #6B3A5E;
+  --uswds-base-lightest: #FFFFFF;
+  --uswds-base-lighter: #F5F2EE;
+  --uswds-base-light: #E2DDD6;
+  --uswds-base: #5C6568;
+  --uswds-base-dark: #3D474A;
+  --uswds-base-darker: #273236;
+  --uswds-base-darkest: #273236;
+  --uswds-info: #00BDE3;
+  --uswds-success: #00A91C;
+  --uswds-warning: #FFBE2E;
+  --uswds-error: #D54309;
+  --uswds-emergency: #9C3D10;
+  --surface: #FFFFFF;
+  --surface-reading: #F5F2EE;
+  --text: #273236;
+  --text-secondary: #5C6568;
+  --accent: #1D3C78;
+  --on-accent: #FFFFFF;
+  --line: #E2DDD6;
+  --band: #1D3C78;
+  --on-band: #FFFFFF;
+  --footer: #273236;
+  --spacing-units-05: 4px;
+  --spacing-units-1: 8px;
+  --spacing-units-2: 16px;
+  --spacing-units-3: 24px;
+  --spacing-units-4: 32px;
+  --spacing-units-5: 40px;
+  --spacing-units-8: 64px;
+  --spacing-units-10: 80px;
+  --spacing-units-15: 120px;
+  --spacing-print-margin: 79px;
+  --spacing-touch-target: 44px;
+  --spacing-space-1: 4px;
+  --spacing-space-2: 8px;
+  --spacing-space-3: 16px;
+  --spacing-space-4: 24px;
+  --spacing-space-5: 40px;
+  --spacing-space-6: 56px;
+  --spacing-space-7: 88px;
+  --spacing-space-8: 110px;
+  --spacing-space-9: 128px;
+  --spacing-page-margin: 79px;
+  --breakpoint-mobile: 320px;
+  --breakpoint-mobile-lg: 480px;
+  --breakpoint-tablet: 640px;
+  --breakpoint-tablet-lg: 880px;
+  --breakpoint-desktop: 1024px;
+  --breakpoint-desktop-lg: 1200px;
+  --breakpoint-widescreen: 1400px;
+  --radius-radius-none: 0px;
+  --radius-radius-round: 50%;
+  --radius-radius-avatar: 50%;
+  --stroke-hairline: 1px;
+  --stroke-rule-strong: 1px;
+  --duration-quick: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 320ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --font-sans: Kufam, system-ui, sans-serif;
+  --font-read: "Scheherazade New", Kufam, serif;
+  --font-mono: "Ubuntu Mono", ui-monospace, monospace;
+  --font-sign-en: "Mrs Saint Delafield", cursive;
+  --font-sign-ar: "Noto Nastaliq Urdu", serif;
+}
+[data-theme="dark"] {
+  --surface: #141A1D;
+  --surface-reading: #1C2427;
+  --text: #ECE8E1;
+  --text-secondary: #A3ACAF;
+  --accent: #B1C9F2;
+  --on-accent: #273236;
+  --line: #33403F;
+  --band: #1D3C78;
+  --on-band: #FFFFFF;
+  --footer: #273236;
+}
+.display-xl { font-family: Kufam, system-ui, sans-serif; font-size: 120px; font-weight: 400; line-height: 1.05; letter-spacing: 0em; }
+.display { font-family: Kufam, system-ui, sans-serif; font-size: 64px; font-weight: 400; line-height: 1.1; letter-spacing: 0em; }
+.title { font-family: Kufam, system-ui, sans-serif; font-size: 40px; font-weight: 400; line-height: 1.2; letter-spacing: 0em; }
+.heading { font-family: Kufam, system-ui, sans-serif; font-size: 26px; font-weight: 400; line-height: 1.3; letter-spacing: 0em; }
+.lede { font-family: Kufam, system-ui, sans-serif; font-size: 20px; font-weight: 400; line-height: 1.5; letter-spacing: 0em; }
+.body { font-family: Kufam, system-ui, sans-serif; font-size: 17px; font-weight: 400; line-height: 1.6; letter-spacing: 0em; }
+.caption { font-family: Kufam, system-ui, sans-serif; font-size: 16px; font-weight: 400; line-height: 1.45; letter-spacing: 0em; }
+.label { font-family: Kufam, system-ui, sans-serif; font-size: 12px; font-weight: 500; line-height: 1.4; letter-spacing: 0.08em; text-transform: uppercase; }
+.print-cover { font-family: Kufam, system-ui, sans-serif; font-size: 56px; font-weight: 400; line-height: 1.05; letter-spacing: 0em; }
+.print-section { font-family: Kufam, system-ui, sans-serif; font-size: 40px; font-weight: 400; line-height: 1.1; letter-spacing: 0em; }
+.print-heading { font-family: Kufam, system-ui, sans-serif; font-size: 16.67px; font-weight: 400; line-height: 1.3; letter-spacing: 0em; }
+.print-body { font-family: Kufam, system-ui, sans-serif; font-size: 13.33px; font-weight: 400; line-height: 1.55; letter-spacing: 0em; }
+.print-caption { font-family: Kufam, system-ui, sans-serif; font-size: 10.67px; font-weight: 400; line-height: 1.4; letter-spacing: 0em; }
+.print-display { font-family: Kufam, system-ui, sans-serif; font-size: 56px; font-weight: 400; line-height: 1.05; letter-spacing: 0em; }
+.print-lede { font-family: Kufam, system-ui, sans-serif; font-size: 18.67px; font-weight: 400; line-height: 1.35; letter-spacing: 0em; }
+.print-label { font-family: Kufam, system-ui, sans-serif; font-size: 10.4px; font-weight: 500; line-height: 1.3; letter-spacing: 0.08em; text-transform: uppercase; }
+.post-display { font-family: Kufam, system-ui, sans-serif; font-size: 140px; font-weight: 400; line-height: 1; letter-spacing: 0em; }
+.post-lede { font-family: Kufam, system-ui, sans-serif; font-size: 38px; font-weight: 400; line-height: 1.4; letter-spacing: 0em; }
+.post-meta { font-family: Kufam, system-ui, sans-serif; font-size: 28px; font-weight: 500; line-height: 1.4; letter-spacing: 0em; }
+.read-dek { font-family: "Scheherazade New", Kufam, serif; font-size: 24px; font-weight: 400; line-height: 1.5; letter-spacing: 0em; }
+.read-body { font-family: "Scheherazade New", Kufam, serif; font-size: 20px; font-weight: 400; line-height: 1.7; letter-spacing: 0em; }
+.code { font-family: "Ubuntu Mono", ui-monospace, monospace; font-size: 12px; font-weight: 400; line-height: 1.3; letter-spacing: 0em; }
+.signature { font-family: "Mrs Saint Delafield", cursive; font-size: 28px; font-weight: 400; line-height: 1.2; letter-spacing: 0em; }
+.ar-display { font-family: Kufam, system-ui, sans-serif; font-size: 64px; font-weight: 400; line-height: 1.3; letter-spacing: 0em; direction: rtl; }
+.ar-heading { font-family: Kufam, system-ui, sans-serif; font-size: 30px; font-weight: 400; line-height: 1.6; letter-spacing: 0em; direction: rtl; }
+.ar-body { font-family: Kufam, system-ui, sans-serif; font-size: 18.5px; font-weight: 400; line-height: 1.9; letter-spacing: 0em; direction: rtl; }
+.ar-post { font-family: Kufam, system-ui, sans-serif; font-size: 132px; font-weight: 400; line-height: 1.3; letter-spacing: 0em; direction: rtl; }

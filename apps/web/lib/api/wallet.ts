@@ -1,3 +1,4 @@
+import { inBrand } from "@repo/config";
 import "server-only";
 
 import { importPKCS8, SignJWT } from "jose";
@@ -123,7 +124,7 @@ const passFor = (card: WalletCard) => {
   const number = String(card.number).padStart(5, "0");
   return {
     cardTitle: text(
-      ar ? "جمعية الفنون والآداب" : "AUIB Society of Arts and Letters",
+      inBrand(ar ? "جمعية الفنون والآداب" : "AUIB Society of Arts and Letters"),
       card.locale
     ),
     classId: walletClassId(),
