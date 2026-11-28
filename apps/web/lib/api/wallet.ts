@@ -1,3 +1,4 @@
+import { brandIcons } from "@/lib/brand-icons";
 import { inBrand } from "@repo/config";
 import "server-only";
 
@@ -148,7 +149,7 @@ const passFor = (card: WalletCard) => {
         },
       ],
     },
-    logo: { sourceUri: { uri: `${base}/brand/sal-avatar-wallet.png` } },
+    logo: { sourceUri: { uri: `${base}${brandIcons.wallet}` } },
     rotatingBarcode: {
       alternateText: number,
       totpDetails: {

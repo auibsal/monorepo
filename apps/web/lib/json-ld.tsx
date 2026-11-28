@@ -1,3 +1,4 @@
+import { brandIcons } from "@/lib/brand-icons";
 import { project } from "@repo/config";
 import { localizedPath } from "@repo/internationalization";
 
@@ -28,7 +29,7 @@ export const organization = (): Thing => ({
   "@type": "Organization",
   alternateName: [project.shortName, project.nameAr],
   email: project.supportEmail,
-  logo: `${project.url}/brand/sal-avatar.svg`,
+  logo: `${project.url}${brandIcons.svg}`,
   name: project.name,
   parentOrganization: {
     "@type": "CollegeOrUniversity",

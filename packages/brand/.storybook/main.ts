@@ -32,7 +32,16 @@ const config: StorybookConfig = {
   },
   staticDirs: [
     { from: "../assets/logos", to: "/brand" },
-    { from: "../assets/mascot", to: "/mascot" },
+    // Hudhud in the brand's colors: lapis under ISAL-MED-02.
+    {
+      from: brand === "isal" ? "../assets/mascot/isal" : "../assets/mascot",
+      to: "/mascot",
+    },
+    // ISAL-MED-02's pattern and ornament masks, where the site serves them.
+    {
+      from: "../../../apps/web/public/brand/isal/patterns",
+      to: "/brand/isal/patterns",
+    },
     // The design system's own files: tokens, CSS, fonts, icons, the social
     // templates and their PNGs, and the printables, for viewing and download.
     { from: "../assets", to: "/brand-kit" },

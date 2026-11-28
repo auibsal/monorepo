@@ -1,5 +1,6 @@
 import { brand } from "@repo/config";
 import type { NextConfig } from "next";
+import { brandIcons } from "@/lib/brand-icons";
 import createNextIntlPlugin from "next-intl/plugin";
 import { env } from "@/env";
 import { formRedirects } from "@/lib/data/form-paths";
@@ -92,10 +93,14 @@ let nextConfig: NextConfig = {
   // Diwan's routes.
   rewrites: async () => ({
     afterFiles: [],
-    beforeFiles: LANGUAGE_PREFIXES.map((prefix) => ({
-      destination: "/api/design/:path*",
-      source: `${prefix}/diwan/media/design/kit/:path*`,
-    })),
+    beforeFiles: [
+      ...LANGUAGE_PREFIXES.map((prefix) => ({
+        destination: "/api/design/:path*",
+        source: `${prefix}/diwan/media/design/kit/:path*`,
+      })),
+      // Browsers ask for /favicon.ico on their own: the brand's file.
+      { destination: brandIcons.favicon, source: "/favicon.ico" },
+    ],
     fallback: [],
   }),
 };

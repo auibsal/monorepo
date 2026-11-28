@@ -1,3 +1,4 @@
+import { iconMetadata } from "@/lib/brand-icons";
 import { project } from "@repo/config";
 import { routing } from "@repo/internationalization/routing";
 import type { Metadata } from "next";
@@ -38,7 +39,7 @@ export const generateMetadata = async ({
   return {
     // Installable, so phones can show notifications (iPhone needs it).
     appleWebApp: { capable: true, title: society },
-    icons: { apple: "/icons/sal-avatar-180.png" },
+    icons: iconMetadata,
     manifest: "/manifest.webmanifest",
     // Personal pages: keep them out of search engines.
     robots: { follow: false, index: false },

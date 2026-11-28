@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { iconMetadata } from "@/lib/brand-icons";
 import { brand } from "@repo/config";
 import "./styles.css";
 import { DesignSystemProvider } from "@repo/brand";
@@ -27,6 +29,9 @@ export const viewport: Viewport = {
     { color: "#273236", media: "(prefers-color-scheme: dark)" },
   ],
 };
+
+/** The brand's icons on every page (lib/brand-icons.ts). */
+export const metadata: Metadata = { icons: iconMetadata };
 
 /**
  * The one document for the whole site: the public pages ((site)) and the

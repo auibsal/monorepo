@@ -1,3 +1,4 @@
+import { iconMetadata } from "@/lib/brand-icons";
 import { project } from "@repo/config";
 import { routing } from "@repo/internationalization/routing";
 import type { Metadata } from "next";
@@ -34,7 +35,7 @@ export const generateMetadata = async ({
   return {
     // Installable, so phones can show notifications (iPhone needs it).
     appleWebApp: { capable: true, title: ar ? "الديوان" : "Diwan" },
-    icons: { apple: "/icons/sal-avatar-180.png" },
+    icons: iconMetadata,
     manifest: "/manifest.webmanifest",
     // The Diwan is for officers: keep it out of search engines.
     robots: { follow: false, index: false },

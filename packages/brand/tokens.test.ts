@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, test } from "vitest";
-import { logoFiles } from "./lib/logos";
+import { isalLogoFiles, logoFiles } from "./lib/logos";
 import {
   type BrandTokens,
   brandTokensPath,
@@ -187,16 +187,53 @@ describe("SAL logos (packages/brand/assets/logos)", () => {
     });
   }
 
-  for (const app of ["web"]) {
-    test(`apps/${app}/app/icon.svg is the brand's avatar`, () => {
-      const icon = readFileSync(
-        join(import.meta.dirname, "..", "..", "apps", app, "app", "icon.svg")
-      );
-      expect(icon.equals(readFileSync(join(brandDir, "sal-avatar.svg")))).toBe(
-        true
-      );
-    });
-  }
+  test("the first brand's icon is its avatar", () => {
+    const icon = readFileSync(
+      join(import.meta.dirname, "..", "..", "apps", "web", "public", "icons", "sal-icon.svg")
+    );
+    expect(icon.equals(readFileSync(join(brandDir, "sal-avatar.svg")))).toBe(
+      true
+    );
+  });
+});
+
+describe("ISAL-MED-02 logos (packages/brand/assets/logos/isal)", () => {
+  const kit = join(brandTokensPath, "..", "logos", "isal");
+  const published = join(
+    import.meta.dirname,
+    "..",
+    "..",
+    "apps",
+    "web",
+    "public",
+    "brand",
+    "isal"
+  );
+
+  test("apps/web/public/brand/isal holds the kit's files unchanged", () => {
+    for (const file of isalLogoFiles) {
+      expect(
+        readFileSync(join(published, file)).equals(
+          readFileSync(join(kit, file))
+        ),
+        file
+      ).toBe(true);
+    }
+  });
+
+  test("the kit is complete: two layouts, three colors, four languages, the Bookmark, the seal and the avatars", () => {
+    const files = readdirSync(kit);
+    for (const file of isalLogoFiles) {
+      expect(files, file).toContain(file);
+      expect(files, file).toContain(file.replace(".svg", ".png"));
+    }
+    expect(files).toContain("ISAL-MED-02-seal-lapis.svg");
+    expect(files).toContain("ISAL-MED-02-seal-ink.svg");
+  });
+
+  test("the seal is never a loose public file", () => {
+    expect(readdirSync(published).some((f) => f.includes("seal"))).toBe(false);
+  });
 });
 
 // decisions.md, The site: "Where files live": AUIB's standard logo set is
@@ -322,5 +359,18 @@ describe("ISAL-MED-02 tokens (packages/brand/assets/isal/tokens.json)", () => {
     expect(
       readFileSync(join(isalTokensPath, "..", "tokens.css"), "utf8")
     ).toBe(renderIsalBrandTokens(isal));
+  });
+});
+
+describe("ISAL-MED-02 patterns (packages/brand/assets/patterns)", () => {
+  test("the site's masks are the kit's drawings, untouched but for their two colors", async () => {
+    const { maskOf, masksDir, patternsDir } = await import("./scripts/patterns");
+    for (const file of readdirSync(patternsDir).filter((f) => f.endsWith(".svg"))) {
+      const form = file.includes("-fill") ? "fill" : file.includes("-line") ? "line" : "mark";
+      expect(
+        readFileSync(join(masksDir, file.replace(".svg", "-mask.svg")), "utf8"),
+        file
+      ).toBe(maskOf(readFileSync(join(patternsDir, file), "utf8"), form));
+    }
   });
 });

@@ -136,3 +136,88 @@ export const Avatars: Story = {
     />
   ),
 };
+
+// ── ISAL-MED-02 (from January 9, 2027) ─────────────────────────────────────
+
+const LANGUAGES = [
+  ["EN", "English, the primary: the Bookmark at the left."],
+  ["AR", "Arabic, the filed name: the Bookmark at the right."],
+  ["CKB", "Sorani."],
+  ["KMR", "Badini."],
+] as const;
+
+/** An ISAL-MED-02 file on its ground: lapis and ink files on white, white files on lapis. */
+const IsalTile = ({ file, note }: Logo) => (
+  <li className="border-line border-t pt-4">
+    <div
+      className={`flex h-48 items-center justify-center p-6 ${file.includes("-white") ? "bg-[#1D3C78]" : "bg-white"}`}
+      data-theme="light"
+    >
+      {/* biome-ignore lint/performance/noImgElement: the logo file as supplied */}
+      <img
+        alt=""
+        className="max-h-full max-w-full"
+        height={120}
+        src={`brand/isal/${file}`}
+        width={240}
+      />
+    </div>
+    <p className="mt-3 font-mono text-sm">{file}</p>
+    <p className="text-text-secondary text-sm">
+      {note}{" "}
+      <a className="underline" download href={`brand/isal/${file}`}>
+        Download SVG
+      </a>
+    </p>
+  </li>
+);
+
+const IsalGrid = ({ logos }: { logos: Logo[] }) => (
+  <ul className="grid max-w-5xl gap-8 sm:grid-cols-2 lg:grid-cols-3">
+    {logos.map((l) => (
+      <IsalTile key={l.file} {...l} />
+    ))}
+  </ul>
+);
+
+const lockups = (layout: "horizontal" | "stacked") =>
+  LANGUAGES.flatMap(([language, note]) =>
+    (["lapis", "ink", "white"] as const).map((color) => ({
+      file: `ISAL-MED-02-lockup-${layout}-${color}-${language}.svg`,
+      note: `${note} ${color === "lapis" ? "The default, on white and paper." : color === "ink" ? "One-color print." : "On lapis, a committee color, ink or a dark photo."}`,
+    }))
+  );
+
+/** ISAL-MED-02's horizontal lockup, one per language, in its three colorways. */
+export const IsalHorizontal: Story = {
+  name: "ISAL-MED-02 · Horizontal",
+  render: () => <IsalGrid logos={lockups("horizontal")} />,
+};
+
+/** The stacked lockup: square spaces, stickers and merchandise. */
+export const IsalStacked: Story = {
+  name: "ISAL-MED-02 · Stacked",
+  render: () => <IsalGrid logos={lockups("stacked")} />,
+};
+
+/** The Bookmark alone and the avatars (the white Bookmark on lapis, or on ink for officers’ groups). */
+export const IsalBookmarkAndAvatars: Story = {
+  name: "ISAL-MED-02 · The Bookmark and avatars",
+  render: () => (
+    <IsalGrid
+      logos={[
+        { file: "ISAL-MED-02-bookmark-lapis.svg", note: "Favicons, stamps, badges." },
+        { file: "ISAL-MED-02-bookmark-ink.svg", note: "One-color print." },
+        { file: "ISAL-MED-02-bookmark-white.svg", note: "On lapis or a committee color." },
+        {
+          file: "ISAL-MED-02-avatar-lapis.svg",
+          note: "Every public account (@theiraqisal), the members’ group and the site’s icon.",
+        },
+        {
+          file: "ISAL-MED-02-avatar-ink.svg",
+          note: "The Diwan group, the officers’ working group, each chapter’s officers’ group.",
+        },
+      ]}
+    />
+  ),
+};
