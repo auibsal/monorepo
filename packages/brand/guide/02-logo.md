@@ -1,65 +1,40 @@
-# The logo
+# The logo, chapters and partners
 
-## The Bookmark
+The Bookmark and the name, in one color, drawn once and never altered. The Bookmark is a panel with a V-notch cut into its top: the tail of a ribbon bookmark («العلامة»). The name is four lines of Kufam Bold: the first line's top level with the Bookmark's top corners, the last baseline on its bottom edge, the gap equal to the notch's depth.
 
-A crimson panel with a V-notch cut into its top. Turned over, it is the tail of a ribbon bookmark: the mark that keeps a reader's place. Its name is the Bookmark, in Arabic «العلامة».
+## The family
 
-![The Bookmark](brand/sal-symbol.svg)
-
-- **Why a bookmark.** It marks a place in a book: the Society keeps yours. It reads as a page, a ribbon and the notch of the Typewriter's paper guide.
-- **Only the logo.** The Bookmark appears once on a page, inside the lockup or as the avatar. It is never a bullet, a section marker, a ribbon, an icon or a decoration.
-- **The rules.** Crimson on white or paper; white on crimson or ink (`sal-symbol-white.svg`). Never crimson on ink, never outlined, rotated in use, given a gradient or a second color.
-
-## The wordmarks
-
-The name in two languages, each on four lines, drawn once and never retyped.
-
-- `sal-wordmark-en.svg`: "AUIB / Society of / Arts and / Letters" in Ubuntu Bold, left-aligned.
-- `sal-wordmark-ar.svg`: «جمعيةُ الفنونِ / والآدابِ في / الجامعةِ / الأمريكيةِ» in Ubuntu Bold, right-aligned.
-- Color is one hue: `crimson-700` wordmarks on light grounds; white on crimson and ink (the reversed files: white symbol and white wordmark).
-- Text is outlined in the files, so no fonts are needed. Line breaks, spacing and proportions are fixed.
-- Below about 9 px cap height the four lines stop being legible: use the Bookmark alone.
-- The wordmark alone closes every carousel, English then Arabic.
-- Never set the wordmark in ink, retype it, re-break its lines or set it on one line.
-
-## Lockups
-
-The symbol and a wordmark, in the language of the piece. Each comes in a light and a reversed file. The logo appears once per page or post.
-
-| Lockup | For |
+| Where | Use |
 | --- | --- |
-| English (`sal-lockup-horizontal`) | Everything in English: headers, covers, letterheads, posts |
-| English, reversed | On ink and crimson |
-| Arabic (`sal-lockup-horizontal-ar`) | Everything in Arabic, the symbol on the right |
-| Arabic, reversed | On crimson and ink |
-| Stacked (`sal-lockup-stacked`) | Square spaces, stickers, merchandise |
-| The avatar and the symbol alone | Favicons, stamps, badges |
-| Bilingual (`sal-lockup-bilingual`) | Only permanent signage, banners and merchandise that must speak to both languages at once |
+| Pages, posts, documents, letters, posters, video | The horizontal lockup in the piece's language (English the primary) |
+| Square spaces, stickers, merchandise | The stacked lockup (the Bookmark above the name at 70% of the name block's height, flush with the edge the name starts from) |
+| Avatars, favicons, app icons, very small sizes | The Bookmark alone |
+| Legal papers, certificates, charters | The seal, beside the horizontal lockup |
+| Permanent signs, banners and merchandise for two language communities | The multilingual lockup: English | Bookmark | Arabic in Baghdad and the south; Arabic | Bookmark | Kurdish in the Kurdistan Region |
+| A chapter's own pieces | Its chapter lockup |
 
-**Built in.** In every lockup the symbol stands as tall as the English wordmark, from the first cap line to the last baseline, and the gap between them equals the depth of the notch. Never assemble a lockup by hand.
+Removed from the first brand: the wordmarks alone and every one-line version.
 
-## Clear space and minimum sizes
+## Colorways and grounds
 
-Clear space is one notch depth (about a quarter of the symbol's width) on every side.
+Lapis (default, on white or paper: 10.7:1), ink (one-color print), white (on lapis, a committee color, ink or a calm dark photo). Never in a committee's color, a gradient, two colors or an outline.
 
-| Mark | Smallest |
-| --- | --- |
-| Bookmark | 16 px on screen, 5 mm printed |
-| Horizontal lockup | 45 mm wide in print; 40 px tall on screen |
-| Wordmark | 9 px cap height; below that, the Bookmark alone |
-| Hudhud | 48 px; his avatar 28 px |
+## Placement
 
-**With the University.** Where the AUIB logo appears it leads; the Society's lockup follows at equal or smaller height. Inside AUIB's own templates, follow AUIB.
-
-## AUIB’s logos
-
-The University and its offices appear in one standard set, in `apps/web/public/institutions/`, all in AUIB’s brand and all made the same way:
-
-- **One layout.** A mark, a hairline as tall as the mark’s box, then the name, its lines centered on the mark. The University, the Office of Student Life and the College of Arts and Sciences use the AUIB mark; AUIB Press and the AUIB Library use their own round emblems, the same width as the AUIB mark and centered in its place. Where the mark is AUIB’s, the name leaves “AUIB” to the mark (“American University of / Iraq – Baghdad”, “Office of / Student Life”, “College of / Arts and Sciences”); beside their own emblems the Press and the Library give their full names.
-- **One type, two colors.** Names in Ubuntu Bold, title case, on one line or broken after “of”, in AUIB crimson (#AB1D3F); the hairline and the mark’s AUIB in AUIB gray (#6D6E71); the emblems in crimson.
-- **Transparent, in two versions.** Color for paper (`<name>.svg`) and white for ink (`<name>-white.svg`), with no background of their own. The page shows the one that suits its ground; never the color version on ink.
-- **Same size, same place.** Shown at one height, the marks aligned on the start edge. Never recolor, retype or rearrange one; a new office is drawn on the same grid.
+Once per piece, at the reading start: top left in English, top right in Arabic, Sorani and Badini, in posts and photo posts too (at the panel's top start). Centered only on the video end card, avatars and icons, the loading screen, the seal, the multilingual sign, merchandise fronts, stickers, lecterns and backdrops, table covers and roll-ups, podcast covers, social banners and a carousel's closing slide; a step-and-repeat repeats it in a grid; a video watermark sits at the bottom end. Specimens of the logo itself are shown centered. Clear space one notch depth. Smallest: the Bookmark 16 px / 5 mm; the horizontal lockup 40 px / 45 mm; the stacked 25 mm; Hudhud 48 px / 15 mm.
 
 ## Never
 
-× Stretch or squash it · × Recolor it · × Put the crimson symbol on ink · × Rotate it · × Add shadows or effects · × Retype the name · × Mix languages or repeat it: one lockup, in the piece's language · × Use the light file on crimson
+Stretch or squash it; recolor it or set it in a committee's color; put lapis or a brand color on ink; rotate or tilt it; add shadows, glows or effects; retype the name or change its lines; rearrange it into a new layout; write anything on the Bookmark or put anything in it; mix languages in one lockup; let Hudhud touch the logo, hold it or stand in for it; place it on a busy or light photo; set it on one line.
+
+## The seal
+
+Round, like a stamp: the Bookmark at the center; the Arabic name on top with «· بغداد», the English name below in capitals with "· BAGHDAD", "20" and "27" at the sides for the year of founding; Kufam Bold. Only on legal papers, certificates and charters; the physical stamp is held by the Secretary; never on posts, merchandise or invitations.
+
+## Chapters
+
+Chapters of one Society: one name, one brand, one set of rules. "[University] Chapter" or "[City] Chapter," led by a Chair. **The chapter lockup** (made only by Media): the horizontal logo unchanged, a hairline its full width, the chapter's name in Kufam Medium under it, from the reading edge. A chapter never uses the seal; its accounts are @isal[chapter] (e.g. @isalauib), with Media as co-admin.
+
+## Partners
+
+A vertical line joins two equals (our logo | one partner's, same height, with permission); a horizontal line sets a list apart (our logo at the top, partners in one labeled row at the foot: "Co-sponsored by," "Thanks to"). Each brand keeps its own colors and type.

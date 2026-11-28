@@ -267,7 +267,7 @@ const NewsBody = ({ locale, piece }: { locale: Locale; piece: Full }) => {
       {photo ? <Figure image={photo} locale={locale} /> : null}
       {texts(piece).map((text) => (
         <Html
-          className="prose max-w-none"
+          className="piece-body prose max-w-none"
           figures={piece.figures}
           html={text.html}
           key={text.lang}
@@ -284,7 +284,7 @@ const PoemBody = ({ piece }: { piece: Full }) => (
   <div className="reading mx-auto grid w-full max-w-2xl justify-items-center gap-12 px-4 py-12">
     {texts(piece).map((text) => (
       <Html
-        className="prose max-w-none whitespace-pre-wrap [&_p]:mb-6"
+        className="piece-body prose max-w-none whitespace-pre-wrap [&_p]:mb-6"
         html={text.html}
         key={text.lang}
         lang={text.lang}
@@ -294,9 +294,9 @@ const PoemBody = ({ piece }: { piece: Full }) => (
 );
 
 const PROSE_AR =
-  "prose max-w-none [&_blockquote]:border-0 [&_blockquote]:p-0 [&_blockquote]:font-sans [&_blockquote]:text-3xl [&_blockquote]:not-italic";
+  "piece-body prose max-w-none [&_blockquote]:border-0 [&_blockquote]:p-0 [&_blockquote]:font-sans [&_blockquote]:text-3xl [&_blockquote]:not-italic";
 const PROSE_EN =
-  "prose max-w-none [&>p:first-of-type]:first-letter:float-start [&>p:first-of-type]:first-letter:pe-2 [&>p:first-of-type]:first-letter:font-medium [&>p:first-of-type]:first-letter:text-6xl [&>p:first-of-type]:first-letter:text-accent [&>p:first-of-type]:first-letter:leading-none [&_blockquote]:border-0 [&_blockquote]:p-0 [&_blockquote]:font-light [&_blockquote]:font-sans [&_blockquote]:text-3xl [&_blockquote]:not-italic [&_blockquote]:leading-tight [&_blockquote]:tracking-tight";
+  "piece-body prose max-w-none [&>p:first-of-type]:first-letter:float-start [&>p:first-of-type]:first-letter:pe-2 [&>p:first-of-type]:first-letter:font-medium [&>p:first-of-type]:first-letter:text-6xl [&>p:first-of-type]:first-letter:text-accent [&>p:first-of-type]:first-letter:leading-none [&_blockquote]:border-0 [&_blockquote]:p-0 [&_blockquote]:font-light [&_blockquote]:font-sans [&_blockquote]:text-3xl [&_blockquote]:not-italic [&_blockquote]:leading-tight [&_blockquote]:tracking-tight";
 
 /** A long read: ten minutes or more, in three parts or more (A15). */
 const LONG_READ_MINUTES = 10;

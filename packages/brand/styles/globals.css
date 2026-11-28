@@ -858,3 +858,24 @@ hr.isal-rosette {
     border-top-color: var(--part-on-dark);
   }
 }
+
+/*
+ * The end mark (ISAL-MED-02, Ornaments): one rosette straight after the last
+ * word of a Qirtas piece, in clay, the size of the text.
+ */
+[data-brand="isal"] .piece-body > p:last-child::after {
+  display: inline-block;
+  width: 0.9em;
+  height: 0.9em;
+  margin-inline-start: 0.35em;
+  vertical-align: -0.1em;
+  content: "";
+  background-color: var(--isal-clay-50);
+  mask-image: url("/brand/isal/patterns/ISAL-MED-02-ornament-rosette-mask.svg");
+  mask-mode: luminance;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  :where([data-theme="dark"]) & {
+    background-color: var(--isal-clay-20);
+  }
+}
