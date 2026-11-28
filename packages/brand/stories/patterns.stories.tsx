@@ -116,8 +116,8 @@ export const Ornaments: Story = {
   render: () => (
     <div className="type-body max-w-[65ch]">
       <p>
-        The stalls open early and the readers come before the heat. By nine
-        the street is full.
+        The stalls open early and the readers come before the heat. By nine the
+        street is full.
       </p>
       <SectionBreak part="qirtas" />
       <p>
@@ -127,10 +127,10 @@ export const Ornaments: Story = {
       </p>
       <BandDivider />
       <p className="type-caption">
-        Section break: one rosette, centered, where a long piece changes
-        scene. End mark: one rosette after the last word of a Qirtas piece.
-        Band divider: a row of rosettes between the major parts of a page,
-        at most one per page.
+        Section break: one rosette, centered, where a long piece changes scene.
+        End mark: one rosette after the last word of a Qirtas piece. Band
+        divider: a row of rosettes between the major parts of a page, at most
+        one per page.
       </p>
     </div>
   ),

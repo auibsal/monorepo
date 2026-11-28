@@ -180,11 +180,17 @@ const IsalGrid = ({ logos }: { logos: Logo[] }) => (
   </ul>
 );
 
+const COLORWAY = {
+  ink: "One-color print.",
+  lapis: "The default, on white and paper.",
+  white: "On lapis, a committee color, ink or a dark photo.",
+} as const;
+
 const lockups = (layout: "horizontal" | "stacked") =>
   LANGUAGES.flatMap(([language, note]) =>
     (["lapis", "ink", "white"] as const).map((color) => ({
       file: `ISAL-MED-02-lockup-${layout}-${color}-${language}.svg`,
-      note: `${note} ${color === "lapis" ? "The default, on white and paper." : color === "ink" ? "One-color print." : "On lapis, a committee color, ink or a dark photo."}`,
+      note: `${note} ${COLORWAY[color]}`,
     }))
   );
 
@@ -206,9 +212,15 @@ export const IsalBookmarkAndAvatars: Story = {
   render: () => (
     <IsalGrid
       logos={[
-        { file: "ISAL-MED-02-bookmark-lapis.svg", note: "Favicons, stamps, badges." },
+        {
+          file: "ISAL-MED-02-bookmark-lapis.svg",
+          note: "Favicons, stamps, badges.",
+        },
         { file: "ISAL-MED-02-bookmark-ink.svg", note: "One-color print." },
-        { file: "ISAL-MED-02-bookmark-white.svg", note: "On lapis or a committee color." },
+        {
+          file: "ISAL-MED-02-bookmark-white.svg",
+          note: "On lapis or a committee color.",
+        },
         {
           file: "ISAL-MED-02-avatar-lapis.svg",
           note: "Every public account (@theiraqisal), the members’ group and the site’s icon.",

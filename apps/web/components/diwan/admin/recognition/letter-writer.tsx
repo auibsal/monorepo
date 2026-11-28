@@ -1,10 +1,10 @@
 "use client";
 
-import { code, project } from "@repo/config";
 import { Letter } from "@repo/brand/components/sal/letter";
 import { Button } from "@repo/brand/components/ui/button";
 import { Input } from "@repo/brand/components/ui/input";
 import { Textarea } from "@repo/brand/components/ui/textarea";
+import { code, project } from "@repo/config";
 import { formatPlainDate } from "@repo/internationalization/format";
 import { useTranslations } from "next-intl";
 import { useState } from "react";

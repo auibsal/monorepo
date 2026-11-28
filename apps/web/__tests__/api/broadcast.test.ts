@@ -1,5 +1,7 @@
 // @vitest-environment node
+
 import { render } from "@react-email/components";
+import { inBrand } from "@repo/config";
 import {
   contactField,
   invitation,
@@ -87,7 +89,9 @@ describe("the President's letter", () => {
       Notice({ blocks: built.blocks, preview: built.preview })
     );
     expect(html).toContain("Shaheen Farjo");
-    expect(html).toContain("President, AUIB Society of Arts and Letters");
+    expect(html).toContain(
+      inBrand("President, AUIB Society of Arts and Letters")
+    );
     expect(html).toContain("/api/email/signature?seat=president");
     expect(html).not.toContain("original sheet");
   });

@@ -1,6 +1,6 @@
-import { brandIcons } from "@/lib/brand-icons";
 import { project } from "@repo/config";
 import { localizedPath } from "@repo/internationalization";
+import { brandIcons } from "@/lib/brand-icons";
 
 type Thing = Record<string, unknown>;
 

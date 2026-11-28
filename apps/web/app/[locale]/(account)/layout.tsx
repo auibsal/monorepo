@@ -1,4 +1,3 @@
-import { iconMetadata } from "@/lib/brand-icons";
 import { project } from "@repo/config";
 import { routing } from "@repo/internationalization/routing";
 import type { Metadata } from "next";
@@ -11,6 +10,7 @@ import { AccountFrame } from "@/components/account/frame";
 import { AppProviders } from "@/components/diwan/providers";
 import { Footer, SlimFooter } from "@/components/footer";
 import { FooterSwitch } from "@/components/footer-switch";
+import { iconMetadata } from "@/lib/brand-icons";
 import {
   accountDiwanMessages,
   accountWebMessages,

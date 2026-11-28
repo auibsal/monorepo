@@ -17,7 +17,8 @@
       "ignoreDependencies": ["react-dom", "@types/react-dom"]
     },
     "packages/brand": {
-      "ignore": ["assets/**", "components/ui/**"]
+      "ignore": ["assets/**", "components/ui/**"],
+      "entry": ["lib/fonts-isal.ts"]
     }
   }
 }

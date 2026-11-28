@@ -41,6 +41,8 @@ export interface CertificateProps {
     /** auibsal.org/verify/<code>, once issued. */
     readonly verifyUrl: string | null;
   };
+  /** Where the seal's image comes from: the site's /api/seal. */
+  readonly sealSrc?: string;
   /** Who signs, in order: two each. */
   readonly signers: readonly [Signer, Signer];
   /** "AUIB Society of Arts and Letters", under the lockup. */
@@ -61,7 +63,11 @@ export interface CertificateProps {
  * always the light ground.
  */
 export const Certificate = (props: CertificateProps) =>
-  brand === "isal" ? <IsalCertificate {...props} /> : <FirstCertificate {...props} />;
+  brand === "isal" ? (
+    <IsalCertificate {...props} />
+  ) : (
+    <FirstCertificate {...props} />
+  );
 
 /**
  * The certificate under ISAL-MED-02 (the guide, Certificates and the card):
@@ -81,6 +87,7 @@ const IsalCertificate = ({
   name,
   notice,
   seal,
+  sealSrc = "/api/seal",
   signers,
   title,
 }: CertificateProps) => (
@@ -94,7 +101,7 @@ const IsalCertificate = ({
     lang={locale}
   >
     <CertificateBorder />
-    <div className="absolute inset-[9%] grid content-between gap-4 text-center">
+    <div className="absolute inset-x-[11%] inset-y-[15%] grid content-between gap-3 text-center">
       <header className="flex items-start justify-between gap-4">
         <BrandLogo ground="light" height={52} locale={locale} />
         {seal.serial ? (
@@ -130,7 +137,7 @@ const IsalCertificate = ({
                 className="size-24"
                 height={96}
                 key={`seal-${String(index)}`}
-                src="/api/seal"
+                src={sealSrc}
                 width={96}
               />
             )

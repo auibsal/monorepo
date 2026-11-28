@@ -226,8 +226,9 @@ const Block = ({ block }: { block: NoticeBlock }) => {
           ...text,
           color: INK,
           fontSize: rtl ? 30 : 32,
-          fontWeight: rtl ? 400 : 300,
-          letterSpacing: rtl ? 0 : "-0.02em",
+          // Kufam has no Light (ISAL-MED-02): Regular, untracked.
+          fontWeight: rtl || isal ? 400 : 300,
+          letterSpacing: rtl || isal ? 0 : "-0.02em",
           lineHeight: rtl ? 1.5 : 1.15,
           margin: "0 0 20px",
         }}
@@ -338,12 +339,7 @@ const Block = ({ block }: { block: NoticeBlock }) => {
  */
 export const Notice = (props: NoticeProps) => NoticeOf(allInBrand(props));
 
-const NoticeOf = ({
-  blocks,
-  browser,
-  footer = [],
-  preview,
-}: NoticeProps) => {
+const NoticeOf = ({ blocks, browser, footer = [], preview }: NoticeProps) => {
   const first = blocks[0]?.lang ?? "en";
   const small = {
     color: ASH,

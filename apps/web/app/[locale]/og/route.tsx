@@ -1,6 +1,6 @@
-import { allInBrand, project } from "@repo/config";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { allInBrand, project } from "@repo/config";
 import { ImageResponse } from "next/og";
 import { isSignedOgTitle } from "@/lib/og-signature";
 

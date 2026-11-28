@@ -1,6 +1,6 @@
+import { Guilloche } from "@repo/brand/components/sal/guilloche";
 import { RosetteBand } from "@repo/brand/components/sal/membership-card";
 import { brand } from "@repo/config";
-import { Guilloche } from "@repo/brand/components/sal/guilloche";
 import type { Locale } from "@repo/internationalization";
 import { Link } from "@repo/internationalization/navigation";
 import type { Metadata } from "next";

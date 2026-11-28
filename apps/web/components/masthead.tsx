@@ -1,8 +1,8 @@
 "use client";
 
 import { BrandLogo } from "@repo/brand/components/brand-logo";
-import { type Part, partStyle } from "@repo/brand/components/sal/pattern";
 import { Icon } from "@repo/brand/components/sal/icon";
+import { type Part, partStyle } from "@repo/brand/components/sal/pattern";
 import { cn } from "@repo/brand/lib/utils";
 import { brand } from "@repo/config";
 import NextLink from "next/link";
@@ -13,11 +13,11 @@ import { ThemeToggle } from "./theme-toggle";
 
 interface MastheadSection {
   readonly current: boolean;
-  /** The part it leads to, for its committee color (ISAL-MED-02). */
-  readonly part?: Part;
   /** The full path, with the language prefix (localizedPath). */
   readonly href: string;
   readonly label: string;
+  /** The part it leads to, for its committee color (ISAL-MED-02). */
+  readonly part?: Part;
 }
 
 interface MastheadProps {
@@ -142,7 +142,7 @@ export const Masthead = ({
                   <NextLink
                     aria-current={section.current ? "page" : undefined}
                     className={cn(
-                      "block py-4 text-[1.75rem] leading-tight font-[var(--type-title-weight,300)] tracking-[var(--type-title-tracking,-0.02em)]",
+                      "block py-4 font-[var(--type-title-weight,300)] text-[1.75rem] leading-tight tracking-[var(--type-title-tracking,-0.02em)]",
                       section.current && "text-accent"
                     )}
                     href={section.href}

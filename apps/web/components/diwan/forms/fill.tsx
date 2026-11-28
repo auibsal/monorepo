@@ -1,10 +1,10 @@
 "use client";
 
-import { code } from "@repo/config";
 import { FormPage } from "@repo/brand/components/sal/form-page";
 import { Checkbox } from "@repo/brand/components/ui/checkbox";
 import { Input } from "@repo/brand/components/ui/input";
 import { Label } from "@repo/brand/components/ui/label";
+import { code } from "@repo/config";
 import type { Locale } from "@repo/internationalization";
 import { apiPath } from "@repo/internationalization";
 import { formatLongDate } from "@repo/internationalization/format";

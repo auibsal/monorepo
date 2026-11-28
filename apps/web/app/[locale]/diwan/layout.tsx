@@ -1,4 +1,3 @@
-import { iconMetadata } from "@/lib/brand-icons";
 import { project } from "@repo/config";
 import { routing } from "@repo/internationalization/routing";
 import type { Metadata } from "next";
@@ -9,6 +8,7 @@ import { getMessages, setRequestLocale } from "next-intl/server";
 import type { ReactNode } from "react";
 import { AppProviders } from "@/components/diwan/providers";
 import { SlimFooter } from "@/components/footer";
+import { iconMetadata } from "@/lib/brand-icons";
 
 // Rendered for each request, so Next can put the request's CSP nonce on
 // its scripts (apps/web/proxy.ts): the layout waits for the request, and

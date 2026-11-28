@@ -40,10 +40,7 @@
   },
   "locale": {
     "default": "en",
-    "enabled": [
-      "en",
-      "ar"
-    ]
+    "enabled": ["en", "ar"]
   },
   "region": {
     "country": "IQ",

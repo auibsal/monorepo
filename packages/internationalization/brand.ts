@@ -10,7 +10,9 @@ import isalEn from "./messages/isal/en.json";
  * messages/isal, which replace theirs whole. Under either brand, the domain
  * in the copy is project.domain, so moving the site is one value.
  */
-type Tree = { [key: string]: unknown };
+interface Tree {
+  [key: string]: unknown;
+}
 
 const rewrite = (value: unknown, overlay: unknown): unknown => {
   if (typeof overlay === "string") {

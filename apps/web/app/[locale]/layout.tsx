@@ -1,6 +1,6 @@
+import { brand } from "@repo/config";
 import type { Metadata } from "next";
 import { iconMetadata } from "@/lib/brand-icons";
-import { brand } from "@repo/config";
 import "./styles.css";
 import { DesignSystemProvider } from "@repo/brand";
 import { fonts } from "@repo/brand/lib/fonts";

@@ -1,3 +1,5 @@
+import { cn } from "@repo/brand/lib/utils";
+import { brand } from "@repo/config";
 import type { Locale } from "@repo/internationalization";
 import { formatLongDate } from "@repo/internationalization/format";
 import { Link } from "@repo/internationalization/navigation";
@@ -19,7 +21,11 @@ export const Nameplate = async ({ locale }: { locale: Locale }) => {
     <header className="grid gap-6">
       <div className="grid justify-items-center gap-1 pt-4 text-center">
         <Link
-          className="hover:text-accent text-[clamp(4.5rem,13vw,10rem)] leading-[0.95] font-light tracking-[-0.04em]"
+          className={cn(
+            "hover:text-accent text-[clamp(4.5rem,13vw,10rem)] leading-[0.95]",
+            // ISAL-MED-02: the nameplate is Kufam Bold.
+            brand === "isal" ? "font-bold" : "font-light tracking-[-0.04em]"
+          )}
           href="/qirtas"
         >
           {t("title")}

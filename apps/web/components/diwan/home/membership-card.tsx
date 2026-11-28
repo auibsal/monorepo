@@ -1,6 +1,5 @@
 "use client";
 
-import { brand } from "@repo/config";
 import {
   MembershipCard as CardFace,
   cardNumber,
@@ -15,6 +14,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@repo/brand/components/ui/dialog";
+import { brand } from "@repo/config";
 import { siteUrl } from "@repo/internationalization";
 import { formatLongDate } from "@repo/internationalization/format";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -230,14 +230,22 @@ export const MembershipCard = () => {
   const cardTerm = () => {
     const now = new Date();
     const end = new Date(
-      Date.UTC(now.getUTCFullYear() + (now.getUTCMonth() >= 8 ? 1 : 0), 7, 31, 12)
+      Date.UTC(
+        now.getUTCFullYear() + (now.getUTCMonth() >= 8 ? 1 : 0),
+        7,
+        31,
+        12
+      )
     );
-    const through = new Intl.DateTimeFormat(locale === "ar" ? "ar-IQ-u-nu-latn" : "en-US", {
-      day: "numeric",
-      month: "long",
-      timeZone: "Asia/Baghdad",
-      year: "numeric",
-    }).format(end);
+    const through = new Intl.DateTimeFormat(
+      locale === "ar" ? "ar-IQ-u-nu-latn" : "en-US",
+      {
+        day: "numeric",
+        month: "long",
+        timeZone: "Asia/Baghdad",
+        year: "numeric",
+      }
+    ).format(end);
     return [
       face.data?.since
         ? t("card.memberSince", { year: String(face.data.since) })

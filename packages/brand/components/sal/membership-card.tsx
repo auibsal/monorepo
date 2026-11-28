@@ -3,10 +3,10 @@
 import { brand } from "@repo/config";
 import type { CSSProperties } from "react";
 import QRCode from "react-qr-code";
-import { rosetteOffset } from "./pattern";
 import { cn, dirOf } from "../../lib/utils";
 import { BrandLogo } from "../brand-logo";
 import { Guilloche } from "./guilloche";
+import { rosetteOffset } from "./pattern";
 
 /** The card number as printed: five digits (No. 00042). */
 export const cardNumber = (value: number) => String(value).padStart(5, "0");
@@ -81,7 +81,7 @@ export const RosetteBand = ({
 }) => (
   <div
     aria-hidden="true"
-    className={cn("isal-pattern h-12", className)}
+    className={cn("isal-pattern h-[4.35rem]", className)}
     data-form="fill"
     style={
       {
@@ -115,7 +115,7 @@ const IsalCard = ({
   term,
   title,
 }: MembershipCardProps) => (
-  <div
+  <section
     aria-label={title}
     className={cn(
       "relative grid max-w-md overflow-hidden bg-[var(--isal-lapis-70)] text-white print:break-inside-avoid",
@@ -124,7 +124,6 @@ const IsalCard = ({
     data-theme="light"
     dir={dirOf(locale)}
     lang={locale}
-    role="group"
   >
     <RosetteBand number={number} />
     <div className="grid gap-6 p-6">
@@ -165,7 +164,7 @@ const IsalCard = ({
         </div>
       </div>
     </div>
-  </div>
+  </section>
 );
 
 const FirstCard = ({

@@ -1,5 +1,5 @@
-import { brandIcons } from "@/lib/brand-icons";
 import { brand, inBrand } from "@repo/config";
+import { brandIcons } from "@/lib/brand-icons";
 import "server-only";
 
 import { importPKCS8, SignJWT } from "jose";

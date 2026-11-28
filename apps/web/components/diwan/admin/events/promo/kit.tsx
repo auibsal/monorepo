@@ -1,8 +1,8 @@
 "use client";
 
-import { brand } from "@repo/config";
 import { Button } from "@repo/brand/components/ui/button";
 import { logos } from "@repo/brand/lib/logos";
+import { brand } from "@repo/config";
 import { siteUrl } from "@repo/internationalization";
 import { formatClock, formatLongDate } from "@repo/internationalization/format";
 import { useTranslations } from "next-intl";

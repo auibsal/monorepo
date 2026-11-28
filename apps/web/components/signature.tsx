@@ -1,9 +1,9 @@
 "use client";
 
-import { brand } from "@repo/config";
 import { Guilloche, seedFromText } from "@repo/brand/components/sal/guilloche";
 import { SignatureScript } from "@repo/brand/components/sal/signature-script";
 import { cn } from "@repo/brand/lib/utils";
+import { brand } from "@repo/config";
 import type { Locale } from "@repo/internationalization";
 import { formatLongDate } from "@repo/internationalization/format";
 import { useQuery } from "@tanstack/react-query";

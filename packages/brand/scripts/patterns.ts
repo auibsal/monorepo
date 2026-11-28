@@ -15,7 +15,12 @@ export { ishtarTile } from "../lib/patterns";
  *   bun scripts/patterns.ts          # write apps/web/public/brand/isal/patterns
  *   bun scripts/patterns.ts --check  # fail if any mask is stale
  */
-export const patternsDir = join(import.meta.dirname, "..", "assets", "patterns");
+export const patternsDir = join(
+  import.meta.dirname,
+  "..",
+  "assets",
+  "patterns"
+);
 export const masksDir = join(
   import.meta.dirname,
   "..",
@@ -44,14 +49,22 @@ export const maskOf = (svg: string, form: "fill" | "line" | "mark") => {
   return svg.replace(GROUND, "#000000").replace(LAPIS, "#FFFFFF");
 };
 
-const formOf = (file: string) =>
-  file.includes("-fill") ? "fill" : file.includes("-line") ? "line" : "mark";
+/** A drawing's form, from its file name. */
+export const formOf = (file: string): "fill" | "line" | "mark" => {
+  if (file.includes("-fill")) {
+    return "fill";
+  }
+  return file.includes("-line") ? "line" : "mark";
+};
 
 if (import.meta.main) {
   const files = (await readdir(patternsDir)).filter((f) => f.endsWith(".svg"));
   const svg: Record<string, string> = Object.fromEntries(
     await Promise.all(
-      files.map(async (file) => [file, await readFile(join(patternsDir, file), "utf8")])
+      files.map(async (file) => [
+        file,
+        await readFile(join(patternsDir, file), "utf8"),
+      ])
     )
   );
   const targets = await Promise.all(
@@ -64,15 +77,16 @@ if (import.meta.main) {
     }))
   );
   if (process.argv.includes("--check")) {
-    const stale = [];
-    for (const target of targets) {
-      const current = await readFile(target.path, "utf8").catch(() => "");
-      if (current !== target.svg) {
-        stale.push(target.path);
-      }
-    }
+    const current = await Promise.all(
+      targets.map((target) => readFile(target.path, "utf8").catch(() => ""))
+    );
+    const stale = targets
+      .filter((target, index) => current[index] !== target.svg)
+      .map((target) => target.path);
     if (stale.length > 0) {
-      console.error(`Stale: ${stale.join(", ")}. Run \`bun run --cwd packages/brand patterns\`.`);
+      console.error(
+        `Stale: ${stale.join(", ")}. Run \`bun run --cwd packages/brand patterns\`.`
+      );
       process.exit(1);
     }
   } else {

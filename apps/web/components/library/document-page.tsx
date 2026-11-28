@@ -1,5 +1,5 @@
-import { codeSuffix } from "@repo/config";
 import { DocumentHeader } from "@repo/brand/components/sal/document-header";
+import { codeSuffix } from "@repo/config";
 import { type Locale, localizedPath } from "@repo/internationalization";
 import { dirOf } from "@repo/internationalization/config";
 import { formatPlainDate } from "@repo/internationalization/format";

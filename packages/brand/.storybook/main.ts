@@ -24,6 +24,8 @@ const config: StorybookConfig = {
     getAbsolutePath("@storybook/addon-docs"),
     getAbsolutePath("@storybook/addon-themes"),
   ],
+  // The brand switch, for the stories in the browser (@repo/config).
+  env: (env) => ({ ...env, NEXT_PUBLIC_BRAND: brand }),
   // No vendor notices or usage reporting in the SAL Design System.
   core: { disableTelemetry: true, disableWhatsNewNotifications: true },
   framework: {

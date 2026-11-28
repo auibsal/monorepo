@@ -1,9 +1,9 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { rosetteOffset } from "@repo/brand/components/sal/pattern";
 import { guillochePaths } from "@repo/brand/components/sal/guilloche";
-import { brand } from "@repo/config";
+import { rosetteOffset } from "@repo/brand/components/sal/pattern";
 import { ISHTAR_REPEAT, ishtarTile } from "@repo/brand/lib/patterns";
+import { brand } from "@repo/config";
 import { ImageResponse } from "next/og";
 import { problem } from "@/lib/api/problem";
 
@@ -70,19 +70,21 @@ export const GET = async (
  * cut it.
  */
 const isalBand = async (number: number) => {
-  const svg = ishtarTile(await readFile(
-    join(
-      process.cwd(),
-      "..",
-      "..",
-      "packages",
-      "brand",
-      "assets",
-      "patterns",
-      "ISAL-MED-02-pattern-ishtar-fill.svg"
-    ),
-    "utf8"
-  ));
+  const svg = ishtarTile(
+    await readFile(
+      join(
+        process.cwd(),
+        "..",
+        "..",
+        "packages",
+        "brand",
+        "assets",
+        "patterns",
+        "ISAL-MED-02-pattern-ishtar-fill.svg"
+      ),
+      "utf8"
+    )
+  );
   const src = `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`;
   // The card's tile, 240 px (15rem), at the same crop.
   const [x, y] = rosetteOffset(number).split(" ").map(Number.parseFloat);

@@ -222,7 +222,12 @@ export const flattenDtcg = (root: DtcgNode) => {
 
 const cssName = (path: string) => path.replaceAll(".", "-");
 
+const HEX_COLOR = /^#[0-9a-f]{3,8}$/iu;
+
 const cssValue = (value: unknown): string => {
+  if (typeof value === "string" && HEX_COLOR.test(value)) {
+    return value.toLowerCase();
+  }
   if (Array.isArray(value)) {
     return value.every((item) => typeof item === "number")
       ? `cubic-bezier(${value.join(", ")})`
@@ -263,6 +268,12 @@ interface TypographyValue {
  * at their ISAL successors (crimson's role at lapis), so nothing in a
  * component names a brand.
  */
+/** A declaration as Biome formats it: a long one breaks after its name. */
+const declaration = (name: string, value: string) => {
+  const line = `  --${name}: ${value};`;
+  return line.length > 80 ? `  --${name}:\n    ${value};` : line;
+};
+
 export const renderIsalTokens = (root: DtcgNode) => {
   const tokens = flattenDtcg(root);
   const take = (prefix: string) =>
@@ -274,7 +285,7 @@ export const renderIsalTokens = (root: DtcgNode) => {
   const font = (name: string) => cssValue(tokens.get(`font.${name}`));
   return [
     "",
-    "/* ISAL-MED-02 Brand and Identity (data-brand=\"isal\" on <html>), generated from packages/brand/assets/isal/tokens.json. */",
+    '/* ISAL-MED-02 Brand and Identity (data-brand="isal" on <html>), generated from packages/brand/assets/isal/tokens.json. */',
     '[data-brand="isal"] {',
     ...take("color.").map(
       ([path, value]) =>
@@ -283,9 +294,12 @@ export const renderIsalTokens = (root: DtcgNode) => {
     ...take("uswds.").map(
       ([path, value]) => `  --${cssName(path)}: ${cssValue(value)};`
     ),
-    ...[...take("spacing."), ...take("breakpoint."), ...take("radius."), ...take("stroke.")].map(
-      ([path, value]) => `  --isal-${cssName(path)}: ${cssValue(value)};`
-    ),
+    ...[
+      ...take("spacing."),
+      ...take("breakpoint."),
+      ...take("radius."),
+      ...take("stroke."),
+    ].map(([path, value]) => `  --isal-${cssName(path)}: ${cssValue(value)};`),
     `  --sal-crimson: ${cssValue(tokens.get("color.lapis.70"))};`,
     `  --sal-crimson-700: ${cssValue(tokens.get("color.lapis.80"))};`,
     `  --sal-ink: ${cssValue(tokens.get("color.ink"))};`,
@@ -298,11 +312,17 @@ export const renderIsalTokens = (root: DtcgNode) => {
     `  --sal-duration-base: ${cssValue(tokens.get("duration.base"))};`,
     `  --sal-duration-slow: ${cssValue(tokens.get("duration.slow"))};`,
     `  --sal-ease-standard: ${cssValue(tokens.get("easing.standard"))};`,
-    `  --brand-font-sans: var(--font-kufam), ${font("sans")};`,
-    `  --brand-font-read: var(--font-scheherazade), ${font("read")};`,
-    `  --brand-font-mono: var(--font-ubuntu-mono), ${font("mono")};`,
-    `  --brand-font-signature: var(--font-mrs-saint), var(--font-nastaliq), ${font("sign-en")};`,
-    `  --brand-font-signature-ar: var(--font-nastaliq), ${font("sign-ar")};`,
+    declaration("brand-font-sans", `var(--font-kufam), ${font("sans")}`),
+    declaration("brand-font-read", `var(--font-scheherazade), ${font("read")}`),
+    declaration("brand-font-mono", `var(--font-ubuntu-mono), ${font("mono")}`),
+    declaration(
+      "brand-font-signature",
+      `var(--font-mrs-saint), var(--font-nastaliq), ${font("sign-en")}`
+    ),
+    declaration(
+      "brand-font-signature-ar",
+      `var(--font-nastaliq), ${font("sign-ar")}`
+    ),
     ...take("typography.").flatMap(([path, value]) => {
       const style = value as TypographyValue;
       const name = cssName(path.slice("typography.".length));
@@ -354,9 +374,13 @@ export const renderIsalBrandTokens = (root: DtcgNode) => {
     ...ROLES.map(
       (name) => `  --${name}: ${cssValue(tokens.get(`role.light.${name}`))};`
     ),
-    ...[...take("spacing."), ...take("breakpoint."), ...take("radius."), ...take("stroke."), ...take("duration.")].map(
-      ([path, value]) => `  --${cssName(path)}: ${cssValue(value)};`
-    ),
+    ...[
+      ...take("spacing."),
+      ...take("breakpoint."),
+      ...take("radius."),
+      ...take("stroke."),
+      ...take("duration."),
+    ].map(([path, value]) => `  --${cssName(path)}: ${cssValue(value)};`),
     `  --ease-standard: ${cssValue(tokens.get("easing.standard"))};`,
     ...take("font.").map(
       ([path, value]) => `  --${cssName(path)}: ${cssValue(value)};`

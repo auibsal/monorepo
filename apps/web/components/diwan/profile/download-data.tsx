@@ -1,7 +1,7 @@
 "use client";
 
-import { project } from "@repo/config";
 import { Button } from "@repo/brand/components/ui/button";
+import { project } from "@repo/config";
 import { useMutation } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { useState } from "react";

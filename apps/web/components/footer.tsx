@@ -120,19 +120,19 @@ export const Footer = async ({
               {t("recognition")}
             </p>
           ) : (
-          <p className="text-text-secondary max-w-[34ch]">
-            {t("recognition")}{" "}
-            <a
-              className={linkClass}
-              href={AUIB_URL}
-              rel="noopener"
-              target="_blank"
-            >
-              {/* TODO(content): AUIB's logo, as AUIB supplies it, in
+            <p className="text-text-secondary max-w-[34ch]">
+              {t("recognition")}{" "}
+              <a
+                className={linkClass}
+                href={AUIB_URL}
+                rel="noopener"
+                target="_blank"
+              >
+                {/* TODO(content): AUIB's logo, as AUIB supplies it, in
                   packages/brand/assets/logos (PROGRESS.md). */}
-              {t("auib")}
-            </a>
-          </p>
+                {t("auib")}
+              </a>
+            </p>
           )}
         </div>
         {columns.map((column) => (

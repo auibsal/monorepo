@@ -189,7 +189,16 @@ describe("SAL logos (packages/brand/assets/logos)", () => {
 
   test("the first brand's icon is its avatar", () => {
     const icon = readFileSync(
-      join(import.meta.dirname, "..", "..", "apps", "web", "public", "icons", "sal-icon.svg")
+      join(
+        import.meta.dirname,
+        "..",
+        "..",
+        "apps",
+        "web",
+        "public",
+        "icons",
+        "sal-icon.svg"
+      )
     );
     expect(icon.equals(readFileSync(join(brandDir, "sal-avatar.svg")))).toBe(
       true
@@ -266,6 +275,8 @@ describe("AUIB's logo set (packages/brand/assets/logos/auib)", () => {
   });
 });
 
+const HEX = /^#[0-9A-F]{6}$/u;
+
 const isal = JSON.parse(readFileSync(isalTokensPath, "utf8")) as DtcgNode;
 const isalTokens = flattenDtcg(isal);
 const isalHex = (path: string) => String(isalTokens.get(path) ?? "");
@@ -302,9 +313,20 @@ describe("ISAL-MED-02 tokens (packages/brand/assets/isal/tokens.json)", () => {
       teal: ["60", "#1F6F6B"],
     };
     for (const [name, [grade, value]] of Object.entries(brandValues)) {
-      for (const step of ["5", "10", "20", "30", "40", "50", "60", "70", "80", "90"]) {
+      for (const step of [
+        "5",
+        "10",
+        "20",
+        "30",
+        "40",
+        "50",
+        "60",
+        "70",
+        "80",
+        "90",
+      ]) {
         expect(isalHex(`color.${name}.${step}`), `${name}-${step}`).toMatch(
-          /^#[0-9A-F]{6}$/u
+          HEX
         );
       }
       expect(isalHex(`color.${name}.${grade}`)).toBe(value);
@@ -341,14 +363,22 @@ describe("ISAL-MED-02 tokens (packages/brand/assets/isal/tokens.json)", () => {
       "color.plum.70",
       "color.ink",
     ]) {
-      expect(ratio("#FFFFFF", isalHex(ground)), ground).toBeGreaterThanOrEqual(4.5);
+      expect(ratio("#FFFFFF", isalHex(ground)), ground).toBeGreaterThanOrEqual(
+        4.5
+      );
     }
   });
 
   test("no brand color sits on ink: the dark page's text and links are not brand values", () => {
-    const brandColors = ["lapis.70", "clay.50", "crimson.60", "teal.60", "green.60", "ochre.60", "plum.70"].map(
-      (path) => isalHex(`color.${path}`)
-    );
+    const brandColors = [
+      "lapis.70",
+      "clay.50",
+      "crimson.60",
+      "teal.60",
+      "green.60",
+      "ochre.60",
+      "plum.70",
+    ].map((path) => isalHex(`color.${path}`));
     for (const role of ["text", "text-secondary", "accent"]) {
       expect(brandColors).not.toContain(isalHex(`role.dark.${role}`));
     }
@@ -356,19 +386,21 @@ describe("ISAL-MED-02 tokens (packages/brand/assets/isal/tokens.json)", () => {
   });
 
   test("the assets' tokens.css is generated from the DTCG file", () => {
-    expect(
-      readFileSync(join(isalTokensPath, "..", "tokens.css"), "utf8")
-    ).toBe(renderIsalBrandTokens(isal));
+    expect(readFileSync(join(isalTokensPath, "..", "tokens.css"), "utf8")).toBe(
+      renderIsalBrandTokens(isal)
+    );
   });
 });
 
 describe("ISAL-MED-02 patterns (packages/brand/assets/patterns)", () => {
   test("the site's masks are the kit's drawings, untouched but for their two colors", async () => {
-    const { ishtarTile, maskOf, masksDir, patternsDir } = await import(
+    const { formOf, ishtarTile, maskOf, masksDir, patternsDir } = await import(
       "./scripts/patterns"
     );
-    for (const file of readdirSync(patternsDir).filter((f) => f.endsWith(".svg"))) {
-      const form = file.includes("-fill") ? "fill" : file.includes("-line") ? "line" : "mark";
+    for (const file of readdirSync(patternsDir).filter((f) =>
+      f.endsWith(".svg")
+    )) {
+      const form = formOf(file);
       expect(
         readFileSync(join(masksDir, file.replace(".svg", "-mask.svg")), "utf8"),
         file

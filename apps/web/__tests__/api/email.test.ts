@@ -10,6 +10,12 @@ import {
 import { Notice } from "@repo/email/templates/notice";
 import { describe, expect, test } from "vitest";
 
+// The lockup in the email's language, in either brand (@repo/config).
+const ARABIC_LOCKUP =
+  /\/brand\/(sal-lockup-horizontal-ar|isal\/ISAL-MED-02-lockup-horizontal-lapis-AR)-email\.png/u;
+const ENGLISH_LOCKUP =
+  /\/brand\/(sal-lockup-horizontal|isal\/ISAL-MED-02-lockup-horizontal-lapis-EN)-email\.png/u;
+
 const event = {
   starts_at: "2026-10-13T15:00:00.000Z",
   title_ar: "يوم الميثاق",
@@ -27,7 +33,7 @@ describe("platform email", () => {
     const html = await render(Notice(built));
     expect(html).toContain("حُجز مكانك");
     expect(html).not.toContain("booked: Writing workshop");
-    expect(html).toContain("/brand/sal-lockup-horizontal-ar-email.png");
+    expect(html).toMatch(ARABIC_LOCKUP);
     expect(html).toContain(`href="${APP}/ar/account/events"`);
     const english = await render(Notice(rsvpConfirmed("en", event, APP)));
     expect(english).toContain("Tuesday, October 13 · 6:00 p.m.");
@@ -46,7 +52,7 @@ describe("platform email", () => {
       // The lockup in the email's language heads it, and nothing else.
       const images = page.match(/<img[^>]*>/gu) ?? [];
       expect(images).toHaveLength(1);
-      expect(images[0]).toContain("/brand/sal-lockup-horizontal-email.png");
+      expect(images[0]).toMatch(ENGLISH_LOCKUP);
     }
     for (const block of built.flatMap((b) => b.blocks)) {
       expect(block.heading).not.toContain("!");

@@ -1,17 +1,17 @@
 "use client";
 
-import { brand } from "@repo/config";
-import { LanguageList } from "@/components/language-list";
-import { partOfPath } from "@/lib/parts";
 import { Icon } from "@repo/brand/components/sal/icon";
 import { cn } from "@repo/brand/lib/utils";
+import { brand } from "@repo/config";
 import { diwanPath, localizedPath } from "@repo/internationalization";
 import { type Locale, locales } from "@repo/internationalization/config";
 import { Link, usePathname } from "@repo/internationalization/navigation";
 import NextLink from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { type ReactNode, useEffect, useRef, useState } from "react";
+import { LanguageList } from "@/components/language-list";
 import { hasSessionCookie } from "@/lib/auth/session-cookie";
+import { partOfPath } from "@/lib/parts";
 import { readWays, type Ways } from "@/lib/staff";
 import { Masthead, mastheadLink } from "./masthead";
 
@@ -265,6 +265,7 @@ export const SiteHeader = ({
           : undefined
       }
       navLabel={tc("society")}
+      part={partOfPath(pathname)}
       search={
         <NextLink
           aria-label={t("search")}
@@ -274,7 +275,6 @@ export const SiteHeader = ({
           <Icon name="search" />
         </NextLink>
       }
-      part={partOfPath(pathname)}
       sections={sections.map((section) => ({
         current: pathname.startsWith(section.href),
         href: localizedPath(locale, section.href),

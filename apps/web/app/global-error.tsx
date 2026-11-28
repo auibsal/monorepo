@@ -1,8 +1,8 @@
 "use client";
 
-import { brand } from "@repo/config";
 import { Button } from "@repo/brand/components/ui/button";
 import { fonts } from "@repo/brand/lib/fonts";
+import { brand } from "@repo/config";
 import { getDirection } from "@repo/internationalization/config";
 import type NextError from "next/error";
 import { usePathname } from "next/navigation";

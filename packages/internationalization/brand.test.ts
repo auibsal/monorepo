@@ -4,6 +4,8 @@ import en from "./messages/en.json";
 import isalAr from "./messages/isal/ar.json";
 import isalEn from "./messages/isal/en.json";
 
+const SHORT_FORM = /\bI?SAL\b(?!-)/u;
+
 /** Every string's path, arrays read as objects keyed by index. */
 const paths = (value: unknown, prefix = ""): string[] =>
   value && typeof value === "object"
@@ -26,7 +28,7 @@ describe("ISAL-MED-02's strings", () => {
 
   test("never say the short form or the first name in public copy", () => {
     const text = JSON.stringify([isalEn, isalAr]);
-    expect(text).not.toMatch(/\bI?SAL\b(?!-)/u);
+    expect(text).not.toMatch(SHORT_FORM);
     expect(text).not.toContain("AUIB Society");
     expect(text).not.toContain("جمعية الفنون والآداب في الجامعة");
   });

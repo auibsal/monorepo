@@ -89,7 +89,7 @@ const rawSchema = z
         qirtas: z.string().regex(/^[a-z]+$/u),
         security: z.string().regex(/^[a-z]+$/u),
         tips: z.string().regex(/^[a-z]+$/u),
-            })
+      })
       .strict(),
     motto: z.object({ ar: z.string().min(1), en: z.string().min(1) }),
     name: z.string().min(1),
@@ -130,7 +130,9 @@ const parsed = rawSchema.parse(raw);
 const envBrand = process.env.NEXT_PUBLIC_BRAND;
 
 /** The brand this build wears (see `brands`). */
-export const brand: Brand = (brands as readonly string[]).includes(envBrand ?? "")
+export const brand: Brand = (brands as readonly string[]).includes(
+  envBrand ?? ""
+)
   ? (envBrand as Brand)
   : parsed.brand;
 
@@ -176,7 +178,9 @@ export const code = (suffix: string) => `${codePrefix}-${suffix}`;
  * codes read back from Notion match in either brand's form until every
  * document is recoded.
  */
-export const codeSuffix = (value: string) => value.replace(/^I?SAL-/u, "");
+const CODE_PREFIX = /^I?SAL-/u;
+
+export const codeSuffix = (value: string) => value.replace(CODE_PREFIX, "");
 
 /**
  * Text as this build's brand says it: the domain is project.domain, and

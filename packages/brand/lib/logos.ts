@@ -100,9 +100,6 @@ export const logos: Record<keyof typeof salLogos, LogoFile> =
 
 export type LogoVariant = keyof typeof salLogos;
 
-/** The avatar: white Bookmark on lapis (ISAL) or the first brand's on crimson. */
-export const avatar =
-  brand === "isal" ? `${ISAL}-avatar-lapis.svg` : "/brand/sal-avatar.svg";
 
 /** Every file in packages/brand/assets/logos, as published under public/brand. */
 export const logoFiles = [

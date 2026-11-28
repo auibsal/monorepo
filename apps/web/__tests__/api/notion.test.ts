@@ -1,4 +1,5 @@
 // @vitest-environment node
+import { code } from "@repo/config";
 import { describe, expect, test, vi } from "vitest";
 
 vi.mock("server-only", () => ({}));
@@ -329,7 +330,7 @@ describe("document rules", () => {
     const bad = checkDocument(page({ Code: text("PLT3"), Title: title("X") }));
     expect(bad.ok ? [] : bad.problems).toEqual(
       expect.arrayContaining([
-        "Set the Code, for example SAL-GOV-01 (families GOV, EXB, EVT, MEM, PTN, MED, ART, EDT).",
+        `Set the Code, for example ${code("GOV-01")} (families GOV, EXB, EVT, MEM, PTN, MED, ART, EDT).`,
         "Set Audience to public or internal.",
       ])
     );

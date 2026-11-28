@@ -12,6 +12,18 @@ Branch: `claude/new-session-qosn60`, one pull request per prompt.
 
 ## Open
 
+- [ ] **ISAL-MED-02 on Saturday, January 9, 2027:** set `"brand": "isal"`
+  in `packages/config/project.json` and deploy. Afterwards, one pull
+  request retires the first brand: the `sal` branches of `brand`, the
+  `--sal-*` palette and `fonts-sal.ts`, `assets/logos/sal-*`, the
+  guilloche, `assets/mascot/*` (keeping `isal/`), and the first brand's
+  bullets in AGENTS.md; `messages/isal` folds into the messages.
+- [ ] **ISAL-MED-02 follow-ups:** Sorani (`/ckb`) and Badini (`/kmr`)
+  editions of the site (the language list names them once enabled); the
+  chapter on the card once chapters are in the register; the domain moves
+  to theiraqisal.org with `domain` in `packages/config/project.json`
+  (and the migrations' stored addresses, the passkey and cookie domains).
+
 - [ ] **MTA-STS:** the policy's `mode` in `infra/mta-sts/src/index.js`
   moves to `enforce` on or after Monday, November 30, with a new `id` in
   `_mta-sts` (infra/mta-sts/README.md).

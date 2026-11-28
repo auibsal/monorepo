@@ -573,7 +573,10 @@
  */
 @utility reading {
   font-family: var(--font-read);
-  font-size: calc(var(--type-read-body-size, 1.3125rem) * var(--reading-scale, 1));
+  font-size: calc(
+    var(--type-read-body-size, 1.3125rem) *
+    var(--reading-scale, 1)
+  );
   line-height: var(--type-read-body-leading, 1.6);
   background-color: var(--surface-reading);
   &:lang(ar),
@@ -772,6 +775,7 @@ article .reading .prose {
   white-space: nowrap;
 }
 
+/* biome-ignore-start lint/suspicious/useBaseline: CSS masks draw the kit's patterns; browsers without them show the plain ground. */
 /*
  * ISAL-MED-02's patterns and ornaments (components/sal/pattern.tsx): each
  * drawing is a luminance mask (apps/web/public/brand/isal/patterns), shown
@@ -789,8 +793,8 @@ article .reading .prose {
     background-color: var(--sal-white, #fff);
     mask-image: var(--pattern-mask);
     mask-mode: luminance;
-    mask-position: var(--pattern-offset, 0 0);
     mask-repeat: repeat;
+    mask-position: var(--pattern-offset, 0 0);
     mask-size: var(--pattern-size) auto;
   }
   /* The marbling is one set of rings across the page, never repeated. */
@@ -809,7 +813,8 @@ article .reading .prose {
   background-color: var(--part);
   mask-mode: luminance;
   mask-repeat: no-repeat;
-  :where([data-theme="dark"]) &:not(:where([data-theme="dark"] [data-theme="light"] *)) {
+  :where([data-theme="dark"])
+    &:not(:where([data-theme="dark"] [data-theme="light"] *)) {
     background-color: var(--part-on-dark);
   }
 }
@@ -852,8 +857,8 @@ hr.isal-rosette {
   }
 }
 .part-tab {
-  border-top: 3px solid var(--part);
   padding-top: calc(0.375rem - 3px);
+  border-top: 3px solid var(--part);
   :where([data-theme="dark"]) & {
     border-top-color: var(--part-on-dark);
   }
@@ -873,9 +878,10 @@ hr.isal-rosette {
   background-color: var(--isal-clay-50);
   mask-image: url("/brand/isal/patterns/ISAL-MED-02-ornament-rosette-mask.svg");
   mask-mode: luminance;
-  mask-size: contain;
   mask-repeat: no-repeat;
+  mask-size: contain;
   :where([data-theme="dark"]) & {
     background-color: var(--isal-clay-20);
   }
 }
+/* biome-ignore-end lint/suspicious/useBaseline: CSS masks draw the kit's patterns; browsers without them show the plain ground. */
