@@ -1,3 +1,5 @@
+import { RosetteBand } from "@repo/brand/components/sal/membership-card";
+import { brand } from "@repo/config";
 import { Guilloche } from "@repo/brand/components/sal/guilloche";
 import type { Locale } from "@repo/internationalization";
 import { Link } from "@repo/internationalization/navigation";
@@ -137,11 +139,16 @@ const MemberCardPage = async ({ params, searchParams }: CardParams) => {
         ))}
       </dl>
       <figure className="grid justify-items-start gap-2">
-        <Guilloche
-          className="size-48"
-          number={card.number}
-          stroke="stroke-text"
-        />
+        {brand === "isal" ? (
+          // The card's rosette band, the same crop as on the card.
+          <RosetteBand className="w-full max-w-md" number={card.number} />
+        ) : (
+          <Guilloche
+            className="size-48"
+            number={card.number}
+            stroke="stroke-text"
+          />
+        )}
         <figcaption className="type-caption">{t("pattern")}</figcaption>
       </figure>
       <p className="type-caption">{t("note")}</p>

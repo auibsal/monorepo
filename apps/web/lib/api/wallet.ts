@@ -1,5 +1,5 @@
 import { brandIcons } from "@/lib/brand-icons";
-import { inBrand } from "@repo/config";
+import { brand, inBrand } from "@repo/config";
 import "server-only";
 
 import { importPKCS8, SignJWT } from "jose";
@@ -119,6 +119,20 @@ const text = (value: string, locale: string) => ({
  * fields everywhere): the name, the class or Guest, the number, the role
  * held, the year since and the live QR, in the holder's language.
  */
+/** The membership year's end, August 31 (members confirm each September). */
+const validThrough = (ar: boolean) => {
+  const now = new Date();
+  const end = new Date(
+    Date.UTC(now.getUTCFullYear() + (now.getUTCMonth() >= 8 ? 1 : 0), 7, 31, 12)
+  );
+  return new Intl.DateTimeFormat(ar ? "ar-IQ-u-nu-latn" : "en-US", {
+    day: "numeric",
+    month: "long",
+    timeZone: "Asia/Baghdad",
+    year: "numeric",
+  }).format(end);
+};
+
 const passFor = (card: WalletCard) => {
   const base = origin();
   const ar = card.locale === "ar";
@@ -133,7 +147,8 @@ const passFor = (card: WalletCard) => {
     heroImage: {
       sourceUri: { uri: api(`/wallet/rosette/${card.number}`) },
     },
-    hexBackgroundColor: "#f5f2ee",
+    // ISAL-MED-02: the card is lapis; before the switch, paper.
+    hexBackgroundColor: brand === "isal" ? "#1d3c78" : "#f5f2ee",
     id: walletObjectId(card.code),
     linksModuleData: {
       uris: [
@@ -168,7 +183,8 @@ const passFor = (card: WalletCard) => {
         header: ar ? "الرقم" : "No.",
         id: "number",
       },
-      ...(card.role
+      // ISAL-MED-02: no role on the card.
+      ...(card.role && brand !== "isal"
         ? [{ body: card.role, header: ar ? "المنصب" : "Role", id: "role" }]
         : []),
       ...(card.since
@@ -177,6 +193,15 @@ const passFor = (card: WalletCard) => {
               body: String(card.since),
               header: ar ? "منذ" : "Since",
               id: "since",
+            },
+          ]
+        : []),
+      ...(brand === "isal"
+        ? [
+            {
+              body: validThrough(ar),
+              header: ar ? "سارية حتى" : "Valid through",
+              id: "valid",
             },
           ]
         : []),

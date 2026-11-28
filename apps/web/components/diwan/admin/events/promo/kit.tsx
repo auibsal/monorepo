@@ -1,5 +1,6 @@
 "use client";
 
+import { brand } from "@repo/config";
 import { Button } from "@repo/brand/components/ui/button";
 import { logos } from "@repo/brand/lib/logos";
 import { siteUrl } from "@repo/internationalization";
@@ -301,12 +302,20 @@ const loadImage = (src: string) =>
 const facesOf = async (): Promise<Faces> => {
   const css = getComputedStyle(document.documentElement);
   const v = (name: string) => css.getPropertyValue(name).trim();
-  const faces = {
-    sans: [v("--font-ubuntu"), v("--font-ubuntu-arabic"), "sans-serif"]
-      .filter(Boolean)
-      .join(", "),
-    serif: [v("--font-markazi"), "serif"].filter(Boolean).join(", "),
-  };
+  // ISAL-MED-02: Kufam for everything the Society writes, its running
+  // text too (Scheherazade New is Qirtas's alone).
+  const faces =
+    brand === "isal"
+      ? {
+          sans: [v("--font-kufam"), "sans-serif"].filter(Boolean).join(", "),
+          serif: [v("--font-kufam"), "sans-serif"].filter(Boolean).join(", "),
+        }
+      : {
+          sans: [v("--font-ubuntu"), v("--font-ubuntu-arabic"), "sans-serif"]
+            .filter(Boolean)
+            .join(", "),
+          serif: [v("--font-markazi"), "serif"].filter(Boolean).join(", "),
+        };
   await Promise.all(
     ["300", "400", "500"].map((w) =>
       document.fonts.load(`${w} 40px ${faces.sans}`, "Aا")
@@ -760,8 +769,18 @@ const buildKit = async (
     loadImage(logos["horizontal-ar"].onLight),
     loadImage(logos.horizontal.onDark),
     loadImage(logos["horizontal-ar"].onDark),
-    loadImage("/brand/sal-wordmark-en-reversed.svg"),
-    loadImage("/brand/sal-wordmark-ar-reversed.svg"),
+    // A carousel closes on the white lockup under ISAL-MED-02 (the
+    // wordmarks alone are retired); on the first brand's wordmark before.
+    loadImage(
+      brand === "isal"
+        ? logos.horizontal.onDark
+        : "/brand/sal-wordmark-en-reversed.svg"
+    ),
+    loadImage(
+      brand === "isal"
+        ? logos["horizontal-ar"].onDark
+        : "/brand/sal-wordmark-ar-reversed.svg"
+    ),
     Promise.all(program.map((item) => maybeImage(mediaUrl(item.still_path)))),
     Promise.all(
       withOrgs.map((o) => maybeImage(mediaUrl(white.get(o.slug) ?? null)))

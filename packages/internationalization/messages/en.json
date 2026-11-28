@@ -353,6 +353,8 @@
         "number": "No. {number}",
         "numberLabel": "No.",
         "since": "Since {year}",
+        "memberSince": "Member since {year}",
+        "validThrough": "Valid through {date}",
         "checkLink": "Check this card on auibsal.org",
         "show": "Show the code full screen",
         "showHint": "Hold your phone up to the scanner at the door.",

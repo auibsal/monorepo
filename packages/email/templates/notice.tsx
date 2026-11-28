@@ -12,12 +12,14 @@ import {
   Section,
   Text,
 } from "@react-email/components";
-import { allInBrand, project } from "@repo/config";
+import { allInBrand, brand, project } from "@repo/config";
 import { siteUrl } from "@repo/internationalization";
 import { dirOf } from "@repo/internationalization/config";
 
 // Brand colors (packages/brand/assets/tokens.json). Email clients need inline styles.
-const CRIMSON = "#9c213e";
+const isal = brand === "isal";
+/** The one accent: lapis under ISAL-MED-02, crimson before the switch. */
+const CRIMSON = isal ? "#1d3c78" : "#9c213e";
 const INK = "#273236";
 const ASH = "#5c6568";
 const STONE = "#e2ddd6";
@@ -25,12 +27,28 @@ const WHITE = "#ffffff";
 
 /** The horizontal lockup as supplied, rasterized for mail clients. */
 // The lockup in the email's language (PNG: email clients block SVG).
-const LOCKUP = {
-  ar: siteUrl("en", "/brand/sal-lockup-horizontal-ar-email.png"),
-  en: siteUrl("en", "/brand/sal-lockup-horizontal-email.png"),
-};
+const LOCKUP = isal
+  ? {
+      ar: siteUrl(
+        "en",
+        "/brand/isal/ISAL-MED-02-lockup-horizontal-lapis-AR-email.png"
+      ),
+      en: siteUrl(
+        "en",
+        "/brand/isal/ISAL-MED-02-lockup-horizontal-lapis-EN-email.png"
+      ),
+    }
+  : {
+      ar: siteUrl("en", "/brand/sal-lockup-horizontal-ar-email.png"),
+      en: siteUrl("en", "/brand/sal-lockup-horizontal-email.png"),
+    };
 
-const FONT = "Ubuntu, 'Segoe UI', Tahoma, Arial, sans-serif";
+/** The lockup's width at 48 px tall (ISAL) or the first brand's width. */
+const LOCKUP_WIDTH = isal ? { ar: 77, en: 91 } : { ar: 92, en: 96 };
+
+const FONT = isal
+  ? "Kufam, 'Segoe UI', Tahoma, Arial, sans-serif"
+  : "Ubuntu, 'Segoe UI', Tahoma, Arial, sans-serif";
 
 /** A line in a list: a title that links, and what it is (a date, a section). */
 interface NoticeItem {
@@ -122,6 +140,16 @@ const FOOTER = allInBrand({
     sent: "Sent by the website of the AUIB Society of Arts and Letters, auibsal.org.",
   },
 });
+
+/*
+ * ISAL-MED-02's signature at the foot of every email (the guide, Accounts
+ * and email): the Society's name, the motto, the site and the handle, then
+ * the sustainability line and, for bulk mail's sake, the postal address.
+ */
+if (isal) {
+  FOOTER.en.sent = `${project.name}. ${project.motto.en} ${project.domain} · @${project.handle}.`;
+  FOOTER.ar.sent = `${project.nameAr.replace(/[\u064B-\u0652]/gu, "")}. ${project.motto.ar} \u2066${project.domain}\u2069 · \u2066@${project.handle}\u2069.`;
+}
 
 /** The slogan links to the Sustainability page (decisions.md, Sustainability). */
 const sustainability = (lang: "ar" | "en") =>
@@ -351,7 +379,7 @@ const NoticeOf = ({
               display: "block",
               margin: first === "ar" ? "0 0 40px auto" : "0 0 40px",
             }}
-            width={first === "ar" ? 92 : 96}
+            width={LOCKUP_WIDTH[first]}
           />
           {blocks.map((block, index) => (
             <Section key={block.lang}>

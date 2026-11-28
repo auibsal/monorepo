@@ -789,8 +789,14 @@ article .reading .prose {
     background-color: var(--sal-white, #fff);
     mask-image: var(--pattern-mask);
     mask-mode: luminance;
+    mask-position: var(--pattern-offset, 0 0);
     mask-repeat: repeat;
     mask-size: var(--pattern-size) auto;
+  }
+  /* The marbling is one set of rings across the page, never repeated. */
+  &[data-pattern="marbling"]::after {
+    mask-repeat: no-repeat;
+    mask-size: cover;
   }
   &[data-form="line"] {
     background-color: var(--sal-paper);

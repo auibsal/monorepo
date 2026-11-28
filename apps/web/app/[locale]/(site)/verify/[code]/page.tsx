@@ -1,3 +1,4 @@
+import { brand } from "@repo/config";
 import { Guilloche, seedFromText } from "@repo/brand/components/sal/guilloche";
 import type { Locale } from "@repo/internationalization";
 import { localizedPath } from "@repo/internationalization";
@@ -226,7 +227,7 @@ const CertificatePage = async ({ params }: CertificateParams) => {
           : t("valid")}
       </p>
       <Rows rows={rows} />
-      {certificate.serial ? (
+      {certificate.serial && brand !== "isal" ? (
         <figure className="grid justify-items-start gap-2">
           <Guilloche
             className="size-40"

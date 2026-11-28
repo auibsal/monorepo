@@ -1,5 +1,6 @@
 "use client";
 
+import { brand } from "@repo/config";
 import { Guilloche, seedFromText } from "@repo/brand/components/sal/guilloche";
 import { SignatureScript } from "@repo/brand/components/sal/signature-script";
 import { cn } from "@repo/brand/lib/utils";
@@ -68,11 +69,14 @@ export const Signature = ({
         className
       )}
     >
-      <Guilloche
-        className="size-16 shrink-0"
-        number={seed}
-        stroke="stroke-accent"
-      />
+      {/* ISAL-MED-02: no pattern in forms or your account. */}
+      {brand === "isal" ? null : (
+        <Guilloche
+          className="size-16 shrink-0"
+          number={seed}
+          stroke="stroke-accent"
+        />
+      )}
       <div className="grid min-w-0 flex-1 gap-1">
         <SignatureScript name={shown} />
         <figcaption className="type-caption text-text-secondary flex flex-wrap gap-x-3">

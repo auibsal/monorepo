@@ -576,7 +576,8 @@ export const drawWordmark = (
   ctx.fillRect(0, 0, w, h);
   const unit = Math.min(w, h) / 100;
   const mark = art.wordmark ?? art.lockupDark;
-  const mw = w * 0.56;
+  // The first brand's wordmark is wide; ISAL-MED-02's lockup is nearly square.
+  const mw = w * (mark.width / mark.height > 2.5 ? 0.56 : 0.36);
   const mh = (mark.height / mark.width) * mw;
   ctx.drawImage(mark, (w - mw) / 2, (h - mh) / 2, mw, mh);
   const frame: Frame = { end: w - m, start: m, top: m, unit, wide: false };

@@ -364,13 +364,19 @@ describe("ISAL-MED-02 tokens (packages/brand/assets/isal/tokens.json)", () => {
 
 describe("ISAL-MED-02 patterns (packages/brand/assets/patterns)", () => {
   test("the site's masks are the kit's drawings, untouched but for their two colors", async () => {
-    const { maskOf, masksDir, patternsDir } = await import("./scripts/patterns");
+    const { ishtarTile, maskOf, masksDir, patternsDir } = await import(
+      "./scripts/patterns"
+    );
     for (const file of readdirSync(patternsDir).filter((f) => f.endsWith(".svg"))) {
       const form = file.includes("-fill") ? "fill" : file.includes("-line") ? "line" : "mark";
       expect(
         readFileSync(join(masksDir, file.replace(".svg", "-mask.svg")), "utf8"),
         file
-      ).toBe(maskOf(readFileSync(join(patternsDir, file), "utf8"), form));
+      ).toBe(
+        (file.includes("ishtar") ? ishtarTile : (x: string) => x)(
+          maskOf(readFileSync(join(patternsDir, file), "utf8"), form)
+        )
+      );
     }
   });
 });

@@ -1,5 +1,6 @@
 "use client";
 
+import { brand } from "@repo/config";
 import {
   MembershipCard as CardFace,
   cardNumber,
@@ -224,6 +225,29 @@ export const MembershipCard = () => {
       : undefined;
   };
 
+  // ISAL-MED-02's foot line: the year joined and the membership year's end,
+  // August 31 (members confirm each September).
+  const cardTerm = () => {
+    const now = new Date();
+    const end = new Date(
+      Date.UTC(now.getUTCFullYear() + (now.getUTCMonth() >= 8 ? 1 : 0), 7, 31, 12)
+    );
+    const through = new Intl.DateTimeFormat(locale === "ar" ? "ar-IQ-u-nu-latn" : "en-US", {
+      day: "numeric",
+      month: "long",
+      timeZone: "Asia/Baghdad",
+      year: "numeric",
+    }).format(end);
+    return [
+      face.data?.since
+        ? t("card.memberSince", { year: String(face.data.since) })
+        : null,
+      t("card.validThrough", { date: through }),
+    ]
+      .filter(Boolean)
+      .join(" · ");
+  };
+
   const code = (size: number) =>
     link ? (
       <QRCode
@@ -242,6 +266,8 @@ export const MembershipCard = () => {
         {t("card.title")}
       </h2>
       <CardFace
+        // ISAL-MED-02: the class (and chapters) on the card, never a role.
+        classLabel={brand === "isal" ? tier : undefined}
         labels={{
           class: t("card.tier"),
           number: t("card.numberLabel"),
@@ -260,6 +286,7 @@ export const MembershipCard = () => {
           .join(" · ")}
         qr={{ left: live.secondsLeft / TOTP_PERIOD_SECONDS, value: link }}
         since={cardSince()}
+        term={cardTerm()}
         title={t("card.title")}
       />
       {/* How it is used, under the card rather than on it. */}

@@ -76,6 +76,7 @@ export const Pattern = ({
       aria-hidden="true"
       className={cn("isal-pattern", className)}
       data-form={form}
+      data-pattern={pattern}
       style={{
         ...partStyle(part),
         "--pattern-mask": `url("${MASKS}-pattern-${pattern}-${form}-mask.svg")`,
@@ -144,3 +145,15 @@ export const CertificateBorder = ({ className }: { readonly className?: string }
       style={partStyle("society")}
     />
   ) : null;
+
+/**
+ * Where the card's rosette band is cut from the Ishtar rosette, by the card
+ * number: each number its own crop of the one drawing, so no two cards
+ * match, and the check page shows the same band again.
+ */
+export const rosetteOffset = (number: number) => {
+  // The tile is 240 px wide and 208.8 px tall (six rows of the rosette).
+  const x = (number * 7919) % 240;
+  const y = (number * 104_729) % 208;
+  return `-${x}px -${y}px`;
+};

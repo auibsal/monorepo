@@ -353,6 +353,8 @@
         "number": "رقم {number}",
         "numberLabel": "الرقم",
         "since": "منذ {year}",
+        "memberSince": "عضوية منذ {year}",
+        "validThrough": "سارية حتى {date}",
         "checkLink": "تحقق من هذه البطاقة على ⁦auibsal.org⁩",
         "show": "اعرض الرمز بملء الشاشة",
         "showHint": "قرّب هاتفك من الماسح عند الباب.",

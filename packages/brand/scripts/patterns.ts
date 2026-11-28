@@ -1,5 +1,8 @@
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
+import { ishtarTile } from "../lib/patterns";
+
+export { ishtarTile } from "../lib/patterns";
 
 /**
  * ISAL-MED-02's patterns and ornaments (packages/brand/assets/patterns),
@@ -46,10 +49,18 @@ const formOf = (file: string) =>
 
 if (import.meta.main) {
   const files = (await readdir(patternsDir)).filter((f) => f.endsWith(".svg"));
+  const svg: Record<string, string> = Object.fromEntries(
+    await Promise.all(
+      files.map(async (file) => [file, await readFile(join(patternsDir, file), "utf8")])
+    )
+  );
   const targets = await Promise.all(
     files.map(async (file) => ({
       path: join(masksDir, file.replace(".svg", "-mask.svg")),
-      svg: maskOf(await readFile(join(patternsDir, file), "utf8"), formOf(file)),
+      svg: (() => {
+        const mask = maskOf(svg[file] ?? "", formOf(file));
+        return file.includes("ishtar") ? ishtarTile(mask) : mask;
+      })(),
     }))
   );
   if (process.argv.includes("--check")) {
