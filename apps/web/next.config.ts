@@ -1,10 +1,9 @@
-import { brand } from "@repo/config";
 import type { NextConfig } from "next";
-import { brandIcons } from "@/lib/brand-icons";
 import createNextIntlPlugin from "next-intl/plugin";
 import { env } from "@/env";
 import { formRedirects } from "@/lib/data/form-paths";
 import { config, withAnalyzer } from "@/lib/next-config";
+import { buildBrand as brand } from "@/lib/next-config/brand";
 import { MOVED } from "@/lib/next-config/moved";
 
 const withNextIntl = createNextIntlPlugin("./i18n/request.ts");
@@ -99,7 +98,7 @@ let nextConfig: NextConfig = {
         source: `${prefix}/diwan/media/design/kit/:path*`,
       })),
       // Browsers ask for /favicon.ico on their own: the brand's file.
-      { destination: brandIcons.favicon, source: "/favicon.ico" },
+      { destination: `/icons/${brand}-favicon.ico`, source: "/favicon.ico" },
     ],
     fallback: [],
   }),

@@ -1,5 +1,8 @@
 "use client";
 
+import { brand } from "@repo/config";
+import { LanguageList } from "@/components/language-list";
+import { partOfPath } from "@/lib/parts";
 import { Icon } from "@repo/brand/components/sal/icon";
 import { cn } from "@repo/brand/lib/utils";
 import { diwanPath, localizedPath } from "@repo/internationalization";
@@ -211,7 +214,10 @@ export const SiteHeader = ({
       })()}
       home={localizedPath(locale, "/")}
       language={
-        language ?? (
+        language ??
+        (brand === "isal" ? (
+          <LanguageList />
+        ) : (
           <Link
             className={cn(mastheadLink, "inline-flex items-center gap-1.5")}
             href={pathname}
@@ -221,7 +227,7 @@ export const SiteHeader = ({
             <Icon name="globe" />
             {tc("otherLanguage")}
           </Link>
-        )
+        ))
       }
       menu={
         account
@@ -268,10 +274,12 @@ export const SiteHeader = ({
           <Icon name="search" />
         </NextLink>
       }
+      part={partOfPath(pathname)}
       sections={sections.map((section) => ({
         current: pathname.startsWith(section.href),
         href: localizedPath(locale, section.href),
         label: t(section.key),
+        part: partOfPath(section.href),
       }))}
     />
   );

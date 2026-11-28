@@ -5,6 +5,7 @@
     "motto": "The paper and the pen.",
     "programLine": "a Society of Arts and Letters program",
     "language": "Language",
+    "languages": "Languages",
     "otherLanguage": "العربية",
     "theme": {
       "dark": "Dark mode",
@@ -5560,6 +5561,7 @@
       "metaTitle": "The paper and the pen",
       "title": "The paper and the pen.",
       "lede": "A society for literature, theater and the arts at the American University of Iraq – Baghdad, under a line of al‑Mutanabbi.",
+      "join": "Join the Society",
       "thisTerm": "Coming up",
       "allEvents": "The whole calendar",
       "closes": "Closes {date}",

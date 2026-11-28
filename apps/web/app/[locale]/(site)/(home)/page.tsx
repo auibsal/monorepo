@@ -1,3 +1,4 @@
+import { brand, project } from "@repo/config";
 import { SectionHead } from "@repo/brand/components/sal/section-head";
 import type { Locale } from "@repo/internationalization";
 import { formatLongDate } from "@repo/internationalization/format";
@@ -63,16 +64,43 @@ const Home = async ({ params }: HomeProps) => {
   const [latestEpisode] = episodes;
   const roles = (places ?? []).slice(0, 3);
   const editionTitle = call ? t("call") : t("edition");
+  const other = locale === "ar" ? "en" : "ar";
+  const mottos = project.motto;
 
   return (
     <>
       <section>
         <div className="mx-auto grid w-full max-w-6xl gap-8 px-4 py-16 sm:py-24">
-          <div className="grid gap-6">
-            <h1 className="type-display-xl max-w-4xl">{t("title")}</h1>
-            {/* Join is the header's (decisions.md, The site: one place for each link). */}
-            <p className="type-lede max-w-[34ch]">{t("lede")}</p>
-          </div>
+          {brand === "isal" ? (
+            // ISAL-MED-02's hero (the USWDS hero): the motto in the page's
+            // language with the other beside it, one line on what the
+            // Society is, and one Join button.
+            <div className="grid gap-8">
+              <div className="flex flex-wrap items-baseline gap-x-12 gap-y-4">
+                <h1 className="type-display-xl max-w-4xl">{t("title")}</h1>
+                <p
+                  className="type-display text-text-secondary"
+                  dir={other === "ar" ? "rtl" : "ltr"}
+                  lang={other}
+                >
+                  {mottos[other]}
+                </p>
+              </div>
+              <p className="type-lede max-w-[46ch]">{t("lede")}</p>
+              <Link
+                className="bg-accent text-on-accent hover:bg-accent/90 inline-flex h-12 items-center justify-self-start px-6 font-medium"
+                href="/join"
+              >
+                {t("join")}
+              </Link>
+            </div>
+          ) : (
+            <div className="grid gap-6">
+              <h1 className="type-display-xl max-w-4xl">{t("title")}</h1>
+              {/* Join is the header's (decisions.md, The site: one place for each link). */}
+              <p className="type-lede max-w-[34ch]">{t("lede")}</p>
+            </div>
+          )}
         </div>
       </section>
 

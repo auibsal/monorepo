@@ -17,7 +17,7 @@ interface LocaleDefinition {
  */
 export const localeDefinitions: Record<SupportedLocale, LocaleDefinition> = {
   ar: { dir: "rtl", intl: "ar-IQ", label: "العربية" },
-  ckb: { dir: "rtl", intl: "ckb-IQ", label: "کوردی" },
+  ckb: { dir: "rtl", intl: "ckb-IQ", label: "سۆرانی" },
   // British English: day-month-year dates, as used in Iraq.
   en: { dir: "ltr", intl: "en-US", label: "English" },
 };

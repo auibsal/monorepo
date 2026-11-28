@@ -1,8 +1,10 @@
 "use client";
 
 import { BrandLogo } from "@repo/brand/components/brand-logo";
+import { type Part, partStyle } from "@repo/brand/components/sal/pattern";
 import { Icon } from "@repo/brand/components/sal/icon";
 import { cn } from "@repo/brand/lib/utils";
+import { brand } from "@repo/config";
 import NextLink from "next/link";
 import { usePathname } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
@@ -11,6 +13,8 @@ import { ThemeToggle } from "./theme-toggle";
 
 interface MastheadSection {
   readonly current: boolean;
+  /** The part it leads to, for its committee color (ISAL-MED-02). */
+  readonly part?: Part;
   /** The full path, with the language prefix (localizedPath). */
   readonly href: string;
   readonly label: string;
@@ -26,6 +30,8 @@ interface MastheadProps {
   /** Phones and tablets: what the menu panel shows under the sections. */
   readonly menu?: (close: () => void) => ReactNode;
   readonly navLabel: string;
+  /** The part this page belongs to: its color is the thin bar at the top. */
+  readonly part?: Part;
   /** The search link, an icon with its label, before the language. */
   readonly search?: ReactNode;
   readonly sections: readonly MastheadSection[];
@@ -52,6 +58,7 @@ export const Masthead = ({
   language,
   menu,
   navLabel,
+  part = "society",
   search,
   sections,
 }: MastheadProps) => {
@@ -69,6 +76,15 @@ export const Masthead = ({
 
   return (
     <header className="border-line bg-surface text-text sticky top-0 z-40 border-b print:hidden">
+      {brand === "isal" ? (
+        // ISAL-MED-02: a part's pages carry its committee color as a thin
+        // bar at the top; everything else is the Society's, lapis.
+        <div
+          aria-hidden="true"
+          className="part-bar h-1"
+          style={partStyle(part)}
+        />
+      ) : null}
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-4 px-4 sm:px-6 lg:h-[4.75rem] lg:gap-10">
         <NextLink className="flex shrink-0 items-center gap-3" href={home}>
           <BrandLogo className="h-10 lg:h-14" height={56} locale={locale} />
@@ -82,10 +98,16 @@ export const Masthead = ({
                   className={cn(
                     mastheadLink,
                     "block border-b-[1.5px]",
-                    section.current ? "border-accent" : "border-transparent"
+                    section.current ? "border-accent" : "border-transparent",
+                    brand === "isal" && section.part && "part-tab"
                   )}
                   href={section.href}
                   onClick={close}
+                  style={
+                    brand === "isal" && section.part
+                      ? partStyle(section.part)
+                      : undefined
+                  }
                 >
                   {section.label}
                 </NextLink>
@@ -120,7 +142,7 @@ export const Masthead = ({
                   <NextLink
                     aria-current={section.current ? "page" : undefined}
                     className={cn(
-                      "block py-4 text-[1.75rem] leading-tight font-light tracking-[-0.02em]",
+                      "block py-4 text-[1.75rem] leading-tight font-[var(--type-title-weight,300)] tracking-[var(--type-title-tracking,-0.02em)]",
                       section.current && "text-accent"
                     )}
                     href={section.href}
