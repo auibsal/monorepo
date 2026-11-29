@@ -6,6 +6,7 @@
  * Needs: SUPABASE_INTEGRATION=1 API_URL=… PUBLISHABLE_KEY=… SECRET_KEY=…
  */
 import { createHash } from "node:crypto";
+import { inBrand } from "@repo/config";
 import type { Database } from "@repo/database";
 import { createClient } from "@supabase/supabase-js";
 import type { Update } from "grammy/types";
@@ -247,7 +248,7 @@ describe.skipIf(!enabled)("Hudhud", () => {
     );
 
     await bot.handleUpdate(press(`rsvp:${eventId}`, stranger));
-    expect(lastText()).toContain("Link your SAL account first");
+    expect(lastText()).toContain(inBrand("Link your SAL account first"));
   });
 
   test("opens the daily word as a Mini App", async () => {

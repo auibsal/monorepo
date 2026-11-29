@@ -70,8 +70,9 @@ export const signInWithPassword = async (page: Page, email: string) => {
       // While a new authenticator is set up the page shows its key, and
       // the setup gives the code itself.
       const key = readKeys()[email];
+      // The Society's name in the brand the site wears.
       const settingUp = page.getByAltText(
-        "QR code to add SAL to an authenticator app"
+        /^QR code to add .+ to an authenticator app$/u
       );
       if (!key || (await settingUp.isVisible())) {
         return;
