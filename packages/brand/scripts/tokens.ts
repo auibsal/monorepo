@@ -299,10 +299,47 @@ const APP_STYLES = new Set([
  * at their ISAL successors (crimson's role at lapis), so nothing in a
  * component names a brand.
  */
-/** A declaration as Biome formats it: a long one breaks after its name. */
+/** The items of a value list, split at its top-level commas. */
+const valueItems = (value: string) => {
+  const items: string[] = [];
+  let depth = 0;
+  let item = "";
+  for (const char of value) {
+    depth += char === "(" ? 1 : 0;
+    depth -= char === ")" ? 1 : 0;
+    if (char === "," && depth === 0) {
+      items.push(item.trim());
+      item = "";
+    } else {
+      item += char;
+    }
+  }
+  items.push(item.trim());
+  return items;
+};
+
+/**
+ * A declaration as Biome formats it: a long one breaks after its name, and
+ * a list still too long fills lines of 80 at its commas.
+ */
 const declaration = (name: string, value: string) => {
   const line = `  --${name}: ${value};`;
-  return line.length > 80 ? `  --${name}:\n    ${value};` : line;
+  if (line.length <= 80) {
+    return line;
+  }
+  const items = valueItems(value);
+  const lines: string[] = [];
+  let current = "   ";
+  for (const [index, item] of items.entries()) {
+    const piece = `${item}${index === items.length - 1 ? ";" : ","}`;
+    if (current.length > 3 && current.length + 1 + piece.length > 80) {
+      lines.push(current);
+      current = "   ";
+    }
+    current += ` ${piece}`;
+  }
+  lines.push(current);
+  return `  --${name}:\n${lines.join("\n")}`;
 };
 
 export const renderIsalTokens = (root: DtcgNode) => {
