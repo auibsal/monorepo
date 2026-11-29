@@ -3,7 +3,7 @@
  * permanent"): lowercase ASCII words joined by hyphens, made from the
  * English title and set automatically, never typed. A title only in Arabic
  * is written in Latin letters first, with the glossary's spellings for the
- * Society's own words (claude/glossary_ar.md) and a plain letter-for-letter
+ * Society's own words (claude/glossary.md) and a plain letter-for-letter
  * reading for the rest. Once published an address is fixed
  * (private.address_stays); a change then is a 308 in next.config.ts.
  */

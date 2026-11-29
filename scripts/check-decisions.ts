@@ -2,7 +2,7 @@
 /**
  * Checks the date line of claude/decisions.md, the read-only mirror of the
  * Claude project's file (replaced whole, never edited here): the first line
- * must read "# SAL: current decisions (source of truth, Wednesday,
+ * must read "# ISAL: current decisions (source of truth, Wednesday,
  * November 11, 2026)", a real day with its weekday right, not in the future.
  */
 import { readFile } from "node:fs/promises";
@@ -32,7 +32,7 @@ const WEEKDAYS = [
   "Saturday",
 ];
 const DATE_LINE =
-  /^# SAL: current decisions \(source of truth, (\w+), (\w+) (\d{1,2}), (\d{4})\)$/u;
+  /^# ISAL: current decisions \(source of truth, (\w+), (\w+) (\d{1,2}), (\d{4})\)$/u;
 const DAY = 24 * 60 * 60 * 1000;
 
 const problems: string[] = [];
@@ -64,7 +64,7 @@ if (match) {
   }
 } else {
   problems.push(
-    `The first line must read "# SAL: current decisions (source of truth, <Weekday>, <Month> <D>, <YYYY>)"; it reads "${first}".`
+    `The first line must read "# ISAL: current decisions (source of truth, <Weekday>, <Month> <D>, <YYYY>)"; it reads "${first}".`
   );
 }
 

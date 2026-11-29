@@ -79,7 +79,7 @@ hand. The nightly backup and how to restore it: `docs/platform/backups.md`.
 
 ## Docs
 
-- `claude/decisions.md` and `claude/glossary_ar.md`: the owner’s decisions and the Arabic glossary, a read-only mirror of the Claude project’s copies (replaced whole, never edited here)
+- `claude/decisions.md` and `claude/glossary.md`: the owner’s decisions and the glossary, a read-only mirror of the Claude project’s copies (replaced whole, never edited here)
 - `AGENTS.md`: the code conventions for people and AI agents
 - `packages/brand/BRAND-BOOK.md`: the brand rules
 - `docs/adr/`: the technical decisions and why
