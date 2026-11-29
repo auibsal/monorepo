@@ -137,7 +137,7 @@ export const Avatars: Story = {
   ),
 };
 
-// ── ISAL-MED-02 (from January 9, 2027) ─────────────────────────────────────
+// ── ISAL-MED-02 ────────────────────────────────────────────────────────────
 
 const LANGUAGES = [
   ["EN", "English, the primary: the Bookmark at the left."],

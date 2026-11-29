@@ -8,7 +8,7 @@ export const keys = () =>
       // preview URL on Vercel previews, http://localhost:3000 locally.
       NEXT_PUBLIC_SITE_URL: z.url(),
       // The brand a build wears, over project.json's `brand` (@repo/config):
-      // "isal" previews ISAL-MED-02 before the switch on January 9, 2027.
+      // Overrides `brand` in packages/config/project.json for one build.
       NEXT_PUBLIC_BRAND: z.enum(["sal", "isal"]).optional(),
     },
     // Treat KEY="" (as in .env.example) as unset.
