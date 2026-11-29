@@ -9,7 +9,7 @@ import {
 import localFont from "next/font/local";
 
 /**
- * The first brand's type, until the switch on January 9, 2027; under
+ * The first brand's type, until it is retired (PROGRESS.md); under
  * ISAL-MED-02 the app aliases this module to fonts-isal.ts
  * (apps/web/next.config.ts), so a page loads one brand's faces:
  * Ubuntu for everything on screen, in both languages, Light (300, with its italic) for display, Regular for text, Medium (500) for labels
