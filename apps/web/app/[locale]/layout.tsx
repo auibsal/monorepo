@@ -2,6 +2,8 @@ import { brand } from "@repo/config";
 import type { Metadata } from "next";
 import { iconMetadata } from "@/lib/brand-icons";
 import "./styles.css";
+// ISAL-MED-02's own rules; an empty file until the switch (next.config.ts).
+import "@repo/brand/styles/isal.css";
 import { DesignSystemProvider } from "@repo/brand";
 import { fonts } from "@repo/brand/lib/fonts";
 import { getDirection, locales } from "@repo/internationalization";

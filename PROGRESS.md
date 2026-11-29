@@ -15,7 +15,7 @@ Branch: `claude/new-session-qosn60`, one pull request per prompt.
 - [ ] **ISAL-MED-02 on Saturday, January 9, 2027:** set `"brand": "isal"`
   in `packages/config/project.json` and deploy. Afterwards, one pull
   request retires the first brand: the `sal` branches of `brand`, the
-  `--sal-*` palette and `fonts-sal.ts`, `assets/logos/sal-*`, the
+  `--sal-*` palette and the first brand's faces in `fonts.ts` (fonts-isal.ts takes its place), `assets/logos/sal-*`, the
   guilloche, `assets/mascot/*` (keeping `isal/`), and the first brand's
   bullets in AGENTS.md; `messages/isal` folds into the messages.
 - [ ] **ISAL-MED-02 follow-ups:** Sorani (`/ckb`) and Badini (`/kmr`)

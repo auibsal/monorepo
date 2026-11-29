@@ -62,7 +62,7 @@ const config: StorybookConfig = {
         import.meta.dirname,
         "..",
         "lib",
-        brand === "isal" ? "fonts-isal.ts" : "fonts-sal.ts"
+        brand === "isal" ? "fonts-isal.ts" : "fonts.ts"
       ),
     };
     return webpack;

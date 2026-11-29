@@ -156,7 +156,13 @@ describe("SAL tokens (packages/brand/assets/tokens.json)", () => {
   test("tokens.css files are generated from packages/brand/assets/tokens.json", () => {
     expect(
       readFileSync(join(import.meta.dirname, "styles", "tokens.css"), "utf8")
-    ).toBe(renderTokens(tokens) + renderIsalTokens(isal));
+    ).toBe(renderTokens(tokens));
+    expect(
+      readFileSync(
+        join(import.meta.dirname, "styles", "isal-tokens.css"),
+        "utf8"
+      )
+    ).toBe(renderIsalTokens(isal).trimStart());
     expect(
       readFileSync(join(brandTokensPath, "..", "tokens.css"), "utf8")
     ).toBe(renderBrandTokens(tokens));

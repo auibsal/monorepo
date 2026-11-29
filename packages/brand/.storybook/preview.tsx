@@ -4,6 +4,7 @@ import { withThemeByDataAttribute } from "@storybook/addon-themes";
 import type { Preview } from "@storybook/react";
 
 import "@repo/brand/styles/globals.css";
+import "@repo/brand/styles/isal.css";
 
 // The brand the stories wear, as the app's <html> carries it (@repo/config).
 if (typeof document !== "undefined") {

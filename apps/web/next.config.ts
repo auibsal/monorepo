@@ -22,15 +22,15 @@ let nextConfig: NextConfig = {
   // Pages are prerendered around what each request needs; published
   // reads stay cached by tag and are refreshed on publish (lib/supabase.ts).
   cacheComponents: true,
-  // One brand's faces per build (@repo/config, `brand`): the brand package's
-  // fonts module is the brand's own file, so the other brand's are never loaded.
+  // One brand per build (@repo/config, `brand`): under ISAL-MED-02 the
+  // brand package's fonts module is its own file, so the first brand's faces
+  // are never loaded; before the switch its stylesheet is an empty file, so
+  // the site's CSS stays one file (the performance budget).
   turbopack: {
-    resolveAlias: {
-      "@repo/brand/lib/fonts":
-        brand === "isal"
-          ? "@repo/brand/lib/fonts-isal"
-          : "@repo/brand/lib/fonts-sal",
-    },
+    resolveAlias:
+      brand === "isal"
+        ? { "@repo/brand/lib/fonts": "@repo/brand/lib/fonts-isal" }
+        : { "@repo/brand/styles/isal.css": "@repo/brand/styles/isal-off.css" },
   },
   headers: async () => [
     // The API routes answer with JSON, CSV or a calendar (audit E5): the

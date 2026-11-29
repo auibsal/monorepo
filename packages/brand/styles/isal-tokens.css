@@ -1,0 +1,104 @@
+/* ISAL-MED-02 Brand and Identity (data-brand="isal" on <html>), generated from packages/brand/assets/isal/tokens.json. */
+[data-brand="isal"] {
+  --isal-lapis-70: #1d3c78;
+  --isal-lapis-20: #b1c9f2;
+  --isal-clay-50: #a65a33;
+  --isal-clay-20: #f9ba9c;
+  --isal-crimson-60: #9c213e;
+  --isal-crimson-20: #fdb4bb;
+  --isal-teal-60: #1f6f6b;
+  --isal-teal-20: #9fd1ce;
+  --isal-green-60: #2f6b45;
+  --isal-green-20: #a8d1b4;
+  --isal-ochre-60: #8a6420;
+  --isal-ochre-20: #e2c395;
+  --isal-plum-70: #6b3a5e;
+  --isal-plum-20: #e2bed7;
+  --sal-crimson: #1d3c78;
+  --sal-crimson-700: #112e65;
+  --sal-ink: #273236;
+  --sal-paper: #f5f2ee;
+  --sal-stone: #e2ddd6;
+  --sal-ash: #5c6568;
+  --sal-mist: #a3acaf;
+  --sal-slate: #33403f;
+  --sal-duration-quick: 120ms;
+  --sal-duration-base: 200ms;
+  --sal-duration-slow: 320ms;
+  --sal-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --brand-font-sans: var(--font-kufam), Kufam, system-ui, sans-serif;
+  --brand-font-read: var(--font-scheherazade), "Scheherazade New", Kufam, serif;
+  --brand-font-mono:
+    var(--font-ubuntu-mono), "Ubuntu Mono", ui-monospace, monospace;
+  --brand-font-signature:
+    var(--font-mrs-saint), var(--font-nastaliq), "Mrs Saint Delafield", cursive;
+  --brand-font-signature-ar: var(--font-nastaliq), "Noto Nastaliq Urdu", serif;
+  --type-display-xl-size: 120px;
+  --type-display-xl-weight: 400;
+  --type-display-xl-leading: 1.05;
+  --type-display-xl-tracking: 0em;
+  --type-display-size: 64px;
+  --type-display-weight: 400;
+  --type-display-leading: 1.1;
+  --type-display-tracking: 0em;
+  --type-title-size: 40px;
+  --type-title-weight: 400;
+  --type-title-leading: 1.2;
+  --type-title-tracking: 0em;
+  --type-heading-size: 26px;
+  --type-heading-weight: 400;
+  --type-heading-leading: 1.3;
+  --type-heading-tracking: 0em;
+  --type-lede-size: 20px;
+  --type-lede-weight: 400;
+  --type-lede-leading: 1.5;
+  --type-lede-tracking: 0em;
+  --type-body-size: 17px;
+  --type-body-weight: 400;
+  --type-body-leading: 1.6;
+  --type-body-tracking: 0em;
+  --type-caption-size: 16px;
+  --type-caption-weight: 400;
+  --type-caption-leading: 1.45;
+  --type-caption-tracking: 0em;
+  --type-label-size: 12px;
+  --type-label-weight: 500;
+  --type-label-leading: 1.4;
+  --type-label-tracking: 0.08em;
+  --type-read-body-size: 20px;
+  --type-read-body-weight: 400;
+  --type-read-body-leading: 1.7;
+  --type-read-body-tracking: 0em;
+  --focus-width: 0.25rem;
+  --focus-offset: 0rem;
+}
+
+/* Light mode, and paper that stays light in dark mode (certificates, letters, the card). */
+[data-brand="isal"],
+[data-brand="isal"] [data-theme="light"] {
+  --surface: #ffffff;
+  --surface-reading: #f5f2ee;
+  --text: #273236;
+  --text-secondary: #5c6568;
+  --accent: #1d3c78;
+  --on-accent: #ffffff;
+  --line: #e2ddd6;
+  --band: #1d3c78;
+  --on-band: #ffffff;
+  --footer: #273236;
+}
+
+/* Dark mode: the scale turned over; links in lapis-20; no brand color on ink. */
+[data-brand="isal"][data-theme="dark"],
+[data-brand="isal"] [data-theme="dark"] {
+  --surface: #141a1d;
+  --surface-reading: #1c2427;
+  --text: #ece8e1;
+  --text-secondary: #a3acaf;
+  --accent: #b1c9f2;
+  --on-accent: #273236;
+  --line: #33403f;
+  --band: #1d3c78;
+  --on-band: #ffffff;
+  --footer: #273236;
+}

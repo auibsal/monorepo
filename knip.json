@@ -18,7 +18,7 @@
     },
     "packages/brand": {
       "ignore": ["assets/**", "components/ui/**"],
-      "entry": ["lib/fonts-isal.ts"]
+      "entry": ["lib/fonts-isal.ts", "styles/isal-off.css"]
     }
   }
 }

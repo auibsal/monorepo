@@ -261,8 +261,39 @@ interface TypographyValue {
   lineHeight: number;
 }
 
+/** The parts' colors on the site, and each one's grade 20 for the dark page. */
+const APP_COLORS = [
+  "lapis.70",
+  "lapis.20",
+  "clay.50",
+  "clay.20",
+  "crimson.60",
+  "crimson.20",
+  "teal.60",
+  "teal.20",
+  "green.60",
+  "green.20",
+  "ochre.60",
+  "ochre.20",
+  "plum.70",
+  "plum.20",
+] as const;
+
+/** The screen styles the site's type utilities read (globals.css). */
+const APP_STYLES = new Set([
+  "display-xl",
+  "display",
+  "title",
+  "heading",
+  "lede",
+  "body",
+  "caption",
+  "label",
+  "read-body",
+]);
+
 /**
- * The ISAL block of styles/tokens.css: everything under data-brand="isal"
+ * styles/isal-tokens.css (loaded through styles/isal.css only under ISAL-MED-02): everything under data-brand="isal"
  * on <html> (@repo/config, `brand`). The palette is `--isal-*`; the first
  * brand's palette names that components and print styles read are pointed
  * at their ISAL successors (crimson's role at lapis), so nothing in a
@@ -287,19 +318,13 @@ export const renderIsalTokens = (root: DtcgNode) => {
     "",
     '/* ISAL-MED-02 Brand and Identity (data-brand="isal" on <html>), generated from packages/brand/assets/isal/tokens.json. */',
     '[data-brand="isal"] {',
-    ...take("color.").map(
-      ([path, value]) =>
-        `  --isal-${cssName(path.slice("color.".length))}: ${cssValue(value)};`
+    // Only what the app reads (the CSS stays in one chunk): each part's
+    // color and its grade 20. The whole scale, the USWDS theme tokens and
+    // the rest are in assets/isal/tokens.css and the DTCG file.
+    ...APP_COLORS.map(
+      (path) =>
+        `  --isal-${cssName(path)}: ${cssValue(tokens.get(`color.${path}`))};`
     ),
-    ...take("uswds.").map(
-      ([path, value]) => `  --${cssName(path)}: ${cssValue(value)};`
-    ),
-    ...[
-      ...take("spacing."),
-      ...take("breakpoint."),
-      ...take("radius."),
-      ...take("stroke."),
-    ].map(([path, value]) => `  --isal-${cssName(path)}: ${cssValue(value)};`),
     `  --sal-crimson: ${cssValue(tokens.get("color.lapis.70"))};`,
     `  --sal-crimson-700: ${cssValue(tokens.get("color.lapis.80"))};`,
     `  --sal-ink: ${cssValue(tokens.get("color.ink"))};`,
@@ -326,6 +351,9 @@ export const renderIsalTokens = (root: DtcgNode) => {
     ...take("typography.").flatMap(([path, value]) => {
       const style = value as TypographyValue;
       const name = cssName(path.slice("typography.".length));
+      if (!APP_STYLES.has(name)) {
+        return [];
+      }
       return [
         `  --type-${name}-size: ${style.fontSize};`,
         `  --type-${name}-weight: ${style.fontWeight};`,
@@ -426,8 +454,12 @@ if (import.meta.main) {
   const isal = JSON.parse(await readFile(isalTokensPath, "utf8")) as DtcgNode;
   const targets = [
     {
-      css: renderTokens(tokens) + renderIsalTokens(isal),
+      css: renderTokens(tokens),
       path: join(import.meta.dirname, "..", "styles", "tokens.css"),
+    },
+    {
+      css: renderIsalTokens(isal).trimStart(),
+      path: join(import.meta.dirname, "..", "styles", "isal-tokens.css"),
     },
     {
       css: renderBrandTokens(tokens),

@@ -8,6 +8,8 @@ import type NextError from "next/error";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import "./[locale]/styles.css";
+// ISAL-MED-02's own rules; an empty file until the switch (next.config.ts).
+import "@repo/brand/styles/isal.css";
 
 interface GlobalErrorProperties {
   readonly error: NextError & { digest?: string };

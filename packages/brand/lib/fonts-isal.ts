@@ -16,7 +16,7 @@ import {
  * signatures, Mrs Saint Delafield (English) and Noto Nastaliq Urdu
  * (Arabic, Sorani and Badini), never preloaded.
  *
- * The app loads this file or fonts-sal.ts, by the brand it wears
+ * The app loads this file in place of fonts.ts under ISAL-MED-02
  * (@repo/config `brand`; apps/web/next.config.ts aliases `@repo/brand/lib/fonts`),
  * so a page only ever loads one brand's faces.
  */
