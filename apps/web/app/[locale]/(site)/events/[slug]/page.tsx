@@ -166,7 +166,13 @@ const EventView = async ({
             {t("hostedBy", { partner: localized(host, "name", locale) })}
           </p>
         ) : null}
-        <p className="type-body flex flex-wrap gap-x-4 gap-y-1" data-when>
+        {/* One line each on a phone, side by side from sm: whether the two fit
+            on one line never depends on the font, so nothing moves when it
+            loads (the performance budget's layout shift). */}
+        <p
+          className="type-body flex flex-col gap-x-4 gap-y-1 sm:flex-row"
+          data-when
+        >
           <span className="inline-flex items-center gap-1.5">
             <Icon name="calendar" />
             {formatLongDate(event.starts_at, locale)}
