@@ -26,13 +26,18 @@
   --sal-duration-base: 200ms;
   --sal-duration-slow: 320ms;
   --sal-ease-standard: cubic-bezier(0.2, 0, 0, 1);
-  --brand-font-sans: var(--font-kufam), Kufam, system-ui, sans-serif;
-  --brand-font-read: var(--font-scheherazade), "Scheherazade New", Kufam, serif;
+  --brand-font-sans: var(--font-kufam, Kufam), Kufam, system-ui, sans-serif;
+  --brand-font-read:
+    var(--font-scheherazade, "Scheherazade New"), "Scheherazade New", Kufam,
+    serif;
   --brand-font-mono:
-    var(--font-ubuntu-mono), "Ubuntu Mono", ui-monospace, monospace;
+    var(--font-ubuntu-mono, "Ubuntu Mono"), "Ubuntu Mono", ui-monospace,
+    monospace;
   --brand-font-signature:
-    var(--font-mrs-saint), var(--font-nastaliq), "Mrs Saint Delafield", cursive;
-  --brand-font-signature-ar: var(--font-nastaliq), "Noto Nastaliq Urdu", serif;
+    var(--font-mrs-saint, "Mrs Saint Delafield"),
+    var(--font-nastaliq, "Noto Nastaliq Urdu"), "Mrs Saint Delafield", cursive;
+  --brand-font-signature-ar:
+    var(--font-nastaliq, "Noto Nastaliq Urdu"), "Noto Nastaliq Urdu", serif;
   --type-display-xl-size: 120px;
   --type-display-xl-weight: 400;
   --type-display-xl-leading: 1.05;

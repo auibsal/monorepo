@@ -337,16 +337,22 @@ export const renderIsalTokens = (root: DtcgNode) => {
     `  --sal-duration-base: ${cssValue(tokens.get("duration.base"))};`,
     `  --sal-duration-slow: ${cssValue(tokens.get("duration.slow"))};`,
     `  --sal-ease-standard: ${cssValue(tokens.get("easing.standard"))};`,
-    declaration("brand-font-sans", `var(--font-kufam), ${font("sans")}`),
-    declaration("brand-font-read", `var(--font-scheherazade), ${font("read")}`),
-    declaration("brand-font-mono", `var(--font-ubuntu-mono), ${font("mono")}`),
+    declaration("brand-font-sans", `var(--font-kufam, Kufam), ${font("sans")}`),
+    declaration(
+      "brand-font-read",
+      `var(--font-scheherazade, "Scheherazade New"), ${font("read")}`
+    ),
+    declaration(
+      "brand-font-mono",
+      `var(--font-ubuntu-mono, "Ubuntu Mono"), ${font("mono")}`
+    ),
     declaration(
       "brand-font-signature",
-      `var(--font-mrs-saint), var(--font-nastaliq), ${font("sign-en")}`
+      `var(--font-mrs-saint, "Mrs Saint Delafield"), var(--font-nastaliq, "Noto Nastaliq Urdu"), ${font("sign-en")}`
     ),
     declaration(
       "brand-font-signature-ar",
-      `var(--font-nastaliq), ${font("sign-ar")}`
+      `var(--font-nastaliq, "Noto Nastaliq Urdu"), ${font("sign-ar")}`
     ),
     ...take("typography.").flatMap(([path, value]) => {
       const style = value as TypographyValue;
