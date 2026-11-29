@@ -1,3 +1,4 @@
+import { inBrand } from "@repo/config";
 import { describe, expect, it, vi } from "vitest";
 import { sundayText } from "./feeds";
 
@@ -29,7 +30,7 @@ describe("Hudhud's Sunday note", () => {
         },
       ] as never
     );
-    expect(text).toContain("<b>This week at SAL</b>");
+    expect(text).toContain(inBrand("<b>This week at SAL</b>"));
     expect(text).toMatch(EVENT_LINE);
     expect(text).toContain("<b>Open calls</b>");
     expect(text).toMatch(CALL_LINE);

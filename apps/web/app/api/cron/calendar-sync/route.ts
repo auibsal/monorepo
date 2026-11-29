@@ -30,7 +30,7 @@ const sync = async (request: Request) => {
     const response = await fetch(url, {
       headers: {
         accept: "text/calendar",
-        "user-agent": "auibsal.org calendar sync (+https://auibsal.org)",
+        "user-agent": `${project.domain} calendar sync (+${project.url})`,
       },
       // AUIB's server is sometimes slow; the run has a minute in all.
       signal: AbortSignal.timeout(40_000),

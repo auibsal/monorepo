@@ -1,4 +1,5 @@
 import { Guilloche, seedFromText } from "@repo/brand/components/sal/guilloche";
+import { brand } from "@repo/config";
 import type { Locale } from "@repo/internationalization";
 import { localizedPath } from "@repo/internationalization";
 import { formatPlainDate } from "@repo/internationalization/format";
@@ -226,19 +227,32 @@ const CertificatePage = async ({ params }: CertificateParams) => {
           : t("valid")}
       </p>
       <Rows rows={rows} />
-      {certificate.serial ? (
-        <figure className="grid justify-items-start gap-2">
-          <Guilloche
-            className="size-40"
-            number={seedFromText(certificate.serial)}
-            stroke="stroke-text"
-          />
-          <figcaption className="type-caption">{t("pattern")}</figcaption>
-        </figure>
-      ) : null}
+      <SerialPattern caption={t("pattern")} serial={certificate.serial} />
       <p className="type-caption">{t(`signedBy.${kind}`)}</p>
     </div>
   );
 };
+
+/**
+ * The first brand's rosette from the serial (its certificate draws the
+ * same one). ISAL-MED-02's certificates carry the rosette border instead.
+ */
+const SerialPattern = ({
+  caption,
+  serial,
+}: {
+  readonly caption: string;
+  readonly serial: string | null;
+}) =>
+  serial && brand !== "isal" ? (
+    <figure className="grid justify-items-start gap-2">
+      <Guilloche
+        className="size-40"
+        number={seedFromText(serial)}
+        stroke="stroke-text"
+      />
+      <figcaption className="type-caption">{caption}</figcaption>
+    </figure>
+  ) : null;
 
 export default CertificatePage;

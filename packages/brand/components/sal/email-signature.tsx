@@ -1,3 +1,4 @@
+import { allInBrand } from "@repo/config";
 import { cn, dirOf } from "../../lib/utils";
 
 /**
@@ -6,7 +7,7 @@ import { cn, dirOf } from "../../lib/utils";
  * seat; the Society's name; the motto; the site and the handle; and the
  * paperless line. Arabic is its own edition, never under the English.
  */
-const EMAIL_SIGNATURE = {
+const EMAIL_SIGNATURE = allInBrand({
   ar: {
     links: "auibsal.org · @auibsal",
     motto: "والقرطاسُ والقلمُ.",
@@ -19,7 +20,7 @@ const EMAIL_SIGNATURE = {
     paperless: "Paperless by default. Printed with purpose.",
     society: "AUIB Society of Arts and Letters",
   },
-} as const;
+} as const);
 
 /** The signature as plain text, one line each, for mail apps without HTML. */
 export const emailSignatureText = (

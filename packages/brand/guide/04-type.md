@@ -1,58 +1,17 @@
 # Type
 
-## Ubuntu, set like a book
+One Kufic family for the Society's voice, one Naskh for Qirtas, one mono for codes, and two hands for signatures. All from Google Fonts, under the SIL Open Font License or the Ubuntu Font License.
 
-Ubuntu speaks for the Society in English and in Arabic: one family for both languages, as AUIB uses it. The range: Light for display, Regular for reading, Medium for labels.
+| Face | Role | Weights |
+| --- | --- | --- |
+| Kufam | Everything the Society writes: the logo, headlines, text on screens, documents and letters, menus, buttons, labels, signs; the Qirtas nameplate | Regular 400, Medium 500, Bold 700 |
+| Scheherazade New | Qirtas only: the body of its pieces, in all four languages | Regular 400, Bold 700 |
+| Ubuntu Mono | Codes only: document and form codes, member and card numbers | Regular 400 |
+| Mrs Saint Delafield | English signatures | Regular |
+| Noto Nastaliq Urdu | Arabic, Sorani and Badini signatures | Regular |
 
-| Style | Screen | Print (A4) | Post (1080) | Weight | Use |
-| --- | --- | --- | --- | --- | --- |
-| Display | 124 · 72 px | 58 pt | 160 px | Light | Titles, the motto, large dates; one color |
-| Title | 44 px | — | — | Light | Section titles, standing alone |
-| Heading | 28 px | 18 pt | — | Regular | List items, card titles |
-| Lede | 21 px | 17 pt | 38 px | Regular | One sentence under a title |
-| Body | 17 px | 10.5 pt | — | Regular | 1.6 leading, 60–70 characters a line |
-| Label | 12 px | 7.8 pt | 28 px | Medium | Field names, columns, metadata. Never above a headline |
-| Code | 12 px | 9 pt | — | Mono | SAL-GOV-01 · `semester-report`; six-word typewriter lines |
-
-- **Arabic.** Ubuntu Regular: its Arabic has no Light and no italic, so display is Regular. 1.3 leading for display, 1.6–2.0 for text. Never tracked. `dir="rtl"`, `lang="ar"`, Western digits.
-- **Inside Qirtas.** The body of Qirtas's pieces is set in Markazi Text for reading, in English and in Arabic: one family drawn for both scripts. It runs small, so it is set about a fifth larger than Ubuntu text. Qirtas's nameplate, headlines and interface stay Ubuntu.
-- **Bold.** For the logo and for emphasis inside a sentence. Never for headlines.
-
-Ubuntu, Ubuntu Mono and Markazi Text are free from Google Fonts. Ubuntu's Arabic files are not on Google Fonts: they ship with the design system and are served under the one family name, Ubuntu, for Arabic text only. Never substitute another Arabic face, and never call it anything but Ubuntu.
-
-## The type scale
-
-Every size has a name. Use the names in code and templates, never a size picked by eye. Each one is shown at its size in Foundations → Type.
-
-| Style | Size / leading | Weight | Use |
-| --- | --- | --- | --- |
-| **Screens · Ubuntu** | | | |
-| `display-xl` | 124 px / 0.98 | 300 | The home page's motto and one-word bands ("Come in."). Scales down to 56 px on phones. One color. |
-| `display` | 72 px / 1.0 | 300 | Page titles: About, Join, an article headline. |
-| `title` | 44 px / 1.1 | 300 | Section titles, standing alone; at most a text link at the end of the line. |
-| `heading` | 28 px / 1.25 | 400 | List items and card titles: an event, a story. |
-| `lede` | 21 px / 1.5 | 400 | One sentence under a title. |
-| `body` | 17 px / 1.6 | 400 | Running text and interface copy, 60–70 characters a line. |
-| `label` | 12 px / 1.4 | 500 | Small tracked capitals: field names, dates under numerals, footer headings. Never above a headline, never sentences, never Arabic. |
-| `caption` | 13.5 px / 1.45 | 400 | Bylines, captions and meta in text-secondary. The section goes here, under the headline. |
-| **Print (A4) · Ubuntu** | | | |
-| `print-display` | 77.33 px / 1.0 | 300 | 58 pt. Cover and section titles, Light, in ink. |
-| `print-lede` | 22.67 px / 1.35 | 300 | 17 pt. One sentence under a title. |
-| `print-heading` | 24 px / 1.25 | 400 | 18 pt. Headings within a page. |
-| `print-body` | 14 px / 1.55 | 400 | 10.5 pt. Body text. |
-| `print-caption` | 11.33 px / 1.4 | 400 | 8.5 pt. Captions and notes in text-secondary. |
-| `print-label` | 10.4 px / 1.3 | 500 | Small tracked labels on forms and covers. |
-| **Social (1080 px posts) · Ubuntu** | | | |
-| `post-display` | 160 px / 1.0 | 300 | Two to five words with a full stop, in one color. |
-| `post-lede` | 38 px / 1.4 | 400 | One sentence under the headline. |
-| `post-meta` | 28 px / 1.4 | 500 | The date or link and @auibsal at the bottom start. |
-| **Arabic · Ubuntu** | | | |
-| `ar-display` | 64 px / 1.3 | 400 | Arabic headlines and the motto on Arabic pages. Regular, never tracked. |
-| `ar-heading` | 30 px / 1.6 | 400 | Arabic section titles and list headings. |
-| `ar-body` | 18.5 px / 1.9 | 400 | Arabic body text, one step larger than body. |
-| `ar-post` | 132 px / 1.3 | 400 | Arabic post headlines on 1080 px posts. The sentence is 42 px and the meta 30 px. |
-| **Qirtas reading · Markazi Text** | | | |
-| `read-dek` | 26 px / 1.5 | 400 | The standfirst under a Qirtas headline. |
-| `read-body` | 21 px / 1.6 | 400 | Article text in Qirtas, English and Arabic, in two columns on wide screens. |
-| **Mono · Ubuntu Mono** | | | |
-| `code` | 12 px / 1.3 | 400 | Document codes, form numbers, six-word typewriter lines. |
+- Kufam has no Light weight: headlines are **Regular**, one color, sentence case, standing alone (no kicker or label above a headline, no exclamation marks). Labels are Medium, small tracked capitals (never in Arabic). Bold is reserved for the logo and the nameplate.
+- Arabic, Sorani and Badini: about 10% larger than Latin beside them; leading 1.3 for display, 1.8–2.0 for text; never tracked, no capitals styles, no italic, no manual tatweel; Latin digits; the Iraqi month names.
+- **Signatures:** the signer's name in the script hand above the line; the printed name, seat and "Signed electronically on [date]" in Kufam below it.
+- **Hierarchy** (USWDS's scale): display-xl 120 px (56 on phones), display 64, title 40, heading 26, lede 20, body 17, caption 16, label 12; print: covers 40–46 pt, sections 30 pt, headings 12.5 pt, body 9.5–10 pt, captions 7.5–8 pt; posts: headline 140 px, sentence 38 px, meta 28 px.
+- Retired with the first brand: Ubuntu, Ubuntu Arabic, Markazi Text and Aref Ruqaa.

@@ -303,7 +303,7 @@ export const runBroadcast = async (admin: AdminClient, job: BroadcastJob) => {
       return;
     }
     const segment = ok(
-      await client().segments.create({ name: `auibsal.org ${job.key}` }),
+      await client().segments.create({ name: `${project.domain} ${job.key}` }),
       "segment"
     );
     row.segment_id = segment.id;

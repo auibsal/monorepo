@@ -3,6 +3,7 @@ import createNextIntlPlugin from "next-intl/plugin";
 import { env } from "@/env";
 import { formRedirects } from "@/lib/data/form-paths";
 import { config, withAnalyzer } from "@/lib/next-config";
+import { buildBrand as brand } from "@/lib/next-config/brand";
 import { MOVED } from "@/lib/next-config/moved";
 
 const withNextIntl = createNextIntlPlugin("./i18n/request.ts");
@@ -21,6 +22,16 @@ let nextConfig: NextConfig = {
   // Pages are prerendered around what each request needs; published
   // reads stay cached by tag and are refreshed on publish (lib/supabase.ts).
   cacheComponents: true,
+  // One brand per build (@repo/config, `brand`): under ISAL-MED-02 the
+  // brand package's fonts module is its own file, so the first brand's faces
+  // are never loaded; before the switch its stylesheet is an empty file, so
+  // the site's CSS stays one file (the performance budget).
+  turbopack: {
+    resolveAlias:
+      brand === "isal"
+        ? { "@repo/brand/lib/fonts": "@repo/brand/lib/fonts-isal" }
+        : { "@repo/brand/styles/isal.css": "@repo/brand/styles/isal-off.css" },
+  },
   headers: async () => [
     // The API routes answer with JSON, CSV or a calendar (audit E5): the
     // sniffing headers the pages get, and never framed or indexed (HSTS is
@@ -56,6 +67,10 @@ let nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "/api/design/[...path]": ["./design/**/*"],
     "/api/email/signature": ["../../packages/brand/assets/fonts/*.ttf"],
+    "/api/seal": ["../../packages/brand/assets/logos/isal/*seal-lapis.svg"],
+    "/api/wallet/rosette/[number]": [
+      "../../packages/brand/assets/patterns/*.svg",
+    ],
   },
   // Off: with it, a missing event or piece answered 200 (its shared shell
   // streams first) and a piece's text-size buttons stopped answering.
@@ -81,10 +96,14 @@ let nextConfig: NextConfig = {
   // Diwan's routes.
   rewrites: async () => ({
     afterFiles: [],
-    beforeFiles: LANGUAGE_PREFIXES.map((prefix) => ({
-      destination: "/api/design/:path*",
-      source: `${prefix}/diwan/media/design/kit/:path*`,
-    })),
+    beforeFiles: [
+      ...LANGUAGE_PREFIXES.map((prefix) => ({
+        destination: "/api/design/:path*",
+        source: `${prefix}/diwan/media/design/kit/:path*`,
+      })),
+      // Browsers ask for /favicon.ico on their own: the brand's file.
+      { destination: `/icons/${brand}-favicon.ico`, source: "/favicon.ico" },
+    ],
     fallback: [],
   }),
 };

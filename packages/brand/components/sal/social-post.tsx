@@ -1,3 +1,4 @@
+import { project } from "@repo/config";
 import type { ReactNode } from "react";
 import { logos } from "../../lib/logos";
 import { cn } from "../../lib/utils";
@@ -64,7 +65,7 @@ export const SocialPost = ({
   className,
   date,
   ground,
-  handle = "@auibsal",
+  handle = `@${project.handle}`,
   headline,
   lang = "en",
   lede,
@@ -86,7 +87,7 @@ export const SocialPost = ({
       >
         {/* biome-ignore lint/performance/noImgElement: SVG lockup, served as supplied */}
         <img
-          alt="AUIB Society of Arts and Letters"
+          alt={project.name}
           className="absolute w-auto"
           height={132}
           src={style.dark ? lockup.onDark : lockup.onLight}

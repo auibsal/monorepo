@@ -4,6 +4,7 @@ import { FormPage } from "@repo/brand/components/sal/form-page";
 import { Checkbox } from "@repo/brand/components/ui/checkbox";
 import { Input } from "@repo/brand/components/ui/input";
 import { Label } from "@repo/brand/components/ui/label";
+import { code } from "@repo/config";
 import type { Locale } from "@repo/internationalization";
 import { apiPath } from "@repo/internationalization";
 import { formatLongDate } from "@repo/internationalization/format";
@@ -615,7 +616,7 @@ const FormEditor = ({
   return (
     <div className="mx-auto grid w-full max-w-2xl gap-6 px-4 py-10">
       <FormPage
-        code="SAL-EXB-01"
+        code={code("EXB-01")}
         date={formatLongDate(new Date(), locale, true)}
         dateLabel={t("date")}
         kept={t("kept")}

@@ -3,6 +3,7 @@
 import { Button } from "@repo/brand/components/ui/button";
 import { Input } from "@repo/brand/components/ui/input";
 import { Label } from "@repo/brand/components/ui/label";
+import { project } from "@repo/config";
 import { Link } from "@repo/internationalization/navigation";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
@@ -120,7 +121,7 @@ const useSetup = () => {
       }
       const result = await supabase.auth.mfa.enroll({
         factorType: "totp",
-        friendlyName: "SAL",
+        friendlyName: project.shortName,
       });
       if (result.error) {
         throw result.error;

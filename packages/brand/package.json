@@ -9,6 +9,7 @@
     "clean": "git clean -xdf .cache .turbo dist node_modules storybook-static",
     "dev": "storybook dev -p 6006",
     "icons": "bun scripts/icons.ts",
+    "patterns": "bun scripts/patterns.ts",
     "print": "bun scripts/print.ts",
     "test": "vitest run",
     "tokens": "bun scripts/tokens.ts",

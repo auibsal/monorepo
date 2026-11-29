@@ -1,4 +1,9 @@
+import { brand } from "@repo/config";
+import type { Metadata } from "next";
+import { iconMetadata } from "@/lib/brand-icons";
 import "./styles.css";
+// ISAL-MED-02's own rules; an empty file until the switch (next.config.ts).
+import "@repo/brand/styles/isal.css";
 import { DesignSystemProvider } from "@repo/brand";
 import { fonts } from "@repo/brand/lib/fonts";
 import { getDirection, locales } from "@repo/internationalization";
@@ -27,6 +32,9 @@ export const viewport: Viewport = {
   ],
 };
 
+/** The brand's icons on every page (lib/brand-icons.ts). */
+export const metadata: Metadata = { icons: iconMetadata };
+
 /**
  * The one document for the whole site: the public pages ((site)) and the
  * Diwan add their messages inside it and share one masthead and
@@ -47,7 +55,13 @@ const LocaleLayout = async ({ children, params }: LocaleLayoutProperties) => {
 
   return (
     // The theme script sets data-theme on <html> before React hydrates.
-    <html className={fonts} dir={dir} lang={locale} suppressHydrationWarning>
+    <html
+      className={fonts}
+      data-brand={brand}
+      dir={dir}
+      lang={locale}
+      suppressHydrationWarning
+    >
       <head>
         <script
           // biome-ignore lint/security/noDangerouslySetInnerHtml: our own constant script, no input

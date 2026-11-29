@@ -1,9 +1,12 @@
 "use client";
 
+import { brand } from "@repo/config";
+import type { CSSProperties } from "react";
 import QRCode from "react-qr-code";
 import { cn, dirOf } from "../../lib/utils";
 import { BrandLogo } from "../brand-logo";
 import { Guilloche } from "./guilloche";
+import { rosetteOffset } from "./pattern";
 
 /** The card number as printed: five digits (No. 00042). */
 export const cardNumber = (value: number) => String(value).padStart(5, "0");
@@ -45,6 +48,11 @@ export interface MembershipCardProps {
   readonly qr: { readonly left?: number; readonly value: string | null };
   /** "Since 2026", already formatted. */
   readonly since?: string;
+  /**
+   * ISAL-MED-02's foot line, already formatted: "Member since 2026 · Valid
+   * through August 31, 2027".
+   */
+  readonly term?: string;
   /** "Membership card". */
   readonly title: string;
 }
@@ -60,7 +68,106 @@ export interface MembershipCardProps {
  * certificate: it keeps the light theme, and it holds still (no tilt, sheen
  * or turning pattern; the live QR is what shows the card is current).
  */
-export const MembershipCard = ({
+export const MembershipCard = (props: MembershipCardProps) =>
+  brand === "isal" ? <IsalCard {...props} /> : <FirstCard {...props} />;
+
+/** The card's rosette band, from its number (the check page shows it too). */
+export const RosetteBand = ({
+  className,
+  number,
+}: {
+  readonly className?: string;
+  readonly number: number;
+}) => (
+  <div
+    aria-hidden="true"
+    className={cn("isal-pattern h-[4.35rem]", className)}
+    data-form="fill"
+    style={
+      {
+        "--part": "var(--isal-lapis-70)",
+        "--pattern-mask":
+          'url("/brand/isal/patterns/ISAL-MED-02-pattern-ishtar-fill-mask.svg")',
+        "--pattern-size": "15rem",
+        "--pattern-offset": rosetteOffset(number),
+      } as CSSProperties
+    }
+  />
+);
+
+/**
+ * The membership card under ISAL-MED-02 (the guide, Certificates and the
+ * card; the membership-card standard, ISO/IEC 7810 proportions and Wallet
+ * pass fields): lapis, the Ishtar rosette at its small size in a band at
+ * the top, drawn from the card number; below it on plain lapis the white
+ * lockup, the preferred name, the number in Ubuntu Mono, the class and
+ * chapters, the term and the live code that opens /verify. No role, photo
+ * or signature, and it holds still.
+ */
+const IsalCard = ({
+  classLabel,
+  className,
+  labels,
+  locale,
+  name,
+  number,
+  qr,
+  term,
+  title,
+}: MembershipCardProps) => (
+  <section
+    aria-label={title}
+    className={cn(
+      "relative grid max-w-md overflow-hidden bg-[var(--isal-lapis-70)] text-white print:break-inside-avoid",
+      className
+    )}
+    data-theme="light"
+    dir={dirOf(locale)}
+    lang={locale}
+  >
+    <RosetteBand number={number} />
+    <div className="grid gap-6 p-6">
+      <div className="flex items-start justify-between gap-4">
+        <BrandLogo ground="dark" height={44} locale={locale} />
+        <p className="type-code pt-1 text-end text-lg tabular-nums">
+          <span className="sr-only">{labels.number} </span>
+          {cardNumber(number)}
+        </p>
+      </div>
+      <div className="grid grid-cols-[1fr_auto] items-end gap-6">
+        <div className="grid gap-1">
+          <p className="text-[1.75rem] leading-tight text-balance" dir="auto">
+            {name}
+          </p>
+          {classLabel ? <p className="font-medium">{classLabel}</p> : null}
+          {term ? <p className="text-sm text-white/90">{term}</p> : null}
+        </div>
+        <div className="grid w-28 gap-2 bg-white p-2">
+          {qr.value ? (
+            <QRCode
+              aria-label={labels.qr}
+              className="h-auto w-full"
+              size={104}
+              value={qr.value}
+            />
+          ) : (
+            <span className="block aspect-square w-full" />
+          )}
+          {qr.left === undefined ? null : (
+            <span aria-hidden="true" className="h-px w-full bg-[#E2DDD6]">
+              <span
+                className="block h-px bg-[#273236] transition-[width] duration-1000 ease-linear"
+                style={{ width: `${qr.left * 100}%` }}
+              />
+            </span>
+          )}
+        </div>
+      </div>
+    </div>
+  </section>
+);
+
+const FirstCard = ({
   classLabel,
   className,
   labels,

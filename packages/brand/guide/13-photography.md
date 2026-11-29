@@ -1,17 +1,11 @@
-# Photography
+# Photography and imagery
 
-Our own photos of our own people, taken with consent, always beat stock images. The Director of Media's team covers events: each event's lead asks for coverage when planning, and the team adds the links to the event's page afterward ("From the night").
+Our own people, doing the work, photographed with their consent.
 
-| Shoot | Never shoot |
-| --- | --- |
-| Hands on typewriter keys, pages, books being handed over | Anyone wearing a camera-shy sticker |
-| Readers mid-sentence; full rooms | Identifiable children, ever |
-| Close-ups only with consent | People praying, in distress or in private moments |
-| Natural light; no heavy filters | Stock photos of books or typewriters in place of ours |
+- **What we shoot:** our own photos of our own members and events: hands on keys, pages, books, readers mid-sentence, rehearsals, full rooms, places across Iraq. Natural light, natural and slightly warm color, no heavy filters; crop with room for a headline. No stock photos of books or typewriters in place of ours; no photo means a typographic layout, never an empty image space. No AI-made photographs; any picture, video or sound made with AI says "Made with AI" and the tool, and no real person's picture, video or voice is ever altered.
+- **Consent and care:** everyone filmed or photographed up close has signed the media release; a crowd is told at the door; anyone wearing a camera-shy sticker is never photographed. Never people praying, in distress or in private moments; never identifiable children without a parent's consent. A photo that carries its location is refused on upload; originals are kept byte for byte, with their Content Credentials recorded. Credits use each person's preferred name: "Photo: [Name]."
+- **Treatments:** natural color; duotones only for posters and covers, in lapis or the piece's committee color with ink. Illustrations are flat, in the brand's colors, with no outlines; only Hudhud is a character.
 
-| Treat | Keep |
-| --- | --- |
-| Color natural and slightly warm | Each event's photos linked on its page within a week |
-| Duotone in crimson or ink for posters and covers | Releases (`media-release`) signed on the site, at auibsal.org/forms/`media-release`; no photo log |
-| Never set type over a photo: the words go on a solid panel | Members set their own photo choice in their account |
-| No photo means a typographic layout: never an empty image box | Qalam: never filmed; photos only with a parent's consent (`qalam-parent-consent`), no faces on public channels |
+## Video and sound
+
+25 fps for filmed video (Iraq's PAL standard), 60 fps for animation and screen recordings. Videos open with "Iraqi Society of Arts and Letters presents" in the video's language and close on the white lockup centered on lapis, with the typewriter sound logo and no other text. Lower thirds: Kufam on a solid ink or lapis bar at the start side. Captions in Arabic, Sorani, Badini and English on YouTube (DCMP Captioning Key); reels with captions burned in. 16:9 for episodes; 9:16 for reels and stories. Next Stop has its own package inside these rules (ISAL-MED-03).

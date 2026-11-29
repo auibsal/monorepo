@@ -1,3 +1,4 @@
+import { inBrand } from "@repo/config";
 import { createAdminClient } from "@repo/database/admin";
 import { publicEvents } from "@/lib/api/calendar";
 import { icsResponse, renderCalendar } from "@/lib/api/ics";
@@ -8,7 +9,7 @@ export const GET = async (request: Request) => {
     new URL(request.url).searchParams.get("lang") === "ar" ? "ar" : "en";
   const events = await publicEvents(createAdminClient(), locale);
   return icsResponse(
-    renderCalendar("SAL · AUIB Society of Arts and Letters", events),
+    renderCalendar(inBrand("SAL · AUIB Society of Arts and Letters"), events),
     "sal.ics"
   );
 };

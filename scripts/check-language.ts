@@ -167,17 +167,22 @@ const isolated = (where: string, text: string) => {
 };
 
 const HAS_ARABIC = /[ء-ي]/u;
-for (const [key, value] of await readMessages("ar")) {
-  check(`ar.json ${key}`, value, ARABIC);
-  isolated(`ar.json ${key}`, value);
-  if (IRAQI.test(value)) {
-    findings.push(
-      `ar.json ${key}: standard Arabic on the site (Iraqi only in Hudhud)\n    ${value.slice(0, 120)}`
-    );
+// The messages, and ISAL-MED-02's strings that replace some of them at the switch.
+for (const file of ["ar", "isal/ar"]) {
+  for (const [key, value] of await readMessages(file)) {
+    check(`${file}.json ${key}`, value, ARABIC);
+    isolated(`${file}.json ${key}`, value);
+    if (IRAQI.test(value)) {
+      findings.push(
+        `${file}.json ${key}: standard Arabic on the site (Iraqi only in Hudhud)\n    ${value.slice(0, 120)}`
+      );
+    }
   }
 }
-for (const [key, value] of await readMessages("en")) {
-  check(`en.json ${key}`, value, ENGLISH);
+for (const file of ["en", "isal/en"]) {
+  for (const [key, value] of await readMessages(file)) {
+    check(`${file}.json ${key}`, value, ENGLISH);
+  }
 }
 
 const copies = await Promise.all(

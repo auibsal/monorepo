@@ -1,63 +1,28 @@
 # Color
 
-## Six colors, one of them loud
+Lapis for the Society, one color for each committee, and one gray scale for everything else. Every color is a USWDS grade scale from 5 (lightest) to 90 (darkest); the brand value is one step on it. Two colors 50 or more grades apart pass 4.5:1 (the USWDS "magic number").
 
-The AUIB three lead: crimson, ink and white. White does most of the work, ink carries the words, and crimson appears once or twice a page at full strength.
+| Color | For | HEX | CMYK (FOGRA39) | With white |
+| --- | --- | --- | --- | --- |
+| Lapis | The Society: Board, governance, finance, chapters | #1D3C78 | 96 75 0 34 | 10.7:1 |
+| Clay | Editorial: Qirtas, the Mutanabbi Prize, Qalam | #A65A33 | | 5.1:1 |
+| Crimson | Artistic: the Company | #9C213E | | 7.8:1 |
+| Teal | Media: Next Stop, the podcasts | #1F6F6B | | 5.9:1 |
+| Green | Events: every event | #2F6B45 | | 6.3:1 |
+| Ochre | Membership: the Typewriter Tour | #8A6420 | | 5.4:1 |
+| Plum | Partnerships: Second Chapter | #6B3A5E | | 8.8:1 |
 
-| Color | Value | Use |
-| --- | --- | --- |
-| White | `#FFFFFF` | The page for everything. |
-| Ink | `#273236` | Text, footers, dark mode. 13.2:1 on white. |
-| Crimson | `#9C213E` | The logo, one button, links, one band. 7.8:1. |
-| Paper | `#F5F2EE` | Qirtas and long reading only. |
-| Stone | `#E2DDD6` | Hairline rules. Never text. |
-| Ash | `#5C6568` | Secondary text and captions. 6.0:1. |
+**Why these colors.** Lapis is the blue of Babylon's Ishtar Gate, the furthest of all from the first brand's red. Clay: writing began on clay tablets in Iraq. Crimson: the stage curtain. Teal: cool and clear on screens. Green: gatherings and evenings outdoors. Ochre: the brass of a typewriter. Plum: between the Society's blue and the Company's red.
 
-About 70 white · 18 ink · 7 crimson · 5 paper and stone.
+**Neutrals** (one USWDS gray scale from the Society's warm grays): white (the page), paper (grade 5: reading grounds), stone (10: hairlines only), ash (60: secondary text, 6.0:1 on white), ink (80: text and the footer). **Dark mode:** the page #141A1D, text #ECE8E1, secondary #A3ACAF, links lapis-20 #B1C9F2; paper things stay light.
 
-### Reserved
+**States:** USWDS's own: info #00BDE3, success #00A91C, warning #FFBE2E, error #D54309, emergency #9C3D10; always with words and an icon.
 
-| Color | Value | Use |
-| --- | --- | --- |
-| Crimson-700 | `#7E1A32` | Inside the logo files only. |
-| Mist | `#C3CACB` | Secondary text on ink in dark mode. Never on crimson. |
-| Slate | `#3D494D` | Rules in dark mode. |
+## The rules
 
-Never add a color, and no event may add one. Never use crimson as a pale tint or a large block of headline. Never set crimson text or the crimson symbol on ink (1.7:1). Headlines are one color on every ground, with no accent word: on ink and crimson everything is white (decided Nov 6; no rose, and no mist on crimson).
-
-## Color roles
-
-Build with roles, not raw colors. Each role has a value for light mode and for dark mode, so one template works in both.
-
-| Role | Light | Dark | Use |
-| --- | --- | --- | --- |
-| `surface` | white | ink | Page ground |
-| `surface-reading` | paper | ink | Qirtas pages, long reading |
-| `text` | ink | white | Headlines and body |
-| `text-secondary` | ash | mist | Captions, meta, labels |
-| `accent` | crimson | white | The one loud thing: the button, links in hover |
-| `on-accent` | white | ink | Text on the accent button |
-| `line` | stone | slate | Hairline rules |
-| `band` | crimson | crimson | One full-bleed band per page at most |
-| `on-band` | white | white | Text on band |
-| `footer` | ink | ink | The footer and the invitation band |
-
-## Dark mode
-
-Dark mode is ink, for the whole page, on screens only. The visitor's system setting picks it until they choose. Certificates, letters and printouts stay white sheets, and pages print in light mode.
-
-## Contrast
-
-Every text pair reaches 4.5:1 in both modes. Rules and fills that carry no words may go lower.
-
-| Pair | Ratio |
-| --- | --- |
-| Ink on white | 13.2:1 |
-| Ink on paper | 11.8:1 |
-| Crimson on white | 7.8:1 |
-| Crimson on paper | 7.0:1 |
-| Ash on white | 6.0:1 |
-| Ash on paper | 5.3:1 |
-| White on crimson | 7.8:1 |
-| Mist on ink | 7.9:1 |
-| Crimson on ink | 1.7:1 · never |
+- Society-wide pieces are lapis; one piece, one committee color; never two committee colors on one piece.
+- Colors are grounds and accents; text stays ink on light grounds and white on color.
+- No brand color ever sits on ink: on ink, the logo, text and icons are white.
+- Several colors together only where they help people find their way: the site menu, charts, the calendar.
+- 60–30–10: neutrals, the piece's color, accents. At most one full-bleed band per page.
+- What was crimson in the first brand is lapis: Hudhud's details, the public avatar, the end card and the membership card. Crimson moves to the Company.

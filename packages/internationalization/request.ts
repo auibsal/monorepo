@@ -1,6 +1,7 @@
 import { project } from "@repo/config";
 import { hasLocale } from "next-intl";
 import { getRequestConfig } from "next-intl/server";
+import { brandMessages } from "./brand";
 import { routing } from "./routing";
 
 /**
@@ -15,7 +16,10 @@ export default getRequestConfig(async ({ requestLocale }) => {
 
   return {
     locale,
-    messages: (await import(`./messages/${locale}.json`)).default,
+    messages: brandMessages(
+      (await import(`./messages/${locale}.json`)).default,
+      locale
+    ),
     timeZone: project.region.timeZone,
   };
 });

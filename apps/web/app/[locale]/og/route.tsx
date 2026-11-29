@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { allInBrand, project } from "@repo/config";
 import { ImageResponse } from "next/og";
 import { isSignedOgTitle } from "@/lib/og-signature";
 
@@ -30,10 +31,10 @@ const wordsOf = (text: string) => {
 const asset = (name: string) =>
   readFile(join(process.cwd(), "assets-og", name));
 
-const NAME = {
+const NAME = allInBrand({
   ar: "جمعية الفنون والآداب",
   en: "AUIB Society of Arts and Letters",
-} as const;
+} as const);
 
 /**
  * Satori lays words out left to right whatever the direction, so an Arabic
@@ -122,7 +123,7 @@ export const GET = async (
         text={title}
       />
       <div style={{ color: ASH, display: "flex", fontSize: 26 }}>
-        auibsal.org · @auibsal
+        {`${project.domain} · @${project.handle}`}
       </div>
     </div>,
     {

@@ -1,7 +1,10 @@
+import { brand } from "@repo/config";
 import QRCode from "react-qr-code";
 import { cn, dirOf } from "../../lib/utils";
 import { BrandLogo } from "../brand-logo";
 import { Guilloche, seedFromText } from "./guilloche";
+import { CertificateBorder } from "./pattern";
+import { SignatureScript } from "./signature-script";
 
 interface Signer {
   /** The signer's name on the platform; empty until they sign. */
@@ -38,6 +41,8 @@ export interface CertificateProps {
     /** auibsal.org/verify/<code>, once issued. */
     readonly verifyUrl: string | null;
   };
+  /** Where the seal's image comes from: the site's /api/seal. */
+  readonly sealSrc?: string;
   /** Who signs, in order: two each. */
   readonly signers: readonly [Signer, Signer];
   /** "AUIB Society of Arts and Letters", under the lockup. */
@@ -57,7 +62,106 @@ export interface CertificateProps {
  * print-to-PDF, so Arabic is shaped correctly. A certificate is paper:
  * always the light ground.
  */
-export const Certificate = ({
+export const Certificate = (props: CertificateProps) =>
+  brand === "isal" ? (
+    <IsalCertificate {...props} />
+  ) : (
+    <FirstCertificate {...props} />
+  );
+
+/**
+ * The certificate under ISAL-MED-02 (the guide, Certificates and the card):
+ * landscape A4, white even in dark mode, inside the rosette border with its
+ * hairline frame. The lockup at the top start, the record number at the top
+ * end, the title in Kufam, the name, what it is for and the date; the two
+ * signatures (the name in the script hand above the line, the printed name
+ * and seat below) with the seal's image between them, and the verification
+ * line at the foot, all inside the frame.
+ */
+const IsalCertificate = ({
+  body,
+  className,
+  dated,
+  lead,
+  locale,
+  name,
+  notice,
+  seal,
+  sealSrc = "/api/seal",
+  signers,
+  title,
+}: CertificateProps) => (
+  <article
+    className={cn(
+      "relative aspect-[297/210] w-full bg-white text-[#273236] print:break-inside-avoid",
+      className
+    )}
+    data-theme="light"
+    dir={dirOf(locale)}
+    lang={locale}
+  >
+    <CertificateBorder />
+    <div className="absolute inset-x-[11%] inset-y-[15%] grid content-between gap-3 text-center">
+      <header className="flex items-start justify-between gap-4">
+        <BrandLogo ground="light" height={52} locale={locale} />
+        {seal.serial ? (
+          <p className="type-code pt-1 text-sm" dir="ltr">
+            {seal.serial}
+          </p>
+        ) : null}
+      </header>
+      <div className="grid justify-items-center gap-3">
+        <h1 className="text-[2.25rem] leading-tight">{title}</h1>
+        <p>{lead}</p>
+        <p className="border-line border-b px-8 pb-1 text-[1.75rem]">{name}</p>
+        <p className="max-w-2xl">{body}</p>
+        <p className={notice ? "font-medium" : "text-sm text-[#5C6568]"}>
+          {notice ?? dated}
+        </p>
+      </div>
+      <footer className="grid gap-3">
+        <div className="grid grid-cols-[1fr_auto_1fr] items-end gap-6 text-sm">
+          {[signers[0], null, signers[1]].map((signer, index) =>
+            signer ? (
+              <div className="grid gap-1" key={signer.role}>
+                {signer.name ? <SignatureScript name={signer.name} /> : null}
+                <span className="border-line border-t pt-1 font-medium">
+                  {signer.name}
+                </span>
+                <span className="text-[#5C6568]">{signer.role}</span>
+              </div>
+            ) : (
+              // biome-ignore lint/performance/noImgElement: the seal, as supplied, placed by the site
+              <img
+                alt=""
+                className="size-24"
+                height={96}
+                key={`seal-${String(index)}`}
+                src={sealSrc}
+                width={96}
+              />
+            )
+          )}
+        </div>
+        <div className="flex items-center justify-center gap-4">
+          <p className="text-xs text-[#5C6568]" dir="ltr">
+            {[seal.code, seal.verifyUrl].filter(Boolean).join(" · ")}
+          </p>
+          {seal.verifyUrl ? (
+            <QRCode
+              aria-label={seal.qrLabel}
+              className="size-14 shrink-0"
+              size={56}
+              value={seal.verifyUrl}
+            />
+          ) : null}
+        </div>
+      </footer>
+    </div>
+  </article>
+);
+
+const FirstCertificate = ({
   body,
   className,
   dated,

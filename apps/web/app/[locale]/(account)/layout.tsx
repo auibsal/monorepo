@@ -10,6 +10,7 @@ import { AccountFrame } from "@/components/account/frame";
 import { AppProviders } from "@/components/diwan/providers";
 import { Footer, SlimFooter } from "@/components/footer";
 import { FooterSwitch } from "@/components/footer-switch";
+import { iconMetadata } from "@/lib/brand-icons";
 import {
   accountDiwanMessages,
   accountWebMessages,
@@ -38,7 +39,7 @@ export const generateMetadata = async ({
   return {
     // Installable, so phones can show notifications (iPhone needs it).
     appleWebApp: { capable: true, title: society },
-    icons: { apple: "/icons/sal-avatar-180.png" },
+    icons: iconMetadata,
     manifest: "/manifest.webmanifest",
     // Personal pages: keep them out of search engines.
     robots: { follow: false, index: false },

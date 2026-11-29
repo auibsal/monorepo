@@ -1,22 +1,12 @@
-# Screens
+# The site and accounts
 
-auibsal.org and the Diwan share one frame. Few boxes, big words, a lot of air. The English site is English only and the Arabic site Arabic only.
+- **One header everywhere:** the lockup in the page's language, the sections, the language switcher with each language named in itself (English · العربية · سۆرانی · بادینی; never flags or codes), Sign in and one Join button, with a hairline below.
+- **Each part's pages** and its menu item carry a thin top bar in its committee color; everything else is lapis; text stays ink.
+- **The home page** opens on the motto in Kufam with the English beside it, one line on what the Society is and one Join button (the USWDS hero). Al-Mutanabbi's full verse appears once, on About.
+- **The footer** is ink in both modes, with the white lockup, the legal line and "Paperless by default. Printed with purpose." Your account and the Diwan use the slim footer.
+- **Addresses decide the language:** English at the root, /ar, /ckb (Sorani), /kmr (Badini).
+- Your account's Events shows a plain "Past events" list. Patterns appear on the site only as images and one band per page, never in the working screens of your account or the Diwan.
 
-- **Header:** one line. The lockup in the page's language, five sections at most, the other language, the theme toggle and Sign in as text links. A hairline below.
-- **Front door:** the motto, one sentence, one button. Section titles stand alone, with at most a link at the end of the line.
-- **Events:** a dated list, large Light day numbers down the margin, like an almanac.
-- **Qirtas:** the Society's paper, on paper, with a masthead and no empty image spaces.
-- **"Come in."** One ink band with the invitation, then the ink footer: three short columns.
-- **Arabic pages** mirror the layout, with the Arabic lockup and Ubuntu Regular for display.
-- **Phones:** nothing scrolls sideways at 360 px. Errors say what happened and what to do; no exclamation marks.
+## Accounts and email
 
-## In Arabic, on phones
-
-The Arabic site is its own edition: the same layout mirrored, the Arabic lockup, Ubuntu Regular. Phones get the same page in one column.
-
-- **Mirrored:** `dir="rtl"` on the page; the lockup at the top right; links and dates on the start side.
-- Display in Ubuntu Regular at 1.3 leading.
-- Latin strings (@auibsal, links, emails) are wrapped in `<bdi dir="ltr">` so they read the right way.
-- **Phones:** the lockup at 40 px, a Menu link in place of the sections, the motto at 56–64 px.
-- Lists keep their dates; the time and place move under the title.
-- Nothing scrolls sideways at 360 px. Tap targets are 44 px or larger.
+One name-based handle on every platform: **@theiraqisal** (Instagram, Facebook, TikTok, X, Threads, YouTube, LinkedIn, Telegram; held on Bluesky and Snapchat); the WhatsApp Channel for announcements only; the site and email on theiraqisal.org. A chapter's own accounts are @isal + the chapter, with Media as co-admin. Profile pictures: the white Bookmark on lapis for the Society (and Hudhud's hoopoe on lapis for the bot); on ink for officers' groups. The email signature: in the email's language, plain text: the sender's preferred name and seat; "Iraqi Society of Arts and Letters"; "The paper and the pen."; theiraqisal.org · @theiraqisal; "Paperless by default. Printed with purpose." No logo image, no quotes, no phone numbers.

@@ -1,4 +1,5 @@
 import type {} from "./augment";
+import { brandMessages } from "./brand";
 import { defaultLocale, isLocale } from "./config";
 import type en from "./messages/en.json";
 
@@ -22,6 +23,12 @@ export {
 export type Messages = typeof en;
 
 /** Loads the messages for a locale, falling back to the default locale. */
-export const getMessages = async (locale: string): Promise<Messages> =>
-  (await import(`./messages/${isLocale(locale) ? locale : defaultLocale}.json`))
-    .default;
+export const getMessages = async (locale: string): Promise<Messages> => {
+  const chosen = isLocale(locale) ? locale : defaultLocale;
+  return brandMessages(
+    (await import(`./messages/${chosen}.json`)).default as Messages,
+    chosen
+  );
+};
+
+export { brandMessages } from "./brand";

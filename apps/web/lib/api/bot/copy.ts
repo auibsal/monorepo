@@ -1,3 +1,5 @@
+import { allInBrand } from "@repo/config";
+
 /**
  * Everything Hudhud says, in English and Arabic. Hudhud is the Society's
  * messenger: warm, brief and literate, a little playful, never loud (no
@@ -469,6 +471,6 @@ const ar: Copy = {
   wordOpen: "كلمة اليوم تنفتح هنا بتيليغرام.",
 };
 
-export const copy: Record<Lang, Copy> = { ar, en };
+export const copy: Record<Lang, Copy> = allInBrand({ ar, en });
 
 export type { Copy };

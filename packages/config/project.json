@@ -1,4 +1,5 @@
 {
+  "brand": "sal",
   "campusCalendar": "https://auib.edu.iq/events/list/?ical=1",
   "orgName": "AUIB Society of Arts and Letters",
   "orgNameAr": "جمعية الفنون والآداب",
@@ -12,23 +13,22 @@
   },
   "slug": "sal",
   "domain": "auibsal.org",
-  "url": "https://auibsal.org",
+  "handle": "auibsal",
   "paths": {
     "diwan": "/diwan",
     "api": "/api"
   },
-  "supportEmail": "hello@auibsal.org",
   "mailboxes": {
-    "hello": "hello@auibsal.org",
-    "qirtas": "qirtas@auibsal.org",
-    "security": "security@auibsal.org",
-    "tips": "tips@auibsal.org",
-    "press": "press@auibsal.org",
-    "letters": "letters@auibsal.org",
-    "nextstop": "nextstop@auibsal.org",
-    "accessibility": "accessibility@auibsal.org",
-    "privacy": "privacy@auibsal.org",
-    "partners": "partners@auibsal.org"
+    "hello": "hello",
+    "qirtas": "qirtas",
+    "security": "security",
+    "tips": "tips",
+    "press": "press",
+    "letters": "letters",
+    "nextstop": "nextstop",
+    "accessibility": "accessibility",
+    "privacy": "privacy",
+    "partners": "partners"
   },
   "telegram": {
     "stickerSet": "auibsal"
@@ -70,5 +70,37 @@
       "url": "https://www.linkedin.com/company/auibsal",
       "handle": "auibsal"
     }
-  ]
+  ],
+  "editions": {
+    "isal": {
+      "orgName": "Iraqi Society of Arts and Letters",
+      "orgNameAr": "الجمعيةُ العراقيةُ للفنونِ والآدابِ",
+      "name": "Iraqi Society of Arts and Letters",
+      "nameAr": "الجمعيةُ العراقيةُ للفنونِ والآدابِ",
+      "shortName": "The Society",
+      "handle": "theiraqisal",
+      "channels": [
+        {
+          "kind": "instagram",
+          "url": "https://www.instagram.com/theiraqisal",
+          "handle": "@theiraqisal"
+        },
+        {
+          "kind": "telegram",
+          "url": "https://t.me/auibsal_bot",
+          "handle": "@auibsal_bot"
+        },
+        {
+          "kind": "youtube",
+          "url": "https://www.youtube.com/@theiraqisal",
+          "handle": "@theiraqisal"
+        },
+        {
+          "kind": "linkedin",
+          "url": "https://www.linkedin.com/company/theiraqisal",
+          "handle": "theiraqisal"
+        }
+      ]
+    }
+  }
 }

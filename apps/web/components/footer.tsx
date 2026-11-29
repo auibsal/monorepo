@@ -1,6 +1,6 @@
 import { BrandLogo } from "@repo/brand/components/brand-logo";
 import { Icon } from "@repo/brand/components/sal/icon";
-import { project } from "@repo/config";
+import { brand, project } from "@repo/config";
 import { localizedPath } from "@repo/internationalization";
 import { Link } from "@repo/internationalization/navigation";
 import NextLink from "next/link";
@@ -114,19 +114,26 @@ export const Footer = async ({
             <BrandLogo className="h-14" height={56} locale={locale} />
           </NextLink>
           <p className="max-w-[34ch]">{tc("motto")}</p>
-          <p className="text-text-secondary max-w-[34ch]">
-            {t("recognition")}{" "}
-            <a
-              className={linkClass}
-              href={AUIB_URL}
-              rel="noopener"
-              target="_blank"
-            >
-              {/* TODO(content): AUIB's logo, as AUIB supplies it, in
+          {brand === "isal" ? (
+            // ISAL-MED-02's legal line (the guide, The name).
+            <p className="text-text-secondary max-w-[34ch]">
+              {t("recognition")}
+            </p>
+          ) : (
+            <p className="text-text-secondary max-w-[34ch]">
+              {t("recognition")}{" "}
+              <a
+                className={linkClass}
+                href={AUIB_URL}
+                rel="noopener"
+                target="_blank"
+              >
+                {/* TODO(content): AUIB's logo, as AUIB supplies it, in
                   packages/brand/assets/logos (PROGRESS.md). */}
-              {t("auib")}
-            </a>
-          </p>
+                {t("auib")}
+              </a>
+            </p>
+          )}
         </div>
         {columns.map((column) => (
           <div className="grid content-start gap-3.5" key={column.heading}>

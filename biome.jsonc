@@ -36,7 +36,7 @@
       // The brand's own export, kept as supplied.
       "!packages/brand/assets",
       "!apps/web/public/brand",
-      "!apps/web/app/icon.svg",
+      "!apps/web/public/icons",
       // Supabase Auth templates: Go template syntax, pasted into the dashboard.
       "!packages/database/supabase/templates",
       "!apps/e2e/test-results",

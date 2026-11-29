@@ -179,6 +179,267 @@ export const renderBrandTokens = (tokens: BrandTokens) => {
   ].join("\n");
 };
 
+// ── ISAL-MED-02 (W3C Design Tokens) ──────────────────────────────────────
+
+/** A DTCG group or token: tokens carry `$value`, groups carry tokens. */
+export interface DtcgNode {
+  $description?: string;
+  $type?: string;
+  $value?: unknown;
+  [key: string]: unknown;
+}
+
+const DTCG_REFERENCE = /^\{([a-z0-9.-]+)\}$/u;
+
+/** Every token in a DTCG file, by its dotted path, with references resolved. */
+export const flattenDtcg = (root: DtcgNode) => {
+  const raw = new Map<string, unknown>();
+  const walk = (node: DtcgNode, path: string[]) => {
+    if ("$value" in node) {
+      raw.set(path.join("."), node.$value);
+      return;
+    }
+    for (const [key, child] of Object.entries(node)) {
+      if (!key.startsWith("$") && child && typeof child === "object") {
+        walk(child as DtcgNode, [...path, key]);
+      }
+    }
+  };
+  walk(root, []);
+  const resolve = (value: unknown, seen: string[] = []): unknown => {
+    const match = typeof value === "string" ? DTCG_REFERENCE.exec(value) : null;
+    if (!match) {
+      return value;
+    }
+    const target = match[1] ?? "";
+    if (seen.includes(target) || !raw.has(target)) {
+      throw new Error(`Unresolvable token reference: ${value}`);
+    }
+    return resolve(raw.get(target), [...seen, target]);
+  };
+  return new Map([...raw].map(([path, value]) => [path, resolve(value)]));
+};
+
+const cssName = (path: string) => path.replaceAll(".", "-");
+
+const HEX_COLOR = /^#[0-9a-f]{3,8}$/iu;
+
+const cssValue = (value: unknown): string => {
+  if (typeof value === "string" && HEX_COLOR.test(value)) {
+    return value.toLowerCase();
+  }
+  if (Array.isArray(value)) {
+    return value.every((item) => typeof item === "number")
+      ? `cubic-bezier(${value.join(", ")})`
+      : value
+          .map((item) =>
+            String(item).includes(" ") ? `"${item}"` : String(item)
+          )
+          .join(", ");
+  }
+  return String(value);
+};
+
+const ROLES = [
+  "surface",
+  "surface-reading",
+  "text",
+  "text-secondary",
+  "accent",
+  "on-accent",
+  "line",
+  "band",
+  "on-band",
+  "footer",
+] as const;
+
+interface TypographyValue {
+  fontFamily: string;
+  fontSize: string;
+  fontWeight: number;
+  letterSpacing: string;
+  lineHeight: number;
+}
+
+/** The parts' colors on the site, and each one's grade 20 for the dark page. */
+const APP_COLORS = [
+  "lapis.70",
+  "lapis.20",
+  "clay.50",
+  "clay.20",
+  "crimson.60",
+  "crimson.20",
+  "teal.60",
+  "teal.20",
+  "green.60",
+  "green.20",
+  "ochre.60",
+  "ochre.20",
+  "plum.70",
+  "plum.20",
+] as const;
+
+/** The screen styles the site's type utilities read (globals.css). */
+const APP_STYLES = new Set([
+  "display-xl",
+  "display",
+  "title",
+  "heading",
+  "lede",
+  "body",
+  "caption",
+  "label",
+  "read-body",
+]);
+
+/**
+ * styles/isal-tokens.css (loaded through styles/isal.css only under ISAL-MED-02): everything under data-brand="isal"
+ * on <html> (@repo/config, `brand`). The palette is `--isal-*`; the first
+ * brand's palette names that components and print styles read are pointed
+ * at their ISAL successors (crimson's role at lapis), so nothing in a
+ * component names a brand.
+ */
+/** A declaration as Biome formats it: a long one breaks after its name. */
+const declaration = (name: string, value: string) => {
+  const line = `  --${name}: ${value};`;
+  return line.length > 80 ? `  --${name}:\n    ${value};` : line;
+};
+
+export const renderIsalTokens = (root: DtcgNode) => {
+  const tokens = flattenDtcg(root);
+  const take = (prefix: string) =>
+    [...tokens].filter(([path]) => path.startsWith(prefix));
+  const role = (theme: "light" | "dark") =>
+    ROLES.map(
+      (name) => `  --${name}: ${cssValue(tokens.get(`role.${theme}.${name}`))};`
+    );
+  const font = (name: string) => cssValue(tokens.get(`font.${name}`));
+  return [
+    "",
+    '/* ISAL-MED-02 Brand and Identity (data-brand="isal" on <html>), generated from packages/brand/assets/isal/tokens.json. */',
+    '[data-brand="isal"] {',
+    // Only what the app reads (the CSS stays in one chunk): each part's
+    // color and its grade 20. The whole scale, the USWDS theme tokens and
+    // the rest are in assets/isal/tokens.css and the DTCG file.
+    ...APP_COLORS.map(
+      (path) =>
+        `  --isal-${cssName(path)}: ${cssValue(tokens.get(`color.${path}`))};`
+    ),
+    `  --sal-crimson: ${cssValue(tokens.get("color.lapis.70"))};`,
+    `  --sal-crimson-700: ${cssValue(tokens.get("color.lapis.80"))};`,
+    `  --sal-ink: ${cssValue(tokens.get("color.ink"))};`,
+    `  --sal-paper: ${cssValue(tokens.get("color.paper"))};`,
+    `  --sal-stone: ${cssValue(tokens.get("color.stone"))};`,
+    `  --sal-ash: ${cssValue(tokens.get("color.ash"))};`,
+    `  --sal-mist: ${cssValue(tokens.get("color.dark.secondary"))};`,
+    `  --sal-slate: ${cssValue(tokens.get("color.dark.line"))};`,
+    `  --sal-duration-quick: ${cssValue(tokens.get("duration.quick"))};`,
+    `  --sal-duration-base: ${cssValue(tokens.get("duration.base"))};`,
+    `  --sal-duration-slow: ${cssValue(tokens.get("duration.slow"))};`,
+    `  --sal-ease-standard: ${cssValue(tokens.get("easing.standard"))};`,
+    declaration("brand-font-sans", `var(--font-kufam), ${font("sans")}`),
+    declaration("brand-font-read", `var(--font-scheherazade), ${font("read")}`),
+    declaration("brand-font-mono", `var(--font-ubuntu-mono), ${font("mono")}`),
+    declaration(
+      "brand-font-signature",
+      `var(--font-mrs-saint), var(--font-nastaliq), ${font("sign-en")}`
+    ),
+    declaration(
+      "brand-font-signature-ar",
+      `var(--font-nastaliq), ${font("sign-ar")}`
+    ),
+    ...take("typography.").flatMap(([path, value]) => {
+      const style = value as TypographyValue;
+      const name = cssName(path.slice("typography.".length));
+      if (!APP_STYLES.has(name)) {
+        return [];
+      }
+      return [
+        `  --type-${name}-size: ${style.fontSize};`,
+        `  --type-${name}-weight: ${style.fontWeight};`,
+        `  --type-${name}-leading: ${style.lineHeight};`,
+        `  --type-${name}-tracking: ${style.letterSpacing};`,
+      ];
+    }),
+    `  --focus-width: ${cssValue(tokens.get("focus.width"))};`,
+    `  --focus-offset: ${cssValue(tokens.get("focus.offset"))};`,
+    "}",
+    "",
+    "/* Light mode, and paper that stays light in dark mode (certificates, letters, the card). */",
+    '[data-brand="isal"],',
+    '[data-brand="isal"] [data-theme="light"] {',
+    ...role("light"),
+    "}",
+    "",
+    "/* Dark mode: the scale turned over; links in lapis-20; no brand color on ink. */",
+    '[data-brand="isal"][data-theme="dark"],',
+    '[data-brand="isal"] [data-theme="dark"] {',
+    ...role("dark"),
+    "}",
+    "",
+  ].join("\n");
+};
+
+const ISAL_FONTS =
+  "https://fonts.googleapis.com/css2?family=Kufam:wght@400;500;700&family=Scheherazade+New:wght@400;700&family=Ubuntu+Mono&family=Mrs+Saint+Delafield&family=Noto+Nastaliq+Urdu&display=swap";
+
+/** packages/brand/assets/isal/tokens.css: documents, posts and the Design System's previews. */
+export const renderIsalBrandTokens = (root: DtcgNode) => {
+  const tokens = flattenDtcg(root);
+  const take = (prefix: string) =>
+    [...tokens].filter(([path]) => path.startsWith(prefix));
+  return [
+    "/* Iraqi Society of Arts and Letters, ISAL-MED-02: design tokens. Generated from tokens.json (W3C Design Tokens) by packages/brand/scripts/tokens.ts; edit that file, not this one. */",
+    `@import url('${ISAL_FONTS}');`,
+    ':root, [data-theme="light"] {',
+    ...take("color.").map(
+      ([path, value]) =>
+        `  --${cssName(path.slice("color.".length))}: ${cssValue(value)};`
+    ),
+    ...take("uswds.").map(
+      ([path, value]) => `  --${cssName(path)}: ${cssValue(value)};`
+    ),
+    ...ROLES.map(
+      (name) => `  --${name}: ${cssValue(tokens.get(`role.light.${name}`))};`
+    ),
+    ...[
+      ...take("spacing."),
+      ...take("breakpoint."),
+      ...take("radius."),
+      ...take("stroke."),
+      ...take("duration."),
+    ].map(([path, value]) => `  --${cssName(path)}: ${cssValue(value)};`),
+    `  --ease-standard: ${cssValue(tokens.get("easing.standard"))};`,
+    ...take("font.").map(
+      ([path, value]) => `  --${cssName(path)}: ${cssValue(value)};`
+    ),
+    "}",
+    '[data-theme="dark"] {',
+    ...ROLES.map(
+      (name) => `  --${name}: ${cssValue(tokens.get(`role.dark.${name}`))};`
+    ),
+    "}",
+    ...take("typography.").map(([path, value]) => {
+      const style = value as TypographyValue;
+      const name = cssName(path.slice("typography.".length));
+      const family = cssValue(
+        tokens.get(style.fontFamily.replace(/[{}]/gu, ""))
+      );
+      const label = name === "label" || name === "print-label";
+      return `.${name} { font-family: ${family}; font-size: ${style.fontSize}; font-weight: ${style.fontWeight}; line-height: ${style.lineHeight}; letter-spacing: ${style.letterSpacing};${label ? " text-transform: uppercase;" : ""}${name.startsWith("ar-") ? " direction: rtl;" : ""} }`;
+    }),
+    "",
+  ].join("\n");
+};
+
+export const isalTokensPath = join(
+  import.meta.dirname,
+  "..",
+  "assets",
+  "isal",
+  "tokens.json"
+);
+
 export const brandTokensPath = join(
   import.meta.dirname,
   "..",
@@ -190,14 +451,23 @@ if (import.meta.main) {
   const tokens = JSON.parse(
     await readFile(brandTokensPath, "utf8")
   ) as BrandTokens;
+  const isal = JSON.parse(await readFile(isalTokensPath, "utf8")) as DtcgNode;
   const targets = [
     {
       css: renderTokens(tokens),
       path: join(import.meta.dirname, "..", "styles", "tokens.css"),
     },
     {
+      css: renderIsalTokens(isal).trimStart(),
+      path: join(import.meta.dirname, "..", "styles", "isal-tokens.css"),
+    },
+    {
       css: renderBrandTokens(tokens),
       path: join(brandTokensPath, "..", "tokens.css"),
+    },
+    {
+      css: renderIsalBrandTokens(isal),
+      path: join(isalTokensPath, "..", "tokens.css"),
     },
   ];
 

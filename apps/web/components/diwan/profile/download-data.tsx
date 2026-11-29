@@ -1,6 +1,7 @@
 "use client";
 
 import { Button } from "@repo/brand/components/ui/button";
+import { project } from "@repo/config";
 import { useMutation } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
@@ -59,7 +60,7 @@ export const DownloadData = () => {
       );
       const link = document.createElement("a");
       link.href = url;
-      link.download = `auibsal-data-${new Date().toISOString().slice(0, 10)}.json`;
+      link.download = `${project.handle}-data-${new Date().toISOString().slice(0, 10)}.json`;
       link.click();
       URL.revokeObjectURL(url);
     },

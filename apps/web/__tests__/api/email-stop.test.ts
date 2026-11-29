@@ -1,4 +1,5 @@
 // @vitest-environment node
+import { project } from "@repo/config";
 import { noticeText } from "@repo/email/templates/notice";
 import { beforeAll, describe, expect, test, vi } from "vitest";
 
@@ -41,7 +42,7 @@ describe("plain-text emails", () => {
     expect(text).toContain("You're booked");
     expect(text).toContain("Tuesday, October 13 · 6:00 PM");
     expect(text).toContain("Open: https://auibsal.org/events/book");
-    expect(text).toContain("auibsal.org.");
+    expect(text).toContain(project.domain);
   });
 });
 

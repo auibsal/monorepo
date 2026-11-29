@@ -1,20 +1,44 @@
-# Brand and Identity
+# The Society, the idea and the name
 
-The Society's design system: its logo, colors and type, used with restraint and in one language at a time. Less ink, more page.
+ISAL-MED-02 Brand and Identity, Version 1, kept by the Director of Media; approved by the President on November 29, 2026, and adopted by the Board at its next meeting. For officers, committees, chapters, Qirtas's staff, the Company, Next Stop's crew, volunteers, partners and printers.
 
-For the Director of Media, the design team and anyone making something with the Society's name on it. SAL-MED-02, Version 1, proposed; like every founding document, it is adopted at the Founding Meeting, Tuesday, March 30, 2027. The Director of Media keeps it and reviews it each September.
+**Use the files; never redraw.** **Start from the standard:** the guide adopts each standard it uses in full (USWDS and WCAG 2.2 AA for screens, the W3C Design Tokens format, Canada's Federal Identity Program for multilingual signs, Chicago and AP for writing, PDF/UA for documents, FOGRA39 for print, C2PA for photos, the DCMP Captioning Key); where this guide is silent, follow that standard, and where it is silent too, ask Media. **One language per piece.** **Check before it goes out.**
 
-## Modern page, old pen
+## The Society
 
-A society about writing should look like the best-made page on campus: wide margins, light type, one crimson mark. Modern in its restraint, literary in its words, and plainly part of AUIB.
+The Iraqi Society of Arts and Letters publishes Qirtas, Iraq's paper of news, letters, and art; runs the Company, its theater; makes Next Stop, its show; and holds events all year, with chapters at Iraq's universities. Its purpose: to foster the arts and letters in Iraq. Independent of any government, university or party; nonpartisan; nonsectarian; not for profit.
+
+| Part | What it is | Committee and color |
+| --- | --- | --- |
+| Qirtas | Iraq's paper of news, letters, and art | Editorial · clay |
+| The Company | The Society's theater | Artistic · crimson |
+| Next Stop | The Society's show, and its podcasts | Media · teal |
+| Events | Every event, open, by RSVP or private | Events · green |
+| The Typewriter Tour | The membership tradition | Membership · ochre |
+| Second Chapter | The partnerships tradition | Partnerships · plum |
+| Chapters, the Board, governance, finance | The Society itself | lapis |
+
+## The idea
+
+Iraq, all of it: every layer, every region, every language, told plainly. Four ties to the past, and only four: lapis, Kufic (Kufam), the seal and the motto «والقرطاسُ والقلمُ» ("The paper and the pen."), from al-Mutanabbi. Everything else stays modern and plain. The full verse appears once, on the site's About page.
 
 | Principle | |
 | --- | --- |
-| **Quiet by default** | White space, hairline rules and sentence case carry the page. Each page gets one loud thing: a headline, one button or one band of color. If two things compete, remove one. |
-| **One language per piece** | Every page, post and document is in English or in Arabic, with the logo in that language, and every one exists in both. The two editions are equals, set in the same family, Ubuntu, each written for its own readers. Never both on one piece. |
-| **The page is the brand** | The symbol is a bookmark, and it appears only as the logo. Everything else is built from what a book is made of: pages, margins, rules and type. Titles stand alone: no markers, ribbons or labels above them. No gradients, no shadows; icons carry meaning, never decoration. |
-| **Paperless by default** | Forms, tickets and documents live on the site and in Notion. Print only what is needed, to the confirmed number, and say only what the Society actually does. |
+| **Quiet by default** | Space, hairlines and sentence case carry the page; one loud thing per page. |
+| **One language per piece** | Every piece in one language, with the logo in that language; the editions are equals. |
+| **The page is the brand** | The Bookmark appears only as the logo; everything else is pages, margins, rules and type. |
 
-## The motto
+What it should feel like: a well-read friend, warm, precise and never grand.
 
-**The paper and the pen.** A line of al-Mutanabbi. On Arabic pieces it appears in his words: «والقرطاسُ والقلمُ».
+## The name
+
+| Language | The Society's name |
+| --- | --- |
+| English | Iraqi Society of Arts and Letters |
+| Arabic (the filed name) | الجمعيةُ العراقيةُ للفنونِ والآدابِ |
+| Sorani | کۆمەڵەی عێراقی بۆ هونەر و ئەدەب |
+| Badini | کۆمەلا عێراقی بۆ هونەر و ئەدەب |
+
+- The full name on first formal use; then "the Society." Never "the club"; "ISAL" only in codes (ISAL-MED-02).
+- Online everywhere: @theiraqisal and theiraqisal.org.
+- Until registration: "Iraqi Society of Arts and Letters. Registration pending."; after: "A registered nonprofit organization in Iraq, No. [number]." © on print, ℗ on audio; ® only once the trademark is granted.

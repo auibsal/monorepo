@@ -9,8 +9,10 @@ import {
 import localFont from "next/font/local";
 
 /**
- * SAL type: Ubuntu for everything on screen, in both languages, Light (300,
- * with its italic) for display, Regular for text, Medium (500) for labels
+ * The first brand's type, until the switch on January 9, 2027; under
+ * ISAL-MED-02 the app aliases this module to fonts-isal.ts
+ * (apps/web/next.config.ts), so a page loads one brand's faces:
+ * Ubuntu for everything on screen, in both languages, Light (300, with its italic) for display, Regular for text, Medium (500) for labels
  * and links, Bold for emphasis inside a sentence; Ubuntu Mono for codes;
  * Markazi Text for the body of Qirtas's pieces, English and Arabic.
  *

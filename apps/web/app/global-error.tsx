@@ -2,11 +2,14 @@
 
 import { Button } from "@repo/brand/components/ui/button";
 import { fonts } from "@repo/brand/lib/fonts";
+import { brand } from "@repo/config";
 import { getDirection } from "@repo/internationalization/config";
 import type NextError from "next/error";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import "./[locale]/styles.css";
+// ISAL-MED-02's own rules; an empty file until the switch (next.config.ts).
+import "@repo/brand/styles/isal.css";
 
 interface GlobalErrorProperties {
   readonly error: NextError & { digest?: string };
@@ -48,7 +51,12 @@ const GlobalError = ({ error, reset }: GlobalErrorProperties) => {
   }, [error]);
 
   return (
-    <html className={fonts} dir={getDirection(locale)} lang={locale}>
+    <html
+      className={fonts}
+      data-brand={brand}
+      dir={getDirection(locale)}
+      lang={locale}
+    >
       <body className="flex min-h-svh flex-col items-center justify-center gap-4 p-6 text-center">
         {t ? (
           <>

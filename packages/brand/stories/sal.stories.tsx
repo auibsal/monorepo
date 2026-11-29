@@ -19,6 +19,7 @@ import { MembershipCard } from "@repo/brand/components/sal/membership-card";
 import { SectionHead } from "@repo/brand/components/sal/section-head";
 import { Shelf } from "@repo/brand/components/sal/shelf";
 import { SignatureScript } from "@repo/brand/components/sal/signature-script";
+import { inBrand } from "@repo/config";
 import type { Meta, StoryObj } from "@storybook/react";
 
 /**
@@ -395,6 +396,7 @@ export const MembershipCardStory: Story = {
         value: "https://auibsal.org/verify/member/k3m9q2?t=12345678",
       }}
       since="Since 2026"
+      term="Member since 2026 · Valid through August 31, 2027"
       title="Membership card"
     />
   ),
@@ -421,6 +423,7 @@ export const MembershipCardArabic: Story = {
           value: "https://auibsal.org/ar/verify/member/k3m9q2?t=12345678",
         }}
         since="منذ 2026"
+        term="عضوية منذ 2026 · سارية حتى 31 آب 2027"
         title="بطاقة العضوية"
       />
     </div>
@@ -432,18 +435,22 @@ export const CertificateStory: Story = {
   name: "Certificate",
   render: () => (
     <Certificate
-      body="For “Small Hours,” a short story, in the Qirtas category of the Mutanabbi Prize of the AUIB Society of Arts and Letters."
+      body={inBrand(
+        "For “Small Hours,” a short story, in the Qirtas category of the Mutanabbi Prize of the AUIB Society of Arts and Letters."
+      )}
       dated="Given on April 27, 2028"
       lead="This certifies that"
       locale="en"
       motto="The paper and the pen."
       name="Lina Hassan"
       seal={{
-        code: "SAL-EDT · Mutanabbi Prize",
+        code: inBrand("SAL-EDT · Mutanabbi Prize"),
         qrLabel: "Scan to check this certificate",
         serial: "CERT-2028-001",
         verifyUrl: "https://auibsal.org/verify/a1b2c3d4e5f6",
       }}
+      // The site places the seal from /api/seal; the kit holds its file.
+      sealSrc="brand-kit/logos/isal/ISAL-MED-02-seal-lapis.svg"
       signers={[
         { name: "", role: "Editor-in-Chief" },
         { name: "", role: "President" },
@@ -459,18 +466,21 @@ export const CertificateArabic: Story = {
   name: "Certificate, Arabic",
   render: () => (
     <Certificate
-      body="أتمّ «قلم»، البرنامج الصيفي لقرطاس، صحيفة جمعية الفنون والآداب في الجامعة الأمريكية."
+      body={inBrand(
+        "أتمّ «قلم»، البرنامج الصيفي لقرطاس، صحيفة جمعية الفنون والآداب في الجامعة الأمريكية."
+      )}
       dated="مُنحت في 27 نيسان 2028"
       lead="تشهد الجمعية بأن"
       locale="ar"
       motto="والقرطاسُ والقلمُ."
       name="سارة أحمد"
       seal={{
-        code: "SAL-EDT · قلم",
+        code: inBrand("SAL-EDT · قلم"),
         qrLabel: "امسح الرمز للتحقق من هذه الشهادة",
         serial: "CERT-2028-002",
         verifyUrl: "https://auibsal.org/ar/verify/b2c3d4e5f6a1",
       }}
+      sealSrc="brand-kit/logos/isal/ISAL-MED-02-seal-lapis.svg"
       signers={[
         { name: "", role: "مسؤول «قلم»" },
         { name: "", role: "رئيس التحرير" },

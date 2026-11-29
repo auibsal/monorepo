@@ -8,6 +8,7 @@ import { getMessages, setRequestLocale } from "next-intl/server";
 import type { ReactNode } from "react";
 import { AppProviders } from "@/components/diwan/providers";
 import { SlimFooter } from "@/components/footer";
+import { iconMetadata } from "@/lib/brand-icons";
 
 // Rendered for each request, so Next can put the request's CSP nonce on
 // its scripts (apps/web/proxy.ts): the layout waits for the request, and
@@ -34,7 +35,7 @@ export const generateMetadata = async ({
   return {
     // Installable, so phones can show notifications (iPhone needs it).
     appleWebApp: { capable: true, title: ar ? "الديوان" : "Diwan" },
-    icons: { apple: "/icons/sal-avatar-180.png" },
+    icons: iconMetadata,
     manifest: "/manifest.webmanifest",
     // The Diwan is for officers: keep it out of search engines.
     robots: { follow: false, index: false },

@@ -1,5 +1,6 @@
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
+import { brand } from "@repo/config";
 import type { StorybookConfig } from "@storybook/nextjs";
 
 const require = createRequire(import.meta.url);
@@ -23,6 +24,8 @@ const config: StorybookConfig = {
     getAbsolutePath("@storybook/addon-docs"),
     getAbsolutePath("@storybook/addon-themes"),
   ],
+  // The brand switch, for the stories in the browser (@repo/config).
+  env: (env) => ({ ...env, NEXT_PUBLIC_BRAND: brand }),
   // No vendor notices or usage reporting in the SAL Design System.
   core: { disableTelemetry: true, disableWhatsNewNotifications: true },
   framework: {
@@ -31,7 +34,16 @@ const config: StorybookConfig = {
   },
   staticDirs: [
     { from: "../assets/logos", to: "/brand" },
-    { from: "../assets/mascot", to: "/mascot" },
+    // Hudhud in the brand's colors: lapis under ISAL-MED-02.
+    {
+      from: brand === "isal" ? "../assets/mascot/isal" : "../assets/mascot",
+      to: "/mascot",
+    },
+    // ISAL-MED-02's pattern and ornament masks, where the site serves them.
+    {
+      from: "../../../apps/web/public/brand/isal/patterns",
+      to: "/brand/isal/patterns",
+    },
     // The design system's own files: tokens, CSS, fonts, icons, the social
     // templates and their PNGs, and the printables, for viewing and download.
     { from: "../assets", to: "/brand-kit" },
@@ -41,6 +53,20 @@ const config: StorybookConfig = {
       to: "/auth-templates",
     },
   ],
+  // The brand's faces, as the app picks them (apps/web/next.config.ts).
+  webpackFinal: (webpack) => {
+    webpack.resolve ??= {};
+    webpack.resolve.alias = {
+      ...webpack.resolve.alias,
+      "@repo/brand/lib/fonts": join(
+        import.meta.dirname,
+        "..",
+        "lib",
+        brand === "isal" ? "fonts-isal.ts" : "fonts.ts"
+      ),
+    };
+    return webpack;
+  },
   stories: [
     "../stories/**/*.mdx",
     "../stories/**/*.stories.@(js|jsx|mjs|ts|tsx)",

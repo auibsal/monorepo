@@ -460,6 +460,18 @@ everywhere:
 
 ## The brand (binding, `packages/brand/BRAND-BOOK.md`)
 
+- **Two brands, one switch.** ISAL-MED-02 (the Iraqi Society of Arts and
+  Letters: lapis, Kufam, the Bookmark kit in `assets/logos/isal`, the
+  patterns and ornaments) goes live on Saturday, January 9, 2027. Until
+  then the site wears the first brand. The switch is `brand` in
+  `packages/config/project.json` (`NEXT_PUBLIC_BRAND=isal` previews it);
+  `<html data-brand>` carries it, tokens and faces follow it, and copy
+  follows `inBrand` and `messages/isal`. Code never names a brand's
+  colors or faces: build with the role tokens, `BrandLogo`, `Pattern` and
+  `partStyle`, and gate brand-only things on `brand` from `@repo/config`.
+  The bullets below describe the first brand until the switch;
+  BRAND-BOOK.md and `guide/` describe ISAL-MED-02.
+
 - Six colors do the work (white, ink, crimson, paper, stone, ash);
   components use only the role tokens (`surface`, `surface-reading`,
   `text`, `text-secondary`, `accent`, `on-accent`, `line`, `band`,
