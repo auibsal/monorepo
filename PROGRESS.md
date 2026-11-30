@@ -12,8 +12,9 @@ Branch: `claude/new-session-qosn60`, one pull request per prompt.
 
 ## Open
 
-- [ ] **Retire the first brand** (ISAL-MED-02 is live): one pull request
-  removes the `sal` branches of `brand`, the
+- [ ] **ISAL-MED-02, when the owner turns it on:** set `"brand": "isal"`
+  in `packages/config/project.json` and deploy. Afterwards, one pull
+  request retires the first brand: the `sal` branches of `brand`, the
   `--sal-*` palette and the first brand's faces in `fonts.ts` (fonts-isal.ts takes its place), `assets/logos/sal-*`, the
   guilloche, `assets/mascot/*` (keeping `isal/`), and the first brand's
   bullets in AGENTS.md; `messages/isal` folds into the messages.

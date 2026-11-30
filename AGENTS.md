@@ -462,15 +462,15 @@ everywhere:
 
 - **Two brands, one switch.** ISAL-MED-02 (the Iraqi Society of Arts and
   Letters: lapis, Kufam, the Bookmark kit in `assets/logos/isal`, the
-  patterns and ornaments) is the site's brand (the owner switched it on
-  Sunday, November 29, 2026, ahead of January 9). The switch is `brand` in
-  `packages/config/project.json` (`NEXT_PUBLIC_BRAND` overrides it);
+  patterns and ornaments) is built and tested but switched off: the site
+  wears the first brand until the owner turns it on. The switch is `brand`
+  in `packages/config/project.json` (`NEXT_PUBLIC_BRAND=isal` previews it);
   `<html data-brand>` carries it, tokens and faces follow it, and copy
   follows `inBrand` and `messages/isal`. Code never names a brand's
   colors or faces: build with the role tokens, `BrandLogo`, `Pattern` and
   `partStyle`, and gate brand-only things on `brand` from `@repo/config`.
-  The bullets below describe the first brand until the pull request that
-  retires it; BRAND-BOOK.md and `guide/` describe ISAL-MED-02.
+  The bullets below describe the first brand until the switch;
+  BRAND-BOOK.md and `guide/` describe ISAL-MED-02.
 
 - Six colors do the work (white, ink, crimson, paper, stone, ash);
   components use only the role tokens (`surface`, `surface-reading`,
