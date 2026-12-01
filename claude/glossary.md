@@ -2,11 +2,11 @@
 
 One word per term, in every language and every chat. `claude/decisions.md` decides; this file names. It replaces `claude/glossary_ar.md`. A new term is added here first, in all four columns, then used.
 
-**Rules for every Arabic-script edition (Arabic, Sorani, Badini):** Latin digits (0–9); «» for quotations and for names of pages and buttons; the language's own punctuation (، ؛ ؟); no tatweel; codes, web addresses, emails and handles in Latin letters, isolated (ISAL-GOV-01, theiraqisal.org/join, @theiraqisal); products and platforms in Latin script (Instagram, Telegram); the Society's own names as below; write for the edition's readers, not word for word; address the reader as «أنت» / «تۆ» / «تو», in their chosen form.
+**Rules for every Arabic-script edition (Arabic, Sorani, Badini):** Latin digits (0–9); «» for quotations and for names of pages and buttons; the language's own punctuation (، ؛ ؟); no tatweel; codes, web addresses, emails and handles in Latin letters, isolated (ISAL-GOV-01, theiraqisal.org/join, @theiraqisal); products and platforms in Latin script (Instagram, Telegram); the Society's own names as below; write for the edition's readers, not word for word; address the reader as «أنت» / «تۆ» / «تو», in their chosen form (neutral wording until they choose); for a group, neutral wording first, both forms where a group must be named (the UN's guidelines for gender-inclusive language).
 
-- **Arabic:** Modern Standard Arabic; tanween al-fath on the letter before the alif (شكرًا، أيضًا) and no other tanween; other diacritics only where a word would be misread; full diacritics only in verse, the motto and the filed name in the logo and seal; hamza, taa marbuta and alif maqsura always correct; the Iraqi month names: كانون الثاني، شباط، آذار، نيسان، أيار، حزيران، تموز، آب، أيلول، تشرين الأول، تشرين الثاني، كانون الأول. Arabic editions add the Hijri date.
-- **Sorani:** the standard written form of the Kurdistan Region's schools and press, with ۆ ێ ڵ ڕ ڤ ە; month names: کانوونی دووەم، شوبات، ئازار، نیسان، ئایار، حوزەیران، تەممووز، ئاب، ئەیلوول، تشرینی یەکەم، تشرینی دووەم، کانوونی یەکەم. Kurdish editions add the Kurdish calendar date.
-- **Badini:** Kurmanji in Arabic script as Duhok's schools and press write it, with ۆ ێ ڤ ە; month names: کانوونا دووێ، شوبات، ئادار، نیسان، گولان، حزیران، تیرمەه، تەباخ، ئیلۆن، چریا ئێکێ، چریا دووێ، کانوونا ئێکێ.
+- **Arabic:** Modern Standard Arabic, following the Iraqi Academy of Sciences, then the Academy of the Arabic Language in Cairo; tanween al-fath on the letter before the alif (شكرًا، أيضًا) and no other tanween; other diacritics only where a word would be misread; full diacritics only in verse, the motto and the filed name in the logo and seal; hamza, taa marbuta and alif maqsura always correct; the Iraqi month names: كانون الثاني، شباط، آذار، نيسان، أيار، حزيران، تموز، آب، أيلول، تشرين الأول، تشرين الثاني، كانون الأول. Arabic editions add the Hijri date.
+- **Sorani:** the standard written form of the Kurdistan Region's schools and press, following the Kurdish Academy, with ۆ ێ ڵ ڕ ڤ ە; month names: کانوونی دووەم، شوبات، ئازار، نیسان، ئایار، حوزەیران، تەممووز، ئاب، ئەیلوول، تشرینی یەکەم، تشرینی دووەم، کانوونی یەکەم. Kurdish editions add the Kurdish calendar date.
+- **Badini:** Kurmanji in Arabic script as Duhok's schools and press write it, following the Kurdish Academy, with ۆ ێ ڤ ە; month names: کانوونا دووێ، شوبات، ئادار، نیسان، گولان، حزیران، تیرمەه، تەباخ، ئیلۆن، چریا ئێکێ، چریا دووێ، کانوونا ئێکێ.
 
 ## The Society
 
@@ -35,17 +35,18 @@ One word per term, in every language and every chat. `claude/decisions.md` decid
 | committee (Editorial, Artistic, Media, Events, Membership, Partnerships, Finance) | لجنة (التحرير، الفنون، الإعلام، الفعاليات، العضوية، الشراكات، المالية) | لیژنە (نووسین، هونەر، ڕاگەیاندن، چالاکی، ئەندامێتی، هاوبەشی، دارایی) | لیژنە (نڤیسین، هونەر، راگەهاندن، چالاکی، ئەندامەتی، هەڤپشکی، دارایی) |
 | officer / "For a second officer" | مسؤول / «لمسؤول آخر» | بەرپرس / «بۆ بەرپرسێکی تر» | بەرپرس / «بۆ بەرپرسەکێ دی» |
 | President / Vice President / Secretary / Treasurer | الرئيس / نائب الرئيس / أمين السر / أمين الصندوق | سەرۆک / جێگری سەرۆک / سکرتێر / خەزنەدار | سەرۆک / جێگرێ سەرۆکی / سکرتێر / خەزنەدار |
-| Editor-in-Chief / Managing Editor | رئيس التحرير / مدير التحرير | سەرنووسەر / بەڕێوەبەری نووسین | سەرنڤیسەر / رێڤەبەرێ نڤیسینێ |
+| Editor in Chief / Managing Editor | رئيس التحرير / مدير التحرير | سەرنووسەر / بەڕێوەبەری نووسین | سەرنڤیسەر / رێڤەبەرێ نڤیسینێ |
 | Director of Media / Artistic Director / Director of Events / Director of Partnerships / Director of Membership | مدير الإعلام / المدير الفني / مدير الفعاليات / مدير الشراكات / مدير العضوية | بەڕێوەبەری ڕاگەیاندن / بەڕێوەبەری هونەری / بەڕێوەبەری چالاکییەکان / بەڕێوەبەری هاوبەشییەکان / بەڕێوەبەری ئەندامێتی | رێڤەبەرێ راگەهاندنێ / رێڤەبەرێ هونەری / رێڤەبەرێ چالاکیان / رێڤەبەرێ هەڤپشکیان / رێڤەبەرێ ئەندامەتیێ |
 | interim / acting (acting president) | مؤقت / بالوكالة (رئيس بالوكالة) | کاتی / بە وەکالەت (سەرۆک بە وەکالەت) | دەمکی / ب وەکالەت (سەرۆک ب وەکالەت) |
-| the Advisory Board / faculty advisor (a chapter's) | المجلس الاستشاري / المستشار من أعضاء هيئة التدريس | ئەنجومەنی ڕاوێژکاری / ڕاوێژکاری مامۆستا | ئەنجوومەنا شیرەتکاریێ / شیرەتکارێ مامۆستا |
+| the Advisory Board / faculty adviser (a chapter's) | المجلس الاستشاري / المستشار من أعضاء هيئة التدريس | ئەنجومەنی ڕاوێژکاری / ڕاوێژکاری مامۆستا | ئەنجوومەنا شیرەتکاریێ / شیرەتکارێ مامۆستا |
 | Elections Committee | لجنة الانتخابات | لیژنەی هەڵبژاردن | لیژنا هەلبژارتنێ |
 | the Bylaws («النظام الداخلي») / Article / Section | النظام الداخلي / المادة / البند | پەیڕەوی ناوخۆ / ماددە / بڕگە | پەیرەوێ ناڤخۆ / ماددە / برگە |
 | resolution / minutes / agenda / quorum | قرار / محضر الاجتماع / جدول الأعمال / النصاب | بڕیار / کۆنووس / بەرنامەی کار / ڕێژەی یاسایی | بریار / کۆنووس / بەرنامێ کاری / رێژەیا یاسایی |
 | Robert's Rules of Order | «قواعد روبرت للنظام» | «یاساکانی ڕۆبێرت بۆ ڕێکخستنی کۆبوونەوە» | «یاسایێن رۆبێرت بۆ رێکخستنا کۆمبوونان» |
 | amendment / ratify | تعديل / المصادقة | هەموارکردن / پەسەندکردن | هەموارکرن / پەسەندکرن |
 | member in good standing / voting member | عضو في وضع جيد / عضو له حق التصويت | ئەندامی ڕێکوپێک / ئەندامی خاوەن دەنگ | ئەندامێ رێکوپێک / ئەندامێ خودان دەنگ |
-| term (of office) / semester / the introductory period | الولاية / الفصل الدراسي / الفترة التمهيدية | ماوەی کار / وەرز / ماوەی ناساندن | دەمێ کاری / وەرز / دەمێ ناساندنێ |
+| term (of office) / semester (a chapter's university's only) / the introductory period | الولاية / الفصل الدراسي / الفترة التمهيدية | ماوەی کار / وەرز / ماوەی ناساندن | دەمێ کاری / وەرز / دەمێ ناساندنێ |
+| the Society year (September to August) | سنة الجمعية | ساڵی کۆمەڵە | سالا کۆمەلێ |
 | Code of Conduct / safeguarding / concern / Raise a concern | مدونة السلوك / الحماية / بلاغ / «أبلِغ عن مخاوف» | ڕێسای ڕەفتار / پاراستن / نیگەرانی / «نیگەرانییەک ڕابگەیەنە» | رێسایا رەفتاری / پاراستن / نیگەرانی / «نیگەرانیەکێ راگەهینە» |
 | conflict-of-interest declaration / confidentiality agreement / role agreement / handover | إقرار تضارب المصالح / اتفاقية السرية / اتفاقية الدور / التسليم والاستلام | ڕاگەیاندنی ناکۆکیی بەرژەوەندی / ڕێککەوتنی نهێنیپارێزی / ڕێککەوتنی ڕۆڵ / ڕادەستکردن | راگەهاندنا ناکۆکیا بەرژەوەندیان / رێککەفتنا نهێنیپاراستنێ / رێککەفتنا رۆلی / رادەستکرن |
 | the Executive Committee's register of members (the register) | سجل الأعضاء | تۆماری ئەندامان | تۆمارا ئەندامان |
@@ -141,7 +142,7 @@ One word per term, in every language and every chat. `claude/decisions.md` decid
 
 | English | Arabic | Sorani | Badini |
 |---|---|---|---|
-| Version 1, proposed / Effective <date> / Proposed / Adopted | النسخة 1، مقترحة / «نافذة من <التاريخ>» / مقترح / معتمد | وەشانی 1، پێشنیارکراو / «کارایە لە <بەروار>» / پێشنیارکراو / پەسەندکراو | وەشانا 1، پێشنیارکری / «کارە ژ <دیرۆک>» / پێشنیارکری / پەسەندکری |
+| Version 1, proposed / in force from <date> / Proposed / Adopted / Rescinded | النسخة 1، مقترحة / «نافذة من <التاريخ>» / مقترح / معتمد / ملغى | وەشانی 1، پێشنیارکراو / «کارایە لە <بەروار>» / پێشنیارکراو / پەسەندکراو / هەڵوەشێنراوە | وەشانا 1، پێشنیارکری / «کارە ژ <دیرۆک>» / پێشنیارکری / پەسەندکری / هەلوەشاندی |
 | Policy Manual / Privacy Notice / Terms of Use / Accessibility Statement / Vulnerability Disclosure Policy | دليل السياسات / إشعار الخصوصية / شروط الاستخدام / بيان إمكانية الوصول / سياسة الإبلاغ عن الثغرات الأمنية | ڕێبەری سیاسەتەکان / ئاگاداریی تایبەتمەندی / مەرجەکانی بەکارهێنان / ڕاگەیەندراوی دەستگەیشتن / سیاسەتی ڕاگەیاندنی کەلێنی ئەمنی | رێبەرا سیاسەتان / ئاگەهداریا تایبەتمەندیێ / مەرجێن بکارئینانێ / راگەهاندنا دەستگەهشتنێ / سیاسەتا راگەهاندنا کەلێنێن ئەمنی |
 | Board Handbook / Annual Plan / Financial Policy / Editorial Standards and Stylebook / Qirtas Staff Manual / Company Handbook / Member Handbook | دليل المجلس / الخطة السنوية / السياسة المالية / معايير التحرير ودليل الأسلوب / دليل فريق قرطاس / دليل الفرقة / دليل العضو | ڕێبەری ئەنجومەن / پلانی ساڵانە / سیاسەتی دارایی / پێوەرەکانی نووسین و ڕێبەری شێواز / ڕێبەری ستافی قرطاس / ڕێبەری تیپ / ڕێبەری ئەندام | رێبەرا ئەنجوومەنێ / پلانا سالانە / سیاسەتا دارایی / پێڤەرێن نڤیسینێ و رێبەرا شێوازی / رێبەرا ستافێ قرطاسی / رێبەرا تیپێ / رێبەرا ئەندامی |
 | Standards (a document's section) | المعايير | پێوەرەکان | پێڤەر |
