@@ -830,15 +830,16 @@ const stopLinks = (lang: Lang, userId: string) => {
 };
 
 /**
- * What the Sunday Paper carries (decisions.md): the month's pieces,
- * Events for the month ahead, and Get involved's open places. Null
- * when there is nothing to send.
+ * What the Sunday Paper carries (decisions.md, Qirtas): Qirtas's alone,
+ * the editor's letter, the month's pieces, the games and a call to write
+ * (the calls open now and the open call). Null when there is nothing to
+ * send.
  */
 const paperContents = async (
   admin: AdminClient,
   lang: Lang,
   sinceValue: unknown,
-  month?: string
+  month: string
 ) => {
   const now = new Date();
   const since =
@@ -846,72 +847,55 @@ const paperContents = async (
       ? sinceValue
       : new Date(now.getTime() - 31 * 86_400_000).toISOString();
   const base = `${webUrl()}${prefix(lang)}`;
-  const [
-    { data: pieces },
-    { data: events },
-    { data: places },
-    { data: society },
-    { data: draft },
-  ] = await Promise.all([
-    admin
-      .schema("api")
-      .from("pieces")
-      .select("slug, desk, title_en, title_ar, published_at")
-      .eq("status", "published")
-      .gt("published_at", since)
-      .lte("published_at", now.toISOString())
-      .order("published_at", { ascending: false })
-      .limit(20),
-    admin
-      .schema("api")
-      .from("events")
-      .select("slug, title_en, title_ar, starts_at")
-      .eq("status", "published")
-      .neq("entry", "invite")
-      .gt("starts_at", now.toISOString())
-      .lte("starts_at", new Date(now.getTime() + 31 * 86_400_000).toISOString())
-      .order("starts_at")
-      .limit(10),
-    admin
-      .schema("api")
-      .from("openings")
-      .select("title_en, title_ar")
-      .eq("is_open", true)
-      .or(`closes_at.is.null,closes_at.gt.${now.toISOString()}`)
-      .order("created_at", { ascending: false })
-      .limit(10),
-    // "From the Society" (decisions.md, Qirtas): the month's notices, sent
-    // or posted, one line each.
-    admin
-      .schema("api")
-      .from("announcements")
-      .select("title_en, title_ar, link_path")
-      .not("shown_at", "is", null)
-      .gt("shown_at", since)
-      .lte("shown_at", now.toISOString())
-      .order("shown_at", { ascending: false })
-      .limit(10),
-    admin
-      .schema("api")
-      .from("sunday_paper_drafts")
-      .select("letter_en, letter_ar")
-      .eq("month", month ?? "")
-      .maybeSingle(),
-  ]);
+  const [{ data: pieces }, { data: calls }, { data: draft }] =
+    await Promise.all([
+      admin
+        .schema("api")
+        .from("pieces")
+        .select("slug, desk, title_en, title_ar, published_at")
+        .eq("status", "published")
+        .gt("published_at", since)
+        .lte("published_at", now.toISOString())
+        .order("published_at", { ascending: false })
+        .limit(20),
+      // A call that closes within the month (Haven's, Dec 6).
+      admin
+        .schema("api")
+        .from("calls")
+        .select("closes_at, title_en, title_ar, issues(slug)")
+        .eq("is_published", true)
+        .lte("opens_at", now.toISOString())
+        .gt("closes_at", now.toISOString())
+        .lte(
+          "closes_at",
+          new Date(now.getTime() + 31 * 86_400_000).toISOString()
+        )
+        .order("closes_at"),
+      admin
+        .schema("api")
+        .from("sunday_paper_drafts")
+        .select("letter_en, letter_ar")
+        .eq("month", month)
+        .maybeSingle(),
+    ]);
   const letter = (lang === "ar" ? draft?.letter_ar : draft?.letter_en) ?? "";
-  if ((pieces?.length ?? 0) + (events?.length ?? 0) === 0 && !letter) {
+  if ((pieces?.length ?? 0) === 0 && !letter) {
     return null;
   }
   return {
-    events: (events ?? []).map((e) => ({
-      starts_at: e.starts_at,
-      title_ar: e.title_ar ?? "",
-      title_en: e.title_en,
-      url: `${base}/events/${e.slug}`,
-    })),
+    calls: (calls ?? []).map((c) => {
+      const issue = Array.isArray(c.issues) ? c.issues[0] : c.issues;
+      return {
+        closes_at: c.closes_at,
+        title_ar: c.title_ar,
+        title_en: c.title_en,
+        url: `${base}/qirtas/editions/${issue?.slug ?? "open"}`,
+      };
+    }),
     front: `${base}/qirtas`,
-    getInvolved: `${base}/get-involved`,
+    games: `${base}/qirtas/games`,
     letter,
+    month,
     pieces: (pieces ?? []).map((p) => {
       const desk = deskNames[p.desk as keyof typeof deskNames];
       return {
@@ -922,15 +906,6 @@ const paperContents = async (
         url: `${base}/qirtas/${p.desk}/${p.slug}`,
       };
     }),
-    places: (places ?? []).map((o) => ({
-      title_ar: o.title_ar ?? "",
-      title_en: o.title_en ?? "",
-    })),
-    society: (society ?? []).map((a) => ({
-      title_ar: a.title_ar,
-      title_en: a.title_en,
-      url: `${base}${a.link_path ?? "/qirtas/from-the-society"}`,
-    })),
     write: `${base}/qirtas/editions/open`,
   };
 };
@@ -2600,6 +2575,7 @@ const handlers: Record<string, Handler> = {
             react: Notice({
               blocks: built.blocks,
               footer: [{ text: PAPER_TEST_LINE[lang] }],
+              from: "qirtas",
               preview: built.preview,
             }),
             replyTo: project.mailboxes.qirtas,
@@ -2608,6 +2584,7 @@ const handlers: Record<string, Handler> = {
             text: noticeText({
               blocks: built.blocks,
               footer: [{ text: PAPER_TEST_LINE[lang] }],
+              from: "qirtas",
             }),
             to: to.email,
           })

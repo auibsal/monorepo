@@ -103,6 +103,12 @@ export interface NoticeProps {
    */
   readonly browser?: string;
   readonly footer?: readonly NoticeFooterLine[];
+  /**
+   * Whose email it is: the Society's (the lockup and its foot), or
+   * Qirtas's alone (the Sunday Paper, decisions.md, Qirtas): its name on
+   * top and its own foot, with nothing of the Society's.
+   */
+  readonly from?: "qirtas";
   readonly preview: string;
 }
 
@@ -151,12 +157,30 @@ if (isal) {
   FOOTER.ar.sent = `${project.nameAr.replace(/[\u064B-\u0652]/gu, "")}. ${project.motto.ar} \u2066${project.domain}\u2069 · \u2066@${project.handle}\u2069.`;
 }
 
+/** Qirtas's own foot (decisions.md, Qirtas): its name, the line and its address. */
+const QIRTAS = {
+  ar: {
+    address:
+      "«قرطاس»، بعناية مكتب شؤون الطلبة، الجامعة الأمريكية في بغداد، طريق المطار، بغداد، العراق.",
+    name: "قرطاس",
+    sent: "«قرطاس»، صحيفة العراق للأخبار والآداب والفن.",
+  },
+  en: {
+    address:
+      "Qirtas, c/o Office of Student Life, American University of Iraq – Baghdad, Airport Road, Baghdad, Iraq.",
+    name: "Qirtas",
+    sent: "Qirtas, Iraq’s paper of news, letters, and art.",
+  },
+} as const;
+
 /** The slogan links to the Sustainability page (decisions.md, Sustainability). */
 const sustainability = (lang: "ar" | "en") =>
   siteUrl(lang, "/about/sustainability");
 
-const footerText = (lang: "ar" | "en") =>
-  `${FOOTER[lang].sent} ${FOOTER[lang].paperless} (${sustainability(lang)}) ${FOOTER[lang].address}`;
+const footerText = (lang: "ar" | "en", from?: "qirtas") =>
+  from === "qirtas"
+    ? `${QIRTAS[lang].sent} ${QIRTAS[lang].address}`
+    : `${FOOTER[lang].sent} ${FOOTER[lang].paperless} (${sustainability(lang)}) ${FOOTER[lang].address}`;
 
 /**
  * The same notice as plain text, sent beside the HTML: some mail apps and
@@ -164,15 +188,17 @@ const footerText = (lang: "ar" | "en") =>
  * trust a message more when both parts say the same.
  */
 export const noticeText = (
-  props: Pick<NoticeProps, "blocks" | "browser" | "footer">
+  props: Pick<NoticeProps, "blocks" | "browser" | "footer" | "from">
 ) => noticeTextOf(allInBrand(props));
 
 const noticeTextOf = ({
   blocks,
   browser,
   footer = [],
-}: Pick<NoticeProps, "blocks" | "browser" | "footer">) =>
+  from,
+}: Pick<NoticeProps, "blocks" | "browser" | "footer" | "from">) =>
   [
+    ...(from === "qirtas" ? [QIRTAS[blocks[0]?.lang ?? "en"].name, ""] : []),
     ...(browser
       ? [`${IN_BROWSER[blocks[0]?.lang ?? "en"]}: ${browser}`, ""]
       : []),
@@ -204,7 +230,7 @@ const noticeTextOf = ({
     ...footer.map((line) =>
       line.href ? `${line.text} ${line.link ?? ""}: ${line.href}` : line.text
     ),
-    ...blocks.map((block) => footerText(block.lang)),
+    ...blocks.map((block) => footerText(block.lang, from)),
   ].join("\n");
 
 const Block = ({ block }: { block: NoticeBlock }) => {
@@ -339,7 +365,13 @@ const Block = ({ block }: { block: NoticeBlock }) => {
  */
 export const Notice = (props: NoticeProps) => NoticeOf(allInBrand(props));
 
-const NoticeOf = ({ blocks, browser, footer = [], preview }: NoticeProps) => {
+const NoticeOf = ({
+  blocks,
+  browser,
+  footer = [],
+  from,
+  preview,
+}: NoticeProps) => {
   const first = blocks[0]?.lang ?? "en";
   const small = {
     color: ASH,
@@ -367,16 +399,33 @@ const NoticeOf = ({ blocks, browser, footer = [], preview }: NoticeProps) => {
               </Link>
             </Text>
           ) : null}
-          <Img
-            alt={NAME[first]}
-            height={48}
-            src={LOCKUP[first]}
-            style={{
-              display: "block",
-              margin: first === "ar" ? "0 0 40px auto" : "0 0 40px",
-            }}
-            width={LOCKUP_WIDTH[first]}
-          />
+          {from === "qirtas" ? (
+            <Text
+              style={{
+                color: INK,
+                direction: first === "ar" ? "rtl" : "ltr",
+                fontFamily: FONT,
+                fontSize: 32,
+                fontWeight: 700,
+                lineHeight: 1.1,
+                margin: "0 0 40px",
+                textAlign: first === "ar" ? "right" : "left",
+              }}
+            >
+              {QIRTAS[first].name}
+            </Text>
+          ) : (
+            <Img
+              alt={NAME[first]}
+              height={48}
+              src={LOCKUP[first]}
+              style={{
+                display: "block",
+                margin: first === "ar" ? "0 0 40px auto" : "0 0 40px",
+              }}
+              width={LOCKUP_WIDTH[first]}
+            />
+          )}
           {blocks.map((block, index) => (
             <Section key={block.lang}>
               {index > 0 ? (
@@ -416,14 +465,20 @@ const NoticeOf = ({ blocks, browser, footer = [], preview }: NoticeProps) => {
                 textAlign: block.lang === "ar" ? "right" : "left",
               }}
             >
-              {FOOTER[block.lang].sent}{" "}
-              <Link
-                href={sustainability(block.lang)}
-                style={{ color: ASH, textDecoration: "underline" }}
-              >
-                {FOOTER[block.lang].paperless}
-              </Link>{" "}
-              {FOOTER[block.lang].address}
+              {from === "qirtas" ? (
+                `${QIRTAS[block.lang].sent} ${QIRTAS[block.lang].address}`
+              ) : (
+                <>
+                  {FOOTER[block.lang].sent}{" "}
+                  <Link
+                    href={sustainability(block.lang)}
+                    style={{ color: ASH, textDecoration: "underline" }}
+                  >
+                    {FOOTER[block.lang].paperless}
+                  </Link>{" "}
+                  {FOOTER[block.lang].address}
+                </>
+              )}
             </Text>
           ))}
         </Container>

@@ -350,6 +350,7 @@ export const runBroadcast = async (admin: AdminClient, job: BroadcastJob) => {
           blocks: job.built.blocks,
           browser: job.browser,
           footer: job.footer,
+          ...(job.kind === "sunday_paper" ? { from: "qirtas" as const } : {}),
           preview: job.built.preview,
         }),
         // Replies reach a person, never a no-reply box.
@@ -364,6 +365,7 @@ export const runBroadcast = async (admin: AdminClient, job: BroadcastJob) => {
           blocks: job.built.blocks,
           browser: job.browser,
           footer: job.footer,
+          ...(job.kind === "sunday_paper" ? { from: "qirtas" as const } : {}),
         }),
       }),
       "broadcast"

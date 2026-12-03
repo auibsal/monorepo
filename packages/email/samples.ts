@@ -307,19 +307,19 @@ export const samples = {
   SubmissionReceivedNamed: (l) => submissionReceived(l, WORK, APP, "named"),
   SundayPaper: (l) =>
     sundayPaper(l, {
-      events: [{ ...event, url: "https://auibsal.org/events/sample" }],
-      front: "https://auibsal.org/qirtas",
-      getInvolved: "https://auibsal.org/get-involved",
-      pieces: [
+      calls: [
         {
-          desk_ar: "أخبار",
-          desk_en: "News",
-          title_ar: "عنوان تجريبي",
-          title_en: "Sample headline",
-          url: "https://auibsal.org/qirtas/pieces/sample",
+          closes_at: "2026-12-06T20:59:59Z",
+          title_ar: "«ملاذ»",
+          title_en: "Haven",
+          url: "https://auibsal.org/haven",
         },
       ],
-      places: [{ title_ar: "مصوّر", title_en: "Photographer" }],
+      front: "https://auibsal.org/qirtas",
+      games: "https://auibsal.org/qirtas/games",
+      month: "2026-12",
+      pieces: [],
+      write: "https://auibsal.org/qirtas/editions/open",
     }),
   ThanksForComing: (l) => thanksForComing(l, event, APP),
   TourInvitation: (l) =>
