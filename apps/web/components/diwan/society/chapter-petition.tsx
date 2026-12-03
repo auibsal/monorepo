@@ -75,7 +75,7 @@ const Officers = ({ p }: { readonly p: Petition }) => {
   const named = (seat: Seat) => {
     const name = localized(p, seat, locale);
     return seat === "adviser" && name && adviserTitle
-      ? `${name}, ${adviserTitle}`
+      ? t("adviserLine", { name, title: adviserTitle })
       : name;
   };
   return (
@@ -102,7 +102,9 @@ const Officers = ({ p }: { readonly p: Petition }) => {
             {iAccepted
               ? t("takeBackAcceptance")
               : t("accept", {
-                  seats: mySeats.map((s) => t(`seats.${s}`)).join(", "),
+                  seats: new Intl.ListFormat(locale).format(
+                    mySeats.map((s) => t(`seats.${s}`))
+                  ),
                 })}
           </Button>
         </div>

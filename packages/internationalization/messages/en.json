@@ -702,7 +702,8 @@
         "whoSigns": "Members whose sign-in address is on {domain} may support it.",
         "submitted": "Sent to the Board on {date}.",
         "namesStay": "Supporters’ names stay on the site, seen only by the Vice President and the Board.",
-        "awaitingYou": "Waiting for your acceptance"
+        "awaitingYou": "Waiting for your acceptance",
+        "adviserLine": "{name}, {title}"
       }
     },
     "twoStep": {
