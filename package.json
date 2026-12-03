@@ -22,6 +22,7 @@
     "check:permissions": "bun scripts/permissions-table.ts --check",
     "check:placeholders": "bun scripts/check-placeholders.ts",
     "check:rtl": "bun scripts/check-rtl.ts",
+    "check:switch": "bun scripts/check-language.ts --switch",
     "check:unused": "knip",
     "clean": "git clean -xdf node_modules",
     "credits": "bun scripts/credits.ts",

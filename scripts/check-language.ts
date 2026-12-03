@@ -17,9 +17,26 @@
  * sentence case for interface labels): American spelling, curly quotes and
  * apostrophes, "for example" over "e.g.", the ellipsis character, no
  * exclamation marks, no retired names and no retired document codes.
+ *
+ * The names the refounding retired that the first brand still wears
+ * (RETIRED_WITH_THE_SWITCH) are refused in ISAL-MED-02's copy
+ * (messages/isal) now, and in every file with --switch
+ * (`bun run check:switch`), the brand switch's gate.
  */
 import { readFile } from "node:fs/promises";
-import { RETIRED_NAMES } from "../apps/web/lib/data/retired-names";
+import {
+  RETIRED_NAMES,
+  RETIRED_WITH_THE_SWITCH,
+} from "../apps/web/lib/data/retired-names";
+
+// --switch: refuse the first brand's names everywhere (the switch's gate).
+const SWITCH = process.argv.includes("--switch");
+const SWITCH_RULE: Rule = {
+  pattern: RETIRED_WITH_THE_SWITCH,
+  why: "a name retired with the switch (decisions.md, Retired names)",
+};
+const switchRules = (file: string): Rule[] =>
+  SWITCH || file.startsWith("isal/") ? [SWITCH_RULE] : [];
 
 const MESSAGES = "packages/internationalization/messages";
 // Arabic in these files is checked line by line (they mix both languages).
@@ -170,7 +187,7 @@ const HAS_ARABIC = /[ء-ي]/u;
 // The messages, and ISAL-MED-02's strings that replace some of them at the switch.
 for (const file of ["ar", "isal/ar"]) {
   for (const [key, value] of await readMessages(file)) {
-    check(`${file}.json ${key}`, value, ARABIC);
+    check(`${file}.json ${key}`, value, [...ARABIC, ...switchRules(file)]);
     isolated(`${file}.json ${key}`, value);
     if (IRAQI.test(value)) {
       findings.push(
@@ -181,7 +198,7 @@ for (const file of ["ar", "isal/ar"]) {
 }
 for (const file of ["en", "isal/en"]) {
   for (const [key, value] of await readMessages(file)) {
-    check(`${file}.json ${key}`, value, ENGLISH);
+    check(`${file}.json ${key}`, value, [...ENGLISH, ...switchRules(file)]);
   }
 }
 
@@ -193,6 +210,9 @@ const copies = await Promise.all(
 );
 for (const { file, lines } of copies) {
   for (const [index, line] of lines.entries()) {
+    if (SWITCH && !line.includes("language-ignore")) {
+      check(`${file}:${index + 1}`, line, [SWITCH_RULE]);
+    }
     if (!HAS_ARABIC.test(line) || line.includes("language-ignore")) {
       continue;
     }
