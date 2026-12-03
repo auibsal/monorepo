@@ -34,7 +34,7 @@ const miniAppOptions = telegramMiniApp(securityOptions);
 // of 'unsafe-inline'. The public site is prerendered, so it keeps the
 // static policy.
 const PER_REQUEST =
-  /^(\/[a-z]{2})?\/(account|auth|company\/auditions|continue|diwan|forgot-password|forms|get-involved|invite|partners\/(apply|dashboard)|qirtas\/(read|write)|sign-in|sign-up|welcome)(\/|$)/u;
+  /^(\/[a-z]{2})?\/(account|auth|chapters\/[a-z0-9-]+\/petition|company\/auditions|continue|diwan|forgot-password|forms|get-involved|invite|partners\/(apply|dashboard)|qirtas\/(read|write)|sign-in|sign-up|welcome)(\/|$)/u;
 const themeHash = scriptHash(themeScript);
 
 // English has no prefix (AGENTS.md, URLs): "/en/..." is the same page
