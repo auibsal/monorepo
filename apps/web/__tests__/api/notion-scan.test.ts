@@ -28,6 +28,17 @@ describe("the weekly scan of Notion's documents (Nov 16, 2026)", () => {
     );
   });
 
+  test("finds the names retired with the switch, in English and Arabic", () => {
+    const hits = findIn(
+      "The Executive Board met under the Constitution of Iraq. الأمين العام حاضر. The Treasurer reported on Issue 1.",
+      []
+    );
+    expect(hits).toEqual([
+      { found: "Executive Board", kind: "retired_name" },
+      { found: "الأمين العام", kind: "retired_name" },
+    ]);
+  });
+
   test("a clean page has nothing; dates and article numbers are not IDs", () => {
     expect(
       findIn("Adopted on 2026-11-07 under Article 12, section 3.", [])

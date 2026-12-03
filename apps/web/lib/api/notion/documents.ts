@@ -305,7 +305,7 @@ const retireRow = async (ctx: SyncContext, page: NotionPage) => {
     Diwan: prop.url(null),
     "Diwan ID": prop.text(null),
     "Platform note": prop.text(
-      "Retired: this code family is retired (decisions.md). Give the document its new code (SAL-GOV, EXB, EVT, MEM, PTN, MED, ART or EDT) to publish it."
+      "Retired: this code family is retired (decisions.md). Give the document its new code (ISAL-GOV, FIN, CHP, AUIB, EVT, MEM, PTN, MED, ART or EDT) to publish it."
     ),
     "Public page": prop.url(null),
     Status: prop.select("Retired"),

@@ -1,6 +1,10 @@
 import "server-only";
 
-import { RETIRED_NAMES, TERMS_TO_CHECK } from "@/lib/data/retired-names";
+import {
+  RETIRED_NAMES,
+  RETIRED_WITH_THE_SWITCH,
+  TERMS_TO_CHECK,
+} from "@/lib/data/retired-names";
 import { pageHtml } from "./blocks";
 import { bareId, type NotionPage } from "./client";
 import { count, outOfTime, problem, type SyncContext } from "./context";
@@ -60,9 +64,10 @@ export const findIn = (
   names: readonly string[]
 ): Omit<Hit, "keeper" | "notion_page_id" | "title" | "url">[] => {
   const hits: Omit<Hit, "keeper" | "notion_page_id" | "title" | "url">[] = [];
-  const retired = new RegExp(RETIRED_NAMES.source, "gu");
-  for (const m of text.matchAll(retired)) {
-    hits.push({ found: m[0], kind: "retired_name" });
+  for (const list of [RETIRED_NAMES, RETIRED_WITH_THE_SWITCH]) {
+    for (const m of text.matchAll(new RegExp(list.source, "gu"))) {
+      hits.push({ found: m[0], kind: "retired_name" });
+    }
   }
   const lower = text.toLowerCase();
   for (const term of TERMS_TO_CHECK) {

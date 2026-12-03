@@ -159,13 +159,13 @@ export interface DocumentRef {
   title: string;
 }
 
-const CODE = /I?SAL-[A-Z]{3}-\d{2}/u;
-const CODES = /I?SAL-[A-Z]{3}-\d{2}/gu;
+const CODE = /I?SAL-[A-Z]{3,4}-\d{2}/u;
+const CODES = /I?SAL-[A-Z]{3,4}-\d{2}/gu;
 const OPENING_PARAGRAPH = /^\s*<p>([\s\S]*?)<\/p>/u;
 // The lines a Notion page opens with for its editors: the other edition's
 // page, and the code, version and owner (the Library shows its own).
 const EDITORS_LINE =
-  /^(?:English edition|Arabic edition|النسخة العربية|النسخة الإنجليزية)\s*:|^I?SAL-[A-Z]{3}-\d{2}\s*·/u;
+  /^(?:English edition|Arabic edition|النسخة العربية|النسخة الإنجليزية)\s*:|^I?SAL-[A-Z]{3,4}-\d{2}\s*·/u;
 const NOTION_LINK =
   /(\s*)<a\b[^>]*href="https:\/\/(?:app\.|www\.)?notion\.(?:so|com|site)[^"]*"[^>]*>([\s\S]*?)<\/a>/gu;
 const TAG = /(<[^>]+>)/u;
