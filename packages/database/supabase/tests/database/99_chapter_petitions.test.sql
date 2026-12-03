@@ -97,7 +97,7 @@ $$;
 -- 4.1): written by governance.manage, accepted by each person it names,
 -- supported with one click by Members of that university, sent to the Board
 -- once it has its supporters and acceptances.
-select plan(26);
+select plan(28);
 
 -- The Vice President, three officers, a faculty adviser, a Member elsewhere.
 select pg_temp.make_user('00000000-0000-0000-0000-0000000c4001', 'vp.petition@auib.edu.iq', 'Vice President');
@@ -134,6 +134,10 @@ select throws_ok($$
   where id = '00000000-0000-0000-0000-0000000c4e01'
 $$, '22023', 'petition_not_ready', 'It opens only once the three officers accept');
 select pg_temp.logout();
+
+select is((select count(*) from core.outbox where kind = 'governance.petition_named'
+  and payload ->> 'petition_id' = '00000000-0000-0000-0000-0000000c4e01'), 4::bigint,
+  'Each person it names is told, to read it and accept');
 
 -- A Member not named reads nothing of a draft.
 select pg_temp.login_as('00000000-0000-0000-0000-0000000c4101');
@@ -236,6 +240,10 @@ select pg_temp.login_as('00000000-0000-0000-0000-0000000c4104');
 select throws_ok($$ select governance.support_chapter_petition('00000000-0000-0000-0000-0000000c4e01', false) $$,
   'P0002', null, 'Once sent, support is final');
 select pg_temp.logout();
+
+select is((select count(distinct payload ->> 'user_id') from core.outbox where kind = 'governance.petition_sent'
+  and payload ->> 'petition_id' = '00000000-0000-0000-0000-0000000c4e01'), 12::bigint,
+  'Once it is with the Board, every supporter and every person named is told');
 
 -- The activity log keeps no supporter.
 select is((select count(*) from core.activity_log where table_name = 'chapter_petition_supports'),
