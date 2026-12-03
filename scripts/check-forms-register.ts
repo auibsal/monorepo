@@ -2,7 +2,8 @@
  * The agreements and consents check (decisions.md, Documents and forms:
  * "One source: the site's list of agreements and consents matches the
  * handbook exactly, and CI checks it"). The register "Agreements and
- * consents" in SAL-EXB-01 (the Leadership Handbook, in Notion's Documents)
+ * consents" in the Board Handbook (ISAL-GOV-07, coded SAL-EXB-01 until the
+ * Notion sweep recodes it; either code is read, in Notion's Documents)
  * holds only what people sign, by name, one toggle each, headed
  * "<name> · <Title>" ("media-release · Media release"). Templates and
  * records (letters, notices, minutes, score sheets, reports, lists and
@@ -28,7 +29,10 @@ import {
 
 const NOTION = "https://api.notion.com/v1";
 const VERSION = "2026-03-11";
-const CODE = "SAL-EXB-01";
+// The Board Handbook's code, and the Leadership Handbook's before the
+// sweep (decisions.md, Documents and records).
+const CODES = ["ISAL-GOV-07", "SAL-EXB-01"];
+const CODE = CODES.join(" or ");
 const ENTRY = /^([a-z][a-z0-9]*(?:-[a-z0-9]+)*)\s*·\s*(.*?)\s*(?:·|$)/u;
 const SINGLE_QUOTES = /[‘’]/gu;
 const DOUBLE_QUOTES = /[“”]/gu;
@@ -151,7 +155,12 @@ const readRegister = async () => {
     {
       filter: {
         and: [
-          { property: "Code", rich_text: { equals: CODE } },
+          {
+            or: CODES.map((code) => ({
+              property: "Code",
+              rich_text: { equals: code },
+            })),
+          },
           { property: "Language", select: { equals: "English" } },
         ],
       },

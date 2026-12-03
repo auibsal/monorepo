@@ -330,7 +330,7 @@ describe("document rules", () => {
     const bad = checkDocument(page({ Code: text("PLT3"), Title: title("X") }));
     expect(bad.ok ? [] : bad.problems).toEqual(
       expect.arrayContaining([
-        `Set the Code, for example ${code("GOV-01")} (families GOV, EXB, EVT, MEM, PTN, MED, ART, EDT).`,
+        `Set the Code, for example ${code("GOV-01")} (families GOV, FIN, CHP, AUIB, EVT, MEM, PTN, MED, ART, EDT).`,
         "Set Audience to public or internal.",
       ])
     );
