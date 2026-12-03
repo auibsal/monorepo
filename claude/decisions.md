@@ -146,7 +146,7 @@ Every chat in this project follows this file. Where an older document, project d
   - **Its people:** listed once, in §7 (Media).
   - **Care:** nobody filmed without agreeing first; guests know beforehand that it is partly comedy; no pranks; no politics and no jokes about any faith, sect or person, the host's character being the joke; the driver's and every visible passenger's permission, and Iraqi rules for public places; nothing filmed in classes or private spaces without permission; everyone on camera signs the media release; Media checks every episode before release; no product placement; footage kept 3-2-1, and anyone who withdraws deleted from all three.
   - **Captions:** verbatim in the language spoken (DCMP), with Arabic and English subtitles; Sorani and Badini added as the languages desk finishes them; verticals burned in the post's language.
-  - **The launch:** the pilot set for Dec. 9, 2026, is held; Season 1, Episode 1 is the launch. Its look is settled in the brand pass.
+  - **The launch:** the pilot, filmed Dec 9, 2026, is not released; Season 1, Episode 1 is the launch. Its look is settled in the brand pass.
   - **Being on the show:** members sign up with "Be on the show" on Get involved; nominations to the show's address.
 - **Sustainability:** "Paperless by default. Printed with purpose." on every email and the site's footer, in each of the site's languages, linked to the Sustainability section of How it's run. Forms and tickets are digital by default; print only to the confirmed need; no single-use decorations; books reused through Books for Good; every event follows UNEP's Green Meeting Guide (§1); the real counts (documents signed on the site, sheets not printed, converted with the Environmental Paper Network's calculator) on that page and in the annual report; printed issues on FSC-certified or recycled paper where the printer confirms it.
 
@@ -206,7 +206,7 @@ Every chat in this project follows this file. Where an older document, project d
   - **The notices:** the Secretary reports the new chapter to the NGO Department within 30 days (Law 12, Art. 31; the lawyer confirms it is needed). In the Kurdistan Region, before the chapter starts, the Secretary notifies the Region's NGO Department in Kurdish and Arabic, naming the Chair as the Society's representative there and giving the chapter's plan (Law 1 of 2011, Art. 10, Second). A university chapter then renews its university registration under its own name, as that university requires.
 - **Officers** (ACM's model chapter bylaws): three in every chapter, each a Member: a Chair («رئيس الفرع», never "President"), a vice chair and a secretary. A university chapter also has a faculty adviser; a city chapter has none.
   - **No money:** no treasurer. An officer title a university requires (such as AUIB's treasurer) is held by one of the three, with no money.
-  - **Elections:** each April on the site, by one secret ranked ballot (§6), in the same window as the national elections, under the chapter's Chapter Bylaws; officers serve the Society year from September 1. A new chapter's petitioners pick its first officers, who serve until the next April elections. A university's eligibility rules apply where stricter.
+  - **Elections:** each spring on the site, on the national ballot (one secret ranked ballot, §6), under the chapter's Chapter Bylaws; officers serve the Society year from September 1. A new chapter's petitioners pick its first officers, who serve until the next elections. A university's eligibility rules apply where stricter.
   - **The team:** every other chapter job is a chapter team role, appointed by the Chair through openings and mirroring the national committees it works with (events, membership, a Media or Qirtas correspondent).
   - **Oversight:** the Vice President oversees every chapter (charters, support, the Chapter Manual) and brings chapter questions to the Board.
   - **The Chapter Bylaws:** the national model, with only the local changes its university requires, approved by the Board and reviewed every three years (PRSSA).
@@ -264,7 +264,7 @@ Every chat in this project follows this file. Where an older document, project d
 - **Removal:** by two-thirds of the votes cast by the body that elected or appointed the person, with previous notice and a hearing (Robert's Rules, 62:16 and ch. XX): the members for elected seats (at a members' meeting or online), the Board for those it appointed (the Editor in Chief only for cause, §9), a chapter for its own officers. Removal from membership is in §4.
 
 ### Meetings
-- **The Board** meets monthly from September to May (online allowed), with quorum a majority of the filled seats; the President chairs and the Secretary keeps the agenda and minutes. Members may watch, except in executive session, which is held only for people matters (appointments, complaints, removals, eligibility). Between meetings the Board acts only at an online meeting called with notice, or by a written consent every Board member signs on the site (Robert's Rules, 9:30–36; Model Nonprofit Corporation Act, §8.21).
+- **The Board** meets monthly from September to May, on the last Saturday (online allowed), with quorum a majority of the filled seats; the President chairs and the Secretary keeps the agenda and minutes. Members may watch, except in executive session, which is held only for people matters (appointments, complaints, removals, eligibility). Between meetings the Board acts only at an online meeting called with notice, or by a written consent every Board member signs on the site (Robert's Rules, 9:30–36; Model Nonprofit Corporation Act, §8.21).
 - **The agenda** goes out two days before each meeting with each head's written report (done, next, needed); the meeting spends its time on what needs a question or a vote. The officers check in 15 minutes a week (online is fine). Each head calls its own committee's meetings.
 - **The Annual Meeting** (Law 12's general assembly) each spring, by April 30: the elections, the annual report, the Board's plan for the next Society year and the Mutanabbi Prize. **Special meetings** on the Board's call or a petition of a tenth of voting members, with two weeks' notice. **General meetings** are each chapter's own.
 - **Members' meetings:** quorum 10% of voting members or 50, whichever is lower, those voting online counting; notice of two weeks with the agenda.
@@ -362,7 +362,7 @@ The founders' meeting elects the founding Board on January 9, 2027; it serves un
 - **Subjects:** no subject is barred; the stylebook states what Iraqi law forbids (insulting faiths or sects, defamation, promoting the Baath, the CMC's content rules; the lawyer confirms the articles); opinions are the writer's own, and the Society takes no side. News and Opinion pieces that name or accuse someone get the lawyer's defamation guidance before the second approval.
 - **The Editor in Chief answers in law:** Iraq's Penal Code (Art. 81) makes a paper's editor in chief liable for what it publishes, so the Editor in Chief knows the writer behind every pen name and "Anonymous" byline, on a sealed record on the site that only the Editor in Chief opens.
 - **Covering the Society:** like any other subject, each such piece saying that Qirtas is the Society's paper (SPJ: disclose what can't be avoided); the Managing Editor edits coverage of the Board, on which the Editor in Chief sits; staff standing in an election step back from its coverage.
-- **Rolling, with two issues a year, in volumes:** everything goes on the site when it is ready. Twice a Society year, on the closing days, December 31 and May 31, the editors choose the best of all six sections since the last closing day for the **issue** («العدد»), on the site in full and as a printed book, approved by the Editor in Chief and the Managing Editor; never breaking news; one theme an issue, named by the Editor in Chief when the last issue closes, as its title (an invitation, not a rule). A **volume** is one Society year: "Qirtas, Volume 1, Issue 1: <title>". Haven is Volume 1, Issue 0; the Sunday Paper is "Vol. 1, No. 1" from December 2026.
+- **Rolling, with two issues a year, in volumes:** everything goes on the site when it is ready. Twice a Society year, on the closing days, December 31 and May 31, the editors choose the best of all six sections since the last closing day for the **issue** («العدد»), on the site in full and as a printed book, approved by the Editor in Chief and the Managing Editor and published online within a month of the closing day; never breaking news; one theme an issue, named by the Editor in Chief when the last issue closes, as its title (an invitation, not a rule). A **volume** is one Society year: "Qirtas, Volume 1, Issue 1: <title>". Haven is Volume 1, Issue 0; the Sunday Paper is "Vol. 1, No. 1" from December 2026.
 - **The rhythm:** every day the site (pieces as ready; the three word games); every week the mini crossword; every month the Sunday Paper; twice a year the issue; every year a new volume and the Prize.
 - **Languages:** a piece runs in the language it was written in, any of the four; human translations are linked; the issue's book is laid out in language sections (Arabic and Kurdish right to left from one cover, English from the other), Art in the middle.
 - **The masthead:** "Published by the Iraqi Society of Arts and Letters"; the Editor in Chief; the Managing Editor; the Copy Chief with a copy editor for each of the four languages (working with Media's languages desk); the Photo Editor; the Design Editor; a News, Opinion, Features, Literary, Art and Games Editor, each with one assistant editor; reporters; correspondents in each chapter and city; staff photographers; staff illustrators; readers; constructors; contributors; a guest editor for one issue. Positions, not a number to fill: an empty one is covered by the Editor in Chief or an editor named.
@@ -713,21 +713,51 @@ The founders' meeting elects the founding Board on January 9, 2027; it serves un
 - **The Claude project** "Iraqi Society of Arts and Letters" is a coordinated project (upgraded Dec 1, 2026), the President's working tool: its instructions are what every thread starts from; its documents are this file, the glossary and the brand summary; its memory holds what threads settle, never personal data. From January 9, 2027 the Society's decisions are its minutes and resolutions (§12) and this file follows them; the repo mirror is its second copy. **The coordinator** (the project's main chat) keeps this file, the glossary and the brand summary, runs the review rounds, opens the repo mirror pull requests, makes the mechanical edits (renamed terms, wording that follows a change here, retired names) directly in Notion in every edition, and starts the threads. **Threads:** one per task, named with its committee's code first ("GOV · Bylaws", "EDT · Haven's issue", "WEB · Brand switch"; 00 for the coordinator's own work), each reading this file first, staying in its committee's scope and reporting what it changed back to the coordinator, closed when done. The codes: GOV (the Board, officers, finance, chapters), EDT (Qirtas, Qalam, the Prize), ART (the Company), MED (Media, the brand, Next Stop), EVT (Events), MEM (Membership, the Tour), PTN (Partnerships, Books for Good), WEB (the site, the Diwan, Hudhud and the monorepo, in Claude Code, working from the repo mirror). The classic project's chats are deleted once their carry-overs are filed.
 
 ## 17. Calendar 2026–27
-- **Fall 2026:** the name, the brand, the site and the handles go public as each is ready; no events or meetings for now (the pilot reading, the general meeting, the writing workshop and the Board meeting in December are off; the Board votes online if it must). What goes on:
+- **How it's kept:** the year's dated plan until the site's calendar holds it (§10: the fixed dates published September 1, spring's confirmed by January 15). Islamic holidays are expected dates, confirmed when the government announces them. No Society event falls on an official holiday (§10).
+- **Every month:** the Sunday Paper on the first Sunday (§9) and the Society bulletin on the last (§14), from December 2026; the days marked in §10 with a post and any Qirtas piece while events are paused.
+- **December 2026:** the name, the brand, the site and the handles go public as each is ready. There are no events or meetings for now: the pilot reading, the general meeting, the writing workshop and December's Board meeting are off, and the Board votes online if it must.
   - **Sun Dec 6:** the first Sunday Paper, Qirtas's alone (put together from Nov 30, tested Dec 3); Haven's call closes at 11:59 p.m.
-  - **Dec 6–17:** AUIB's finals.
-  - **Wed Dec 9:** Next Stop's pilot is held (§3).
-  - **Thu Dec 10:** the director openings close.
+  - **Mon Dec 7:** Qirtas's rolling call opens, for Issue 1.
+  - **Wed Dec 9:** Next Stop's pilot is filmed; it is not released (§3).
+  - **Thu Dec 10:** the director open call closes.
   - **Wed Dec 16:** Haven published.
-  - **Sun Dec 20:** the President's notice to Student Life.
-  - **Sun Dec 27:** the first Society bulletin (§14).
-  - **December:** the lawyer prepares the registration file; the identity is readied; the domain set up once bought. Station mode is first tested at the spring 2027 Tour.
-- **The founding:**
-  - **Sat Jan 9, 2027:** the founders' meeting (adopts the Bylaws; names the founding Board), then the Board's first meeting (charters the AUIB Chapter, Alif; appoints the open call's directors as interim; sets the dues amounts).
-  - **Jan 10–21:** the registration file filed; "Registration pending" goes public once filed.
-  - **Jan 24 – May 15:** the President abroad; the Vice President acting president.
-- **Spring 2027:** the AUIB Chapter registers with Student Life; Next Stop's first season; the Typewriter Tour in AUIB's spring club fair week (four days, Sunday to Wednesday, 11 a.m. to 2 p.m., no food or drink at the station: the fair day at the Food Court, then the CEID/ELA, the medical sciences cluster and LH); Ramadan (about February 8 – March 9: national events after iftar); **Sun Feb 28:** proposed amendments to the Bylaws due; **Tue Mar 30, 2:30–4 p.m.:** the first members' meeting, the first Annual Meeting, elects the first Board (nominations close Mar 16; the ballot opens Mar 28); **Fri Apr 23:** the trip to al-Mutanabbi Street; before finals, Qirtas's Issue 1, launched at a reading; in May, the Board chooses Books for Good's first charity with the Annual Plan (§11).
-- **Later:** Sept 1, 2027, the first elected Board takes office; fall 2027, Books for Good, the Company's staged reading; Dec 31, 2027, Issue 2 closes; February–March 2028, Qalam's first run; spring 2028, the Company's first production, the second Annual Meeting with the even-year elections and the first Mutanabbi Prize.
+  - **Sun Dec 27:** the first Society bulletin.
+  - **Through December:** the lawyer reviews the Bylaws, prepares the registration file and confirms what the name may do before the certificate (§2). The identity is readied, and the domain is set up once bought. The tool accounts move to president@, with the Vice President's address as second owner, and the Notion workspace is renamed "Iraqi Society of Arts and Letters" (§16).
+- **The founding, January 2027:**
+  - **Sun Jan 3:** the Sunday Paper leads with Haven.
+  - **Sat Jan 9:** the founders' meeting adopts the Bylaws and names the founding Board. The Board's first meeting follows: it charters the AUIB Chapter (Alif), appoints the open call's directors as interim, sets the dues amounts, and takes its members' declarations (§6).
+  - **Jan 10–21:** the registration file is filed, and "Registration pending" goes public once it is. The Department decides within seven days, the application follows within 30 and the certificate within 30 more (§2): expected by about the end of March. Then come the trademark filing (§2) and the nonprofit programs (§16).
+  - **Fri Jan 15:** spring's dates confirmed and published (§10); the Notion plan checked before staff are invited (§16).
+  - **Sun Jan 24 – Sat May 15:** the President abroad; the Vice President acting president.
+  - **Sat Jan 30:** the Board meets. It names the Elections Committee and the election's dates (§6) and invites the Advisory Board, whose chair hears challenges.
+- **Spring 2027:**
+  - **The Board** meets on the last Saturday: Feb 27, Mar 27, Apr 24 and May 29. The May meeting adopts the Annual Plan, chooses Books for Good's first charity (§11) and holds the Board's self-review (§6).
+  - **Ramadan,** expected Mon Feb 8 – Mon Mar 8: national events after iftar (§10). Eid al-Fitr is expected Mar 9–11. The other official holidays are Sat Mar 6 (Tolerance and Coexistence), Sun Mar 21 (Nowruz), Sat May 1 (Labor Day), May 16–19 (Eid al-Adha, expected) and Mon May 24 (Eid al-Ghadir, expected).
+  - **Next Stop's first season:** Season 1, Episode 1 is the launch, then a ride every other week (§3).
+  - **Sun Feb 28:** proposed amendments to the Bylaws due.
+  - **The first Annual Meeting:** nominations Tue Mar 9 – Tue Mar 16, with the notice and agenda going out Mar 16. The recorded candidates' forum is held Mar 22–27, and the ballot opens Sun Mar 28 (§6). **Tue Mar 30, 2:30–4 p.m.:** the first members' meeting, the first Annual Meeting, elects the first Board and the AUIB Chapter's officers. Challenges come within 48 hours, and the report to the NGO Department goes by Thu Apr 29.
+  - **The Company:** the season panel announces the 2027–28 season (§3).
+  - **Fri Apr 23:** the trip to al-Mutanabbi Street, on World Book and Copyright Day.
+  - **Mon May 31:** handovers signed (§6); Issue 1 closes.
+- **The AUIB Chapter** (§5, under AUIB's calendar):
+  - **Dec 6–17:** AUIB's finals.
+  - **Sun Dec 20:** the President's notice of the absence to Student Life.
+  - **Jan 4–7 (pending):** AUIB's New Student Orientation, with one student-organization table awarded by competition. If the Society wins it, it is the Society's table at AUIB's event, "Hosted by" AUIB (§10).
+  - **Before Jan 9:** its petitioners pick the first Chair, vice chair and secretary.
+  - **Spring:** it renews its registration with Student Life under its name and Chapter Bylaws (ISAL-AUIB-01), and sends the held letter of questions.
+  - **The Typewriter Tour,** in AUIB's spring club fair week: four days, Sunday to Wednesday, 11 a.m. to 2 p.m., with no food or drink at the station. The fair day is at the Food Court, then the CEID/ELA, the medical sciences cluster and LH. Station mode is first used there, and the unclaimed spring 2026 pages are deleted after it (§10).
+  - **Mar 28–30:** its first officers' elections, on the national ballot.
+  - **By Mon May 31:** its one-page report and handover; its send-off for graduating members.
+- **Later:**
+  - **Wed Jun 30, 2027:** Issue 1 published online.
+  - **Wed Sept 1, 2027:** the first elected Board takes office. The year's calendar is published with Books for Good's charity, and One Book is chosen. The printed Issue 1 is launched at a reading at September's first national event.
+  - **Thu Sept 30:** membership renewal closes (§4).
+  - **October 2027:** Books for Good at every chapter.
+  - **Sun Oct 31:** the first annual report, filed with the NGO Department by Fri Dec 31.
+  - **Fall 2027:** the Company's staged reading.
+  - **Fri Dec 31, 2027:** Issue 2 closes.
+  - **February–March 2028:** Qalam's first run.
+  - **Spring 2028:** the Company's first production; the second Annual Meeting, with the even-year elections and the first Mutanabbi Prize.
 
 ## 18. Retired names
 Never use these:
