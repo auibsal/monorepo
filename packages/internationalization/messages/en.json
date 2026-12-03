@@ -3531,9 +3531,6 @@
         "links": "Links to work",
         "accommodation": "Accommodation requested",
         "gpaConsent": "Consented to the GPA check on",
-        "eligibleOn": "Student Life: eligible, {date}",
-        "eligibleWaiting": "Waiting for Student Life’s answer on the GPA check.",
-        "markEligible": "Student Life says eligible",
         "resolution": "Executive Board resolution",
         "appoint": "Appoint",
         "reviews": "Reviews",
@@ -5044,8 +5041,6 @@
         "linksHint": "Up to five, one per line, starting with https://.",
         "accommodation": "Anything we should arrange for you (optional)",
         "accommodationHint": "For an interview or audition: access, timing or anything else. Only the people reviewing your application see it.",
-        "gpaConsent": "A director seat needs a GPA of at least 2.0, which Student Life checks. Student Life tells us only whether you are eligible.",
-        "gpaSignAs": "I consent to Student Life checking my GPA. Sign as {name}.",
         "incomplete": "Answer the required questions first."
       },
       "applications": {

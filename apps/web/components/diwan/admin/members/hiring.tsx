@@ -132,7 +132,7 @@ export const Application = ({
       {own ? null : <Interviews reply={reply} />}
       {own ? null : <Steps canPick={canPick} reply={reply} runs={runs} />}
       {director && reply.status === "accepted" ? (
-        <DirectorSteps reply={reply} runs={runs} />
+        <DirectorSteps reply={reply} />
       ) : null}
     </li>
   );
@@ -283,34 +283,16 @@ const ApplicationDetails = ({
 };
 
 /**
- * A director seat after acceptance (decisions §4): Student Life's
- * "eligible", then the President appoints under the Board's resolution.
+ * A director seat after acceptance: the President records the Board's
+ * resolution that appoints (decisions.md, The founding Board).
  */
-const DirectorSteps = ({
-  reply,
-  runs,
-}: {
-  readonly reply: Reply;
-  readonly runs: boolean;
-}) => {
+const DirectorSteps = ({ reply }: { readonly reply: Reply }) => {
   const t = useTranslations("diwan.admin.hiring");
-  const locale = useLocale() as Locale;
   const { supabase } = useAuth();
   const grants = useGrants();
   const queryClient = useQueryClient();
   const [resolution, setResolution] = useState("");
   const refresh = () => queryClient.invalidateQueries({ queryKey: key });
-  const studentLife = useMutation({
-    mutationFn: async (eligible: boolean) =>
-      unwrap(
-        await supabase.schema("api").rpc("record_student_life_answer", {
-          eligible,
-          opening_id: reply.opening_id,
-          user_id: reply.user_id,
-        })
-      ),
-    onSuccess: refresh,
-  });
   const appoint = useMutation({
     mutationFn: async () =>
       unwrap(
@@ -327,28 +309,7 @@ const DirectorSteps = ({
     hasPermission(grants.data, "governance.manage");
   return (
     <>
-      {runs ? (
-        <div className="flex flex-wrap items-center gap-3">
-          <p className="type-caption">
-            {reply.student_life_eligible_at
-              ? t("eligibleOn", {
-                  date: formatLongDate(reply.student_life_eligible_at, locale),
-                })
-              : t("eligibleWaiting")}
-          </p>
-          {reply.student_life_eligible_at ? null : (
-            <Button
-              disabled={studentLife.isPending}
-              onClick={() => studentLife.mutate(true)}
-              size="sm"
-              variant="ghost"
-            >
-              {t("markEligible")}
-            </Button>
-          )}
-        </div>
-      ) : null}
-      {president && reply.student_life_eligible_at ? (
+      {president ? (
         <form
           className="flex flex-wrap items-end gap-2"
           onSubmit={(event) => {
@@ -376,7 +337,7 @@ const DirectorSteps = ({
           </Button>
         </form>
       ) : null}
-      <ErrorLine error={studentLife.error ?? appoint.error} />
+      <ErrorLine error={appoint.error} />
     </>
   );
 };

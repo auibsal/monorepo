@@ -2,8 +2,6 @@
 
 import { Field } from "@repo/brand/components/sal/field";
 import { ReviewStep } from "@repo/brand/components/sal/form-flow";
-import { Checkbox } from "@repo/brand/components/ui/checkbox";
-import { Label } from "@repo/brand/components/ui/label";
 import { Textarea } from "@repo/brand/components/ui/textarea";
 import { formatClock, formatLongDate } from "@repo/internationalization/format";
 import { Link } from "@repo/internationalization/navigation";
@@ -57,8 +55,7 @@ const useReplyLine = (closesAt: string | null) => {
 /**
  * The application (decisions.md, Get involved and roles): the opening's questions, availability,
  * the language to be written to in, links to work when asked, an optional
- * request for accommodation and, for a director seat, the consent to
- * Student Life's GPA check, signed by typing one's legal name. A draft can
+ * request for accommodation. A draft can
  * be saved and finished later; sending it brings a receipt by email.
  */
 const ApplicationEditor = ({
@@ -66,7 +63,6 @@ const ApplicationEditor = ({
   onSent,
   askFiles,
   closesAt,
-  director,
   openingId,
   questions,
 }: {
@@ -75,7 +71,6 @@ const ApplicationEditor = ({
   readonly askFiles: boolean;
   /** When the opening closes, for the reply time; null: any time. */
   readonly closesAt: string | null;
-  readonly director: boolean;
   readonly openingId: string;
   readonly questions: readonly programs.Question[];
 }) => {
@@ -87,24 +82,10 @@ const ApplicationEditor = ({
   const { supabase, user } = useAuth();
   const queryClient = useQueryClient();
   const key = ["applications", user?.id ?? ""];
-  // The name the register holds: the GPA consent is signed in it.
-  const signer = useQuery({
-    queryFn: async () => {
-      const { data, error } = await supabase
-        .schema("api")
-        .rpc("my_register_name");
-      if (error) {
-        throw error;
-      }
-      return data;
-    },
-    queryKey: ["register-name"],
-  });
   const [form, setForm] = useState({
     accommodation: "",
     answers: {} as Record<string, string>,
     availability: "",
-    gpa: "",
     lang: (locale === "ar" ? "ar" : "en") as "ar" | "en",
     links: "",
   });
@@ -116,7 +97,6 @@ const ApplicationEditor = ({
         accommodation: existing.accommodation ?? "",
         answers: (existing.answers ?? {}) as Record<string, string>,
         availability: existing.availability ?? "",
-        gpa: existing.gpa_consent_name ? "yes" : "",
         lang: existing.lang === "ar" ? "ar" : "en",
         links: (existing.files ?? []).join("\n"),
       }));
@@ -133,7 +113,6 @@ const ApplicationEditor = ({
     answers: form.answers,
     availability: form.availability,
     files: links,
-    gpaConsentName: form.gpa,
     lang: form.lang,
     openingId,
   };
@@ -156,9 +135,7 @@ const ApplicationEditor = ({
   const complete =
     questions.every(
       (q) => !q.required || (form.answers[q.key] ?? "").trim() !== ""
-    ) &&
-    linksOk &&
-    (!director || form.gpa.trim() !== "");
+    ) && linksOk;
 
   const reviewRows: [string, string][] = [
     ...questions.map((q): [string, string] => [
@@ -261,24 +238,6 @@ const ApplicationEditor = ({
             />
           )}
         </Field>
-        {director ? (
-          <div className="border-line grid gap-3 border-y py-4">
-            <p className="type-body">{t("gpaConsent")}</p>
-            {/* "Sign as …": the register's name signs it, never typed. */}
-            <div className="flex items-start gap-3">
-              <Checkbox
-                checked={form.gpa !== ""}
-                id={`${openingId}-gpa`}
-                onCheckedChange={(checked) =>
-                  setForm((f) => ({ ...f, gpa: checked === true ? "yes" : "" }))
-                }
-              />
-              <Label htmlFor={`${openingId}-gpa`}>
-                {t("gpaSignAs", { name: signer.data ?? "" })}
-              </Label>
-            </div>
-          </div>
-        ) : null}
         <p className="type-caption" role="status">
           {autosave.isPending ? tf("draft.saving") : null}
           {autosave.isSuccess && !autosave.isPending
@@ -347,7 +306,6 @@ const SentApplication = ({
 export const ApplyForm = (props: {
   readonly askFiles: boolean;
   readonly closesAt: string | null;
-  readonly director: boolean;
   readonly openingId: string;
   readonly questions: readonly programs.Question[];
 }) => {

@@ -128,10 +128,10 @@ values ('0be00000-0000-0000-0000-0000000070b2', (select id from core.programs wh
   'stage_manager', 'Closed role', 'دور مغلق', false);
 
 select pg_temp.logout();
-select throws_ok(
-  $$ insert into programs.openings (role, owner, title_en, title_ar)
-     values ('media_director', 'council', 'Director of Media', 'مدير الإعلام') $$,
-  'P0001', 'eb_approval_first', 'A director seat opens only once the Executive Board approves it'
+select lives_ok(
+  $$ insert into programs.openings (role, owner, title_en, title_ar, is_open)
+     values ('media_director', 'council', 'Director of Media', 'مدير الإعلام', true) $$,
+  'A director seat is posted like any other opening, with no vote before it'
 );
 
 select pg_temp.login_anon();
