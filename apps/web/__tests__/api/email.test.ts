@@ -3,6 +3,7 @@ import { render } from "@react-email/components";
 import {
   decision,
   newsletterConfirm,
+  paperNumber,
   removalReceived,
   rsvpConfirmed,
   sundayPaper,
@@ -80,11 +81,19 @@ describe("the newsletter", () => {
     );
   });
 
-  test("the Sunday Paper lists pieces, Events and open places as links", () => {
+  test("the Sunday Paper is Qirtas's alone: pieces, the games and the calls", () => {
     const built = sundayPaper("en", {
-      events: [{ ...event, url: "https://auibsal.org/events/the-salon" }],
+      calls: [
+        {
+          closes_at: "2026-12-06T20:59:59Z",
+          title_ar: "ملاذ",
+          title_en: "Haven",
+          url: "https://auibsal.org/haven",
+        },
+      ],
       front: "https://auibsal.org/qirtas",
-      getInvolved: "https://auibsal.org/get-involved",
+      games: "https://auibsal.org/qirtas/games",
+      month: "2026-12",
       pieces: [
         {
           desk_ar: "أخبار",
@@ -94,24 +103,33 @@ describe("the newsletter", () => {
           url: "https://auibsal.org/qirtas/pieces/a-story",
         },
       ],
-      places: [{ title_ar: "مصوّر", title_en: "Photographer" }],
+      write: "https://auibsal.org/qirtas/editions/open",
     });
-    expect(built.subject).toBe("The Sunday Paper");
+    expect(built.subject).toBe("The Sunday Paper · Vol. 1, No. 1");
     expect(built.blocks.map((b) => b.lang)).toEqual(["en"]);
-    const [pieces, events, places] = built.blocks[0]?.lists ?? [];
+    const [pieces, games, calls] = built.blocks[0]?.lists ?? [];
     expect(pieces?.items[0]).toEqual({
       href: "https://auibsal.org/qirtas/pieces/a-story",
       meta: "News",
       title: "A story",
     });
-    expect(events?.items[0]?.meta?.startsWith("Tuesday, October 13")).toBe(
+    expect(games?.items[0]?.href).toBe("https://auibsal.org/qirtas/games");
+    expect(calls?.items.map((i) => i.title)).toEqual([
+      "Haven",
+      "The open call",
+    ]);
+    expect(calls?.items[0]?.meta?.startsWith("Closes Sunday, December 6")).toBe(
       true
     );
-    expect(places?.items[0]).toEqual({
-      href: "https://auibsal.org/get-involved",
-      title: "Photographer",
-    });
+    expect(built.blocks[0]?.lists?.length).toBe(3);
     // The preview is the first line, not the subject again.
     expect(built.preview).not.toBe(built.subject);
+  });
+
+  test("the Sunday Paper is numbered by volume, a Society year", () => {
+    expect(paperNumber("2026-12")).toEqual({ number: 1, volume: 1 });
+    expect(paperNumber("2027-08")).toEqual({ number: 9, volume: 1 });
+    expect(paperNumber("2027-09")).toEqual({ number: 1, volume: 2 });
+    expect(paperNumber("2028-01")).toEqual({ number: 5, volume: 2 });
   });
 });
