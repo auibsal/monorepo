@@ -110,3 +110,5 @@ export const AccountDeleted = email(samples.AccountDeleted);
 export const StaffDigest = email(samples.StaffDigest);
 export const AssociateRequestReceived = email(samples.AssociateRequestReceived);
 export const CandidacyReceived = email(samples.CandidacyReceived);
+export const PetitionNamed = email(samples.PetitionNamed);
+export const PetitionSent = email(samples.PetitionSent);

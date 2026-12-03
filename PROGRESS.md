@@ -102,10 +102,7 @@ as it is; decisions.md is the target. Each item cites its section.
   no email address signs from a QR link at the shoot, and the signed copy
   is kept by the Society and shown to them on the spot, as with any
   release signed on paper.
-- [ ] **The chapter petition** (decisions.md, Chapters; the Chapter
-  Manual, ISAL-CHP-01, 4.1): a petition page on the site, signed with one
-  click as a motion is supported, by at least 10 Members of that
-  university or city; it names the first Chair, vice chair and secretary
-  and any local changes, and at a university carries the faculty
-  adviser's acceptance. The AUIB Chapter's petition needs it by Sunday,
-  December 27, 2026; the signers' names stay on the site.
+- [ ] **A city chapter's petition** (decisions.md, Chapters): the
+  petition (`governance.chapter_petitions`) takes its signers by their
+  university's domain; a city chapter's needs each Member's city, which
+  the site doesn't keep yet.

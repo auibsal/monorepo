@@ -49,10 +49,13 @@ import {
   mergeRequested,
   newDevice,
   newsletterConfirm,
+  type PetitionSeat,
   parentAccount,
   partnerInvitation,
   partnerLogoChanged,
   personalEmailConfirm,
+  petitionNamed,
+  petitionSent,
   pieceNote,
   piecePublished,
   recoveryAttempts,
@@ -165,6 +168,10 @@ const invitationKind = (
 
 const prefix = (lang: string) =>
   lang === project.locale.default ? "" : `/${lang}`;
+
+const PETITION_SEATS = new Set(["chair", "vice_chair", "secretary", "adviser"]);
+const isPetitionSeat = (seat: string): seat is PetitionSeat =>
+  PETITION_SEATS.has(seat);
 
 /** A stored language, as one the emails are written in. */
 const langOf = (value: unknown): Lang => (value === "ar" ? "ar" : "en");
@@ -1692,6 +1699,47 @@ const handlers: Record<string, Handler> = {
         send(m, concernRaised(m.lang, appUrl()), { category: "officer" })
       )
     );
+  },
+  // A chapter petition (decisions.md, Chapters): the person named to a
+  // seat, then everyone on it once it is with the Board.
+  "governance.petition_named": async (admin, payload) => {
+    const [to, { data: petition }] = await Promise.all([
+      recipient(admin, payload.user_id),
+      admin
+        .schema("api")
+        .from("chapter_petitions")
+        .select("slug, chapter_en, chapter_ar, status")
+        .eq("id", String(payload.petition_id))
+        .maybeSingle(),
+    ]);
+    const seat = String(payload.seat);
+    if (
+      to &&
+      petition &&
+      ["draft", "open"].includes(petition.status) &&
+      isPetitionSeat(seat)
+    ) {
+      await send(to, petitionNamed(to.lang, petition, seat, appUrl()));
+    }
+  },
+  "governance.petition_sent": async (admin, payload) => {
+    const [to, { data: petition }, { count }] = await Promise.all([
+      recipient(admin, payload.user_id),
+      admin
+        .schema("api")
+        .from("chapter_petitions")
+        .select("slug, chapter_en, chapter_ar")
+        .eq("id", String(payload.petition_id))
+        .maybeSingle(),
+      admin
+        .schema("api")
+        .from("chapter_petition_supports")
+        .select("user_id", { count: "exact", head: true })
+        .eq("petition_id", String(payload.petition_id)),
+    ]);
+    if (to && petition) {
+      await send(to, petitionSent(to.lang, petition, count ?? 0, appUrl()));
+    }
   },
   "governance.election": async (admin, payload) => {
     const [to, { data: election }] = await Promise.all([

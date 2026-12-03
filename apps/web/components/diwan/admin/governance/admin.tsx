@@ -29,6 +29,7 @@ import { Needs } from "../needs";
 import { Declarations } from "../partners/admin";
 import { AccessReview } from "./access-review";
 import { Elections } from "./elections";
+import { Petitions } from "./petitions";
 
 const key = ["admin", "governance"];
 
@@ -484,6 +485,7 @@ export type SocietyViewKey =
   | "meetings"
   | "requests"
   | "elections"
+  | "petitions"
   | "concerns"
   | "declarations"
   | "library";
@@ -517,6 +519,7 @@ export const SocietyView = ({ view }: { readonly view: SocietyViewKey }) => {
         </div>
       ) : null}
       {view === "elections" ? <Elections /> : null}
+      {view === "petitions" ? <Petitions /> : null}
       {view === "concerns" ? (
         <RequestQueue base="/council/concerns" keys={["concern"]} />
       ) : null}

@@ -44,6 +44,7 @@ type ViewKey =
   | "meetings"
   | "requests"
   | "elections"
+  | "petitions"
   | "concerns"
   | "disclosures"
   | "announcements"
@@ -69,6 +70,13 @@ export const sectionViews: Record<AdminSection, readonly SectionView[]> = {
       key: "elections",
       module: "governance",
       permission: "elections.manage",
+    },
+    // Chapter petitions: the Vice President's review (decisions.md, Chapters).
+    {
+      href: "/council/petitions",
+      key: "petitions",
+      module: "governance",
+      permission: "governance.manage",
     },
     {
       href: "/council/concerns",

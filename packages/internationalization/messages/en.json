@@ -666,6 +666,44 @@
         "withdrawSupport": "Take back your support",
         "supporters": "Supporters: {count}",
         "none": "No motions are open."
+      },
+      "petition": {
+        "pageTitle": "Chapter petition",
+        "title": "Petition to charter {chapter}",
+        "todayTitle": "Chapter petitions",
+        "notFoundTitle": "Petition not found",
+        "notFound": "This petition isn’t open to you, or its address has changed.",
+        "toToday": "Go to Today",
+        "statuses": {
+          "draft": "Draft: waiting for the officers to accept",
+          "open": "Open for support",
+          "submitted": "Sent to the Board"
+        },
+        "closes": "closes {date}",
+        "textTitle": "The petition",
+        "officersTitle": "Its first officers and faculty adviser",
+        "seats": {
+          "chair": "Chair",
+          "vice_chair": "Vice chair",
+          "secretary": "Secretary",
+          "adviser": "Faculty adviser"
+        },
+        "accepted": "Accepted",
+        "notYetAccepted": "Not yet accepted",
+        "accept": "Accept: {seats}",
+        "takeBackAcceptance": "Take back your acceptance",
+        "localChanges": "Local changes to the Chapter Bylaws",
+        "recognition": "The university’s recognition",
+        "supportTitle": "Support",
+        "count": "{count} of {required} Members",
+        "support": "Support this petition",
+        "withdrawSupport": "Take back your support",
+        "youSupport": "You support this petition.",
+        "whoSigns": "Members whose sign-in address is on {domain} may support it.",
+        "submitted": "Sent to the Board on {date}.",
+        "namesStay": "Supporters’ names stay on the site, seen only by the Vice President and the Board.",
+        "awaitingYou": "Waiting for your acceptance",
+        "adviserLine": "{name}, {title}"
       }
     },
     "twoStep": {
@@ -2260,6 +2298,55 @@
           "due": "A review is due this quarter.",
           "record": "Record this quarter’s review",
           "note": "What you checked or changed (optional)"
+        },
+        "petitions": {
+          "new": "New petition",
+          "none": "No chapter petitions yet.",
+          "back": "Back to Petitions",
+          "notFound": "This petition was not found.",
+          "statuses": {
+            "draft": "Draft",
+            "open": "Open",
+            "submitted": "Sent to the Board",
+            "withdrawn": "Withdrawn"
+          },
+          "chapter": "Chapter",
+          "slug": "Address",
+          "slugHint": "Lowercase letters, digits and hyphens: auib gives /chapters/auib/petition.",
+          "domain": "University domain",
+          "domainHint": "Members whose sign-in address is on this domain may support it.",
+          "body": "The petition’s text",
+          "seats": {
+            "chair": "Chair",
+            "vice_chair": "Vice chair",
+            "secretary": "Secretary",
+            "adviser": "Faculty adviser"
+          },
+          "adviserTitle": "The adviser’s faculty title",
+          "localChanges": "Local changes to the Chapter Bylaws",
+          "recognition": "The university’s recognition",
+          "closesAt": "Closes",
+          "open": "Open for support",
+          "openConfirm": "Members of that university can support it from now on, and its text and names are then fixed. The three officers must have accepted.",
+          "submit": "Send to the Board",
+          "submitConfirm": "It goes to the Board with its supporters, once it has the number it needs and every acceptance. Support then closes.",
+          "withdraw": "Withdraw",
+          "withdrawConfirm": "The petition is withdrawn for good. Its supporters keep no link to it.",
+          "supporters": "Supporters",
+          "count": "{count} of {required} Members",
+          "name": "Name",
+          "signedOn": "Signed",
+          "stillMember": "Still a Member there",
+          "canVote": "May vote",
+          "yes": "Yes",
+          "no": "No",
+          "accepted": "Accepted",
+          "notYetAccepted": "Not yet accepted",
+          "nobody": "Not named",
+          "pageLine": "Members support it at {path}.",
+          "lockedLine": "Open for support: its text and names stay as they were signed.",
+          "finishedLine": "Closed: nothing more changes.",
+          "openedOn": "Opened {date}."
         }
       },
       "settings": {
@@ -3591,7 +3678,8 @@
           "announcements": "Announcements",
           "sundayPaper": "The Sunday Paper",
           "channels": "Channels",
-          "mediaLibrary": "Library"
+          "mediaLibrary": "Library",
+          "petitions": "Petitions"
         },
         "council": "The Council",
         "media": "Media",
@@ -3616,6 +3704,9 @@
         },
         "declarations": {
           "title": "Declarations"
+        },
+        "petitions": {
+          "title": "Chapter petitions"
         }
       },
       "activity": {
@@ -3679,7 +3770,8 @@
           "core_profiles": "a member’s name",
           "events_program_items": "a work in an event’s program",
           "core_announcements": "the announcement",
-          "programs_openings": "the opening"
+          "programs_openings": "the opening",
+          "governance_chapter_petitions": "the chapter petition"
         },
         "roleFor": "{role} for {person}"
       },

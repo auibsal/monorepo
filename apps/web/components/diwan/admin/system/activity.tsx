@@ -35,6 +35,7 @@ const THINGS = {
   "events.program_items": "events",
   "events.session_links": "events",
   "governance.candidates": "council",
+  "governance.chapter_petitions": "council",
   "governance.election_results": "council",
   "governance.elections": "council",
   "governance.minutes": "council",

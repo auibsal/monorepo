@@ -1589,6 +1589,96 @@ const CANDIDACY: Record<
   },
 };
 
+export interface PetitionInfo {
+  /** "the AUIB Chapter" / «فرع الجامعة الأمريكية في بغداد». */
+  chapter_ar: string;
+  chapter_en: string;
+  slug: string;
+}
+
+export type PetitionSeat = "chair" | "vice_chair" | "secretary" | "adviser";
+
+const PETITION_SEATS: Record<PetitionSeat, Record<Lang, string>> = {
+  adviser: { ar: "المستشار من أعضاء هيئة التدريس", en: "faculty adviser" },
+  chair: { ar: "رئيس الفرع", en: "Chair" },
+  secretary: { ar: "أمين سر الفرع", en: "secretary" },
+  vice_chair: { ar: "نائب رئيس الفرع", en: "vice chair" },
+};
+
+/** The petition's own page, in the person's account. */
+const petitionPage = (base: string, l: Lang, slug: string) => ({
+  href: `${base}${localizedPath(l, `/chapters/${slug}/petition`)}`,
+  label: l === "ar" ? "افتح العريضة" : "Open the petition",
+});
+
+/**
+ * A chapter petition names a person to a seat (decisions.md, Chapters;
+ * ISAL-CHP-01, 4.1): read it and accept on its page.
+ */
+export const petitionNamed = (
+  lang: Lang,
+  petition: PetitionInfo,
+  seat: PetitionSeat,
+  app: string
+) =>
+  build(lang, (l) => {
+    const chapter = pick(l, petition.chapter_ar, petition.chapter_en);
+    const role = PETITION_SEATS[seat][l];
+    const officer = seat !== "adviser";
+    if (l === "ar") {
+      return {
+        action: petitionPage(app, l, petition.slug),
+        heading: `سُمّيت في عريضة تأسيس ${chapter}`,
+        paragraphs: [
+          `تسمّيك العريضة لمقعد «${role}». اقرأها، واقبل في صفحتها إن وافقت.`,
+          officer
+            ? "تُفتح العريضة لتأييد الأعضاء متى قبل المسؤولون الثلاثة."
+            : "يرسلها نائب الرئيس إلى مجلس الإدارة متى اكتمل تأييدها وقبول كل من تسمّيهم.",
+        ],
+      };
+    }
+    return {
+      action: petitionPage(app, l, petition.slug),
+      heading: `You’re named in the petition to charter ${chapter}`,
+      paragraphs: [
+        `The petition names you as its ${role}. Read it, and accept on its page if you agree.`,
+        officer
+          ? "It opens for Members’ support once the three officers have accepted."
+          : "The Vice President sends it to the Board once it has its supporters and every acceptance.",
+      ],
+    };
+  });
+
+/**
+ * The petition is with the Board ("petition received", decisions.md,
+ * Channels and email): to each supporter and each person it names.
+ */
+export const petitionSent = (
+  lang: Lang,
+  petition: PetitionInfo,
+  supporters: number,
+  app: string
+) =>
+  build(lang, (l) => {
+    const chapter = pick(l, petition.chapter_ar, petition.chapter_en);
+    const count = String(supporters);
+    return l === "ar"
+      ? {
+          action: petitionPage(app, l, petition.slug),
+          heading: `عريضة تأسيس ${chapter} لدى مجلس الإدارة`,
+          paragraphs: [
+            `أرسلها نائب الرئيس إلى مجلس الإدارة بتأييد ${count} من الأعضاء، ليصوّت المجلس على تأسيس الفرع. شكرًا لك.`,
+          ],
+        }
+      : {
+          action: petitionPage(app, l, petition.slug),
+          heading: `The petition to charter ${chapter} is with the Board`,
+          paragraphs: [
+            `The Vice President sent it to the Board with the support of ${count} Members, for the Board’s vote on the charter. Thank you.`,
+          ],
+        };
+  });
+
 /** A nominee's receipt: the nomination is with the Elections Committee. */
 export const candidacyReceived = (
   lang: Lang,

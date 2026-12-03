@@ -128,6 +128,8 @@ route sends it. Every email (audited end to end on 2026-11-04):
 | `membership.parent_account` | A parent signs the consent for a member under 18 (`parent-consent`) or Qalam's consent (`qalam-parent-consent`, also making the student's guest account); the link makes their guest account with the Parent role | The parent | Service |
 | `membership.removed` | The Council removes a member (two thirds), approved by a second officer | The person removed | Service |
 | `governance.candidacy_received` | A member stands for a seat | The nominee: a receipt; the Elections Committee answers later | Service |
+| `governance.petition_named` | A chapter petition names someone to a seat (Chair, vice chair, secretary or faculty adviser), while it is a draft or open | That person: read it and accept on its page | Service |
+| `governance.petition_sent` | The Vice President sends a chapter petition to the Board | Each supporter and each person it names (no one else's name) | Service |
 | `membership.associate_request_received` | A request for Associate membership from /join | The address that asked: a receipt | Service |
 | `events.incident_reported` | An incident report from an event's page in the Diwan (urgent, at once); it names the event, not what happened | The Director of Events and the President | Officer |
 | `removal.requested`, `removal.overdue` | A Next Stop removal request; past its 24 hours | Next Stop's managers; the requester gets a receipt in the language they asked in | Officer; direct |

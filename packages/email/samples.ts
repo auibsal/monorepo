@@ -26,6 +26,8 @@ import {
   membershipRemoved,
   newsletterConfirm,
   parentAccount,
+  petitionNamed,
+  petitionSent,
   pieceNote,
   piecePublished,
   type RemovalInfo,
@@ -111,6 +113,12 @@ const audition = {
   starts_at: "2027-01-20T13:00:00Z",
 };
 
+const PETITION = {
+  chapter_ar: "فرع الجامعة الأمريكية في بغداد",
+  chapter_en: "the AUIB Chapter",
+  slug: "auib",
+};
+
 export const samples = {
   AccountDeleted: (l) => accountDeleted(l),
   AgreementReminder: (l) => agreementReminder(l, WORK, APP),
@@ -165,6 +173,8 @@ export const samples = {
         : "The last stanza repeats the first; try ending on a new image.",
       APP
     ),
+  PetitionNamed: (l) => petitionNamed(l, PETITION, "chair", APP),
+  PetitionSent: (l) => petitionSent(l, PETITION, 12, APP),
   ElectionNotice: (l) => electionStage(l, election, "notice", APP),
   ElectionResults: (l) => electionStage(l, election, "published", APP),
   ElectionVoting: (l) => electionStage(l, election, "voting", APP),
