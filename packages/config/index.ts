@@ -5,9 +5,9 @@ import raw from "./project.json" with { type: "json" };
 /**
  * The brands the site can wear. "sal" is the first brand (AUIB Society of
  * Arts and Letters); "isal" is ISAL-MED-02 Brand and Identity, the Iraqi
- * Society of Arts and Letters, which goes live on Saturday, January 9,
- * 2027. One switch: `brand` in project.json, or NEXT_PUBLIC_BRAND at build
- * time (previews and tests). Switch day is that one value and a deploy.
+ * Society of Arts and Letters, built and switched off until the owner turns
+ * it on. One switch: `brand` in project.json, or NEXT_PUBLIC_BRAND at build
+ * time (previews and tests).
  */
 export const brands = ["sal", "isal"] as const;
 export type Brand = (typeof brands)[number];

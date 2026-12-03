@@ -4,7 +4,7 @@ import isalEn from "./messages/isal/en.json";
 
 /**
  * The messages as the brand this build wears says them (@repo/config,
- * `brand`). Under ISAL-MED-02 (from January 9, 2027) the Society's name,
+ * `brand`). Under ISAL-MED-02 the Society's name,
  * handle and the lines its guide rewrites change: first every mention of
  * the first brand's name, handle and codes (`inBrand`), then the strings in
  * messages/isal, which replace theirs whole. Under either brand, the domain
