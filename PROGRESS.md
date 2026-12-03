@@ -1,7 +1,7 @@
 # SAL platform: progress
 
 The working checklist for auibsal.org. Every session starts here, after
-`claude/decisions.md` and `claude/glossary_ar.md` (the read-only mirror of
+`claude/decisions.md` and `claude/glossary.md` (the read-only mirror of
 the owner's files), and continues from the first open item. It keeps only
 open code work (decisions.md, How the Society works: tasks): what is done
 lives in git and the merged pull requests, the owner's steps go in each pull

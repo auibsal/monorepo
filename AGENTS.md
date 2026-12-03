@@ -5,7 +5,7 @@ platform of the AUIB Society of Arts and Letters (SAL), live at
 auibsal.org.
 
 The owner's current decisions (`claude/decisions.md`) and the Arabic
-glossary (`claude/glossary_ar.md`) are the source of truth: where this file
+glossary (`claude/glossary.md`) are the source of truth: where this file
 or any older document disagrees, they win. Both are a read-only mirror of
 the Claude project's copies: whenever they change, the project's coordinator opens a
 pull request (`claude/mirror`) that replaces both whole; merge it, or rebase
@@ -439,7 +439,7 @@ everywhere:
   are standard. Never both in one message. Latin digits, the Iraqi month
   names (`ar-IQ`), ، ؛ ؟ and «», tanween al-fath on the letter before the
   alif (شكرًا) and no other tanween, no tatweel, Latin addresses isolated
-  (⁦…⁩ or `<bdi>`), one word per term (`claude/glossary_ar.md`).
+  (⁦…⁩ or `<bdi>`), one word per term (`claude/glossary.md`).
   `scripts/check-language.ts` enforces it.
 - **One language per page.** The English pages carry no Arabic and the
   Arabic pages no English, except the language switcher, fields meant for
