@@ -95,7 +95,7 @@ as $$
   returning id;
 $$;
 -- </preamble>
-select plan(10);
+select plan(12);
 
 select pg_temp.make_user('00000000-0000-0000-0000-0000000000a1', 'member-sd@auib.edu.iq', 'A Member');
 select pg_temp.make_user('00000000-0000-0000-0000-0000000000a2', 'director-sd@auib.edu.iq', 'A Director');
@@ -130,6 +130,19 @@ select pg_temp.logout();
 select throws_ok(
   $$ insert into governance.society_documents (code, slug, title_en) values ('SAL-PLT-01', 'old-policy', 'Old') $$,
   '23514', null, 'The retired code families are refused (PLT, POL, BRD …)'
+);
+select lives_ok(
+  $$ insert into governance.society_documents (code, slug, title_en, audience)
+     values ('ISAL-GOV-07', 'board-handbook', 'Board Handbook', 'public'),
+            ('ISAL-FIN-01', 'financial-policy', 'Financial Policy', 'public'),
+            ('ISAL-CHP-01', 'chapter-manual', 'Chapter Manual', 'public'),
+            ('ISAL-AUIB-01', 'auib-chapter-bylaws', 'AUIB Chapter Bylaws', 'public') $$,
+  'The ISAL- codes and the FIN, CHP and AUIB families are taken (decisions.md, Documents and records)'
+);
+delete from governance.society_documents where code like 'ISAL-%';
+select throws_ok(
+  $$ insert into governance.society_documents (code, slug, title_en, audience) values ('ISAL-XYZ-01', 'unknown', 'Unknown', 'public') $$,
+  '23514', null, 'An unknown family is refused'
 );
 select throws_ok(
   $$ update governance.society_documents set status = 'adopted' where slug = 'bylaws' $$,

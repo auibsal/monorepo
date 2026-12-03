@@ -7,7 +7,7 @@ auibsal.org.
 The owner's current decisions (`claude/decisions.md`) and the Arabic
 glossary (`claude/glossary_ar.md`) are the source of truth: where this file
 or any older document disagrees, they win. Both are a read-only mirror of
-the Claude project's copies: whenever they change, the co-pilot chat opens a
+the Claude project's copies: whenever they change, the project's coordinator opens a
 pull request (`claude/mirror`) that replaces both whole; merge it, or rebase
 on it, before other work. Never edit them in any other pull request;
 propose a change in your report instead (`bun run check:decisions` checks
@@ -15,7 +15,10 @@ only the date line).
 Start every session from them and from `PROGRESS.md` (the working
 checklist, with what is blocked), and continue from the first unticked
 item. decisions.md is organized by subject: code cites a decision by its
-section's name ("decisions.md, Qirtas"). Before changing a
+section's name ("decisions.md, Qirtas"). Where the site still differs
+from decisions.md, `PROGRESS.md` lists each difference (Where the site
+differs from decisions.md) as open work; until one is built, this file
+describes the code as it is and decisions.md is the target. Before changing a
 domain (members, events, Qirtas, Notion…), read its section of
 `docs/platform/domain.md`. Where decisions.md is
 silent, do what American university student organizations and student
@@ -443,7 +446,15 @@ everywhere:
   the other language, an original beside its translation, and AUIB's
   English-only dates.
 - **Retired names** (decisions.md, Retired names) never appear in copy;
-  `scripts/check-language.ts` refuses them. "Your account" («حسابك») names
+  `scripts/check-language.ts` refuses them. One file keeps them
+  (`apps/web/lib/data/retired-names.ts`): `RETIRED_NAMES`, refused in all
+  the site's copy now, and `RETIRED_WITH_THE_SWITCH`, the names the
+  refounding retired that the first brand still wears; each piece drops
+  them when it goes public under the new name (decisions.md, Retired
+  names), so they are refused now in ISAL-MED-02's copy (`messages/isal`)
+  and everywhere with `bun run check:switch`. The weekly scan of Notion's
+  documents lists both. A name is added here only after decisions.md
+  retires it. "Your account" («حسابك») names
   the members' pages; "the Diwan" names staff spaces only.
 - **How the Society names itself:** "AUIB Society of Arts and Letters" on
   first formal use, then "the Society" or "SAL", never "the club". The
@@ -525,7 +536,7 @@ everywhere:
   update them with the shadcn CLI where possible. SAL components live in
   `packages/brand/components/sal`.
 - **The owner's tasks live in Notion** (Work › Tasks; decisions.md, Where
-  things live: Tasks and to-dos), kept by the co-pilot chat. `PROGRESS.md`
+  things live: Tasks and to-dos), kept by the project's coordinator. `PROGRESS.md`
   keeps only open code work. List what you need from the owner under "For
   the owner" in each pull request's report; never as a checklist here.
 - **Nothing public describes a weakness.** No line in the public
