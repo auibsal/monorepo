@@ -309,7 +309,7 @@ export const samples = {
     sundayPaper(l, {
       calls: [
         {
-          closes_at: "2026-12-06T20:59:59Z",
+          closes_at: "2026-12-10T20:59:59Z",
           title_ar: "«ملاذ»",
           title_en: "Haven",
           url: "https://auibsal.org/haven",

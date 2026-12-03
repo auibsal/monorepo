@@ -858,7 +858,7 @@ const paperContents = async (
         .lte("published_at", now.toISOString())
         .order("published_at", { ascending: false })
         .limit(20),
-      // A call that closes within the month (Haven's, Dec 6).
+      // A call that closes within the month (Haven's, Dec 10).
       admin
         .schema("api")
         .from("calls")
