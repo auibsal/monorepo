@@ -132,16 +132,16 @@ select throws_ok(
   '23514', null, 'The retired code families are refused (PLT, POL, BRD …)'
 );
 select lives_ok(
-  $$ insert into governance.society_documents (code, slug, title_en)
-     values ('ISAL-GOV-07', 'board-handbook', 'Board Handbook'),
-            ('ISAL-FIN-01', 'financial-policy', 'Financial Policy'),
-            ('ISAL-CHP-01', 'chapter-manual', 'Chapter Manual'),
-            ('ISAL-AUIB-01', 'auib-chapter-bylaws', 'AUIB Chapter Bylaws') $$,
+  $$ insert into governance.society_documents (code, slug, title_en, audience)
+     values ('ISAL-GOV-07', 'board-handbook', 'Board Handbook', 'public'),
+            ('ISAL-FIN-01', 'financial-policy', 'Financial Policy', 'public'),
+            ('ISAL-CHP-01', 'chapter-manual', 'Chapter Manual', 'public'),
+            ('ISAL-AUIB-01', 'auib-chapter-bylaws', 'AUIB Chapter Bylaws', 'public') $$,
   'The ISAL- codes and the FIN, CHP and AUIB families are taken (decisions.md, Documents and records)'
 );
 delete from governance.society_documents where code like 'ISAL-%';
 select throws_ok(
-  $$ insert into governance.society_documents (code, slug, title_en) values ('ISAL-XYZ-01', 'unknown', 'Unknown') $$,
+  $$ insert into governance.society_documents (code, slug, title_en, audience) values ('ISAL-XYZ-01', 'unknown', 'Unknown', 'public') $$,
   '23514', null, 'An unknown family is refused'
 );
 select throws_ok(
