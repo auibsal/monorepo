@@ -186,6 +186,7 @@ One word per term, in every language and every chat. `claude/decisions.md` decid
 | lapis / clay / crimson / teal / green / ochre / plum | اللازوردي / الطيني / القرمزي / الفيروزي الداكن / الأخضر / المغري / البرقوقي | لاجەوەردی / قوڕی / قرمزی / شینی تۆخ / سەوز / زەردی خاکی / مۆری تۆخ | لاجەوەردی / قوری / قرمزی / شینێ تاری / کەسک / زەرێ ئاخی / مۆرێ تاری |
 | the Ishtar rosette / the ringed marbling / section break / end mark | وردة عشتار / الرخامي الحلقي / فاصل الأقسام / علامة النهاية | گوڵی ئیشتار / مەرمەڕی بازنەیی / جیاکەرەوەی بەش / نیشانەی کۆتایی | گولا ئیشتارێ / مەرمەرێ بازنەیی / جوداکەرێ بەشان / نیشانا دووماهیێ |
 | Illustration (a picture's label) | رسم توضيحي | وێنەی ڕوونکەرەوە | وێنەیێ روونکەر |
+| Iraqi Sign Language / Kurdish Sign Language / braille / large print | لغة الإشارة العراقية / لغة الإشارة الكردية / طريقة برايل / الطباعة بالخط الكبير | زمانی ئاماژەی عێراقی / زمانی ئاماژەی کوردی / بریل / چاپی پیتی گەورە | زمانێ ئاماژەیان یێ عێراقی / زمانێ ئاماژەیان یێ کوردی / بریل / چاپا پیتێن مەزن |
 
 **People's names:** the preferred name, set by the person in each language; never typed or transliterated by hand by anyone else.
 
