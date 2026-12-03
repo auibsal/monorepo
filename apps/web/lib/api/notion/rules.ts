@@ -39,7 +39,9 @@ const englishTitle = (page: NotionPage, problems: string[]) => {
   return title;
 };
 
-const CODE = /^I?SAL-(GOV|EXB|EVT|MEM|PTN|MED|ART|EDT)-\d{2}$/u;
+// The families (decisions.md, Documents and records); EXB stays for the
+// records already issued with it.
+const CODE = /^I?SAL-(GOV|FIN|CHP|AUIB|EXB|EVT|MEM|PTN|MED|ART|EDT)-\d{2}$/u;
 
 /** The code families retired on Nov 7, 2026. */
 export const RETIRED_DOCUMENT_FAMILY =
@@ -68,7 +70,7 @@ export const checkDocument = (
   const code = read.text(page, "Code").toUpperCase();
   if (!CODE.test(code)) {
     problems.push(
-      `Set the Code, for example ${brandCode("GOV-01")} (families GOV, EXB, EVT, MEM, PTN, MED, ART, EDT).`
+      `Set the Code, for example ${brandCode("GOV-01")} (families GOV, FIN, CHP, AUIB, EVT, MEM, PTN, MED, ART, EDT).`
     );
   }
   // The Arabic edition takes the English row's address.
