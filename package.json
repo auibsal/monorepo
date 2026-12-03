@@ -47,13 +47,13 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.9",
+    "@biomejs/biome": "2.6.7",
     "@types/node": "26.6.11",
     "@vitest/coverage-v8": "^5.1.2",
     "knip": "^6.49.0",
     "turbo": "^2.11.13",
     "typescript": "^7.0.2",
-    "ultracite": "8.3.1",
+    "ultracite": "8.2.0",
     "vitest": "^5.1.2"
   },
   "packageManager": "bun@1.4.4",
