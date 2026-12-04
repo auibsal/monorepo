@@ -53,6 +53,9 @@ Branch: `claude/new-session-qosn60`, one pull request per prompt.
   the plan in prompt 26's report.
 - [ ] **Record pages** for requests to Student Life and disclosures, which
   still open on their lists (decisions.md, The site: One record page).
+- [ ] **Arabic share images:** Satori lays out each Arabic word by its
+  unjoined width, so the gaps between words in `/ar/og` are uneven; shape
+  the line before drawing it.
 - [ ] **Autosave** on the remaining long forms (an event's sections, a
   piece's text, an opening), with `useAutosave` as the announcement editor
   and the Edition call form use it.
@@ -80,6 +83,9 @@ as it is; decisions.md is the target. Each item cites its section.
   Bylaws acceptance (`membership-acceptance`). The class no longer comes
   from the address; the short name becomes the preferred name, per
   language; Associate and Guest are no longer classes.
+  Until then the copy names the old Associate class by who it is for
+  (faculty, staff and alumni) and calls its record an account, since
+  decisions.md retires the class with no replacement term.
 - [ ] **Chapters in the menu:** Events · Qirtas · The Company · Next Stop ·
   Chapters · Get involved · About, with Join (decisions.md, The site: The
   menu), and the chapters' data (place, letter, charter, standing,

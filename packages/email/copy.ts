@@ -837,12 +837,12 @@ const invitationLines = (
   if (kind === "associate") {
     return l === "ar"
       ? {
-          body: `تدعوك ${SOCIETY_AR} لتكون عضوًا بلا تصويت: تحضر الفعاليات وتكتب لقرطاس وتحمل بطاقة العضوية الحيّة. لا يصوّت العضو بلا تصويت ولا يشغل منصبًا.`,
-          heading: "أنت مدعو عضوًا بلا تصويت",
+          body: `تدعوك ${SOCIETY_AR} إلى حساب لأعضاء الهيئة التدريسية والموظفين والأصدقاء: تحضر الفعاليات وتكتب لقرطاس وتحمل البطاقة الحيّة، بلا تصويت ولا منصب.`,
+          heading: "دعوة إلى حساب في الجمعية",
         }
       : {
-          body: "The Iraqi Society of Arts and Letters invites you to join as a non-voting member: you come to events, write for Qirtas and carry the live membership card. Non-voting members don’t vote or hold office.",
-          heading: "You are invited to join as a non-voting member",
+          body: "The Iraqi Society of Arts and Letters invites you to an account for faculty, staff and friends: you come to events, write for Qirtas and carry the live card, with no vote or office.",
+          heading: "You are invited to an account with the Society",
         };
   }
   if (kind === "honorary") {
@@ -1162,7 +1162,10 @@ const CLASS_WORDS: Record<
   (typeof CLASS_ORDER)[number],
   Record<Lang, string>
 > = {
-  associate: { ar: "الأعضاء بلا تصويت", en: "Non-voting members" },
+  associate: {
+    ar: "الهيئة التدريسية والموظفون والخريجون",
+    en: "Faculty, staff and alumni",
+  },
   guest: { ar: "الضيوف", en: "Guests" },
   honorary: { ar: "الأعضاء الفخريين", en: "Honorary Members" },
   member: { ar: "الأعضاء", en: "Members" },
@@ -1699,15 +1702,12 @@ export const candidacyReceived = (
   }));
 
 /**
- * A request for non-voting membership (decisions.md, Members), received:
+ * A request for a faculty, staff and alumni account (decisions.md, Members), received:
  * the Director of Membership answers by email.
  */
 export const associateRequestReceived = (lang: Lang) =>
   build(lang, (l) => ({
-    heading:
-      l === "ar"
-        ? "وصل طلب العضوية بلا تصويت"
-        : "Your request for non-voting membership is in",
+    heading: l === "ar" ? "وصل طلب حسابك" : "Your request for an account is in",
     paragraphs: [
       l === "ar"
         ? "يراجعه مدير العضوية، ويصلك الردّ بالبريد خلال يومي عمل. إن قُبل، تصلك دعوة لإنشاء حسابك."

@@ -140,7 +140,7 @@
     },
     "signUp": {
       "title": "Join the Society",
-      "description": "One account for everyone. An AUIB address makes you a member or a non-voting member; any other address, a guest.",
+      "description": "One account for everyone. An AUIB address makes you a Member, or faculty, staff or alumni; any other address, a guest.",
       "submit": "Create account",
       "submitting": "Creating account…",
       "checkInbox": "Check your inbox",
@@ -161,8 +161,8 @@
       "mailing": "Send me the Sunday Paper and Society news and events. You can stop either at any time.",
       "emailHint": "Your @{domain} address if you have one.",
       "studied": "I studied at AUIB",
-      "studiedHint": "For alumni 18 or older: we send the Director of Membership your request for non-voting membership, and they approve it. Until then, your account is a guest’s.",
-      "adultOnly": "Under 18, you sign up with your AUIB student address, or through the invitation your school or parent was sent. Non-voting members are 18 or older.",
+      "studiedHint": "For alumni 18 or older: we send the Director of Membership your request for a faculty, staff and alumni account, and they approve it. Until then, your account is a guest’s.",
+      "adultOnly": "Under 18, you sign up with your AUIB student address, or through the invitation your school or parent was sent. Faculty, staff and alumni accounts are for people 18 or older.",
       "line": "By creating an account, you agree to the <terms>Terms</terms>, the <privacy>Privacy Notice</privacy>, and the <conduct>Code of Conduct</conduct> and to signing electronically.",
       "wrongAddress": "Wrong address? Fix it",
       "wrongAddressFailed": "That didn’t work. Sign up again with the right address; the other one is deleted after seven days if it isn’t confirmed.",
@@ -414,7 +414,7 @@
       },
       "tiers": {
         "member": "Member",
-        "associate": "Non-voting member",
+        "associate": "Faculty, staff or alumni",
         "honorary": "Honorary Member"
       },
       "roleChecklist": {
@@ -484,9 +484,9 @@
           "withdraw": "Withdraw the request"
         },
         "associate": {
-          "pendingTitle": "Your request for non-voting membership",
-          "pendingBody": "You told us you studied at AUIB. The Director of Membership approves non-voting membership for alumni 18 or older, and you’ll hear by email. Until then, your account is a guest’s.",
-          "declinedTitle": "Your request for non-voting membership was declined",
+          "pendingTitle": "Your request for a faculty, staff and alumni account",
+          "pendingBody": "You told us you studied at AUIB. The Director of Membership approves accounts for alumni 18 or older, and you’ll hear by email. Until then, your account is a guest’s.",
+          "declinedTitle": "Your request for a faculty, staff and alumni account was declined",
           "declinedBody": "The Director of Membership could not confirm that you studied at AUIB, and your account stays a guest’s. If you think this is a mistake, write to <email>{address}</email>."
         },
         "assignment": {
@@ -1381,9 +1381,9 @@
         },
         "notAMember": "Guest or partner",
         "classes": {
-          "hint": "Non-voting members (faculty, staff and friends of the Society) and Honorary Members join by invitation, one named person at a time. The link works for that address only, for fourteen days. An invitation never gives a role or a seat.",
+          "hint": "Faculty, staff and friends of the Society and Honorary Members join by invitation, one named person at a time. The link works for that address only, for fourteen days. An invitation never gives a role or a seat.",
           "class": "Class",
-          "associate": "Non-voting member",
+          "associate": "Faculty, staff or alumni",
           "honorary": "Honorary Member",
           "resolution": "The Board’s resolution",
           "resolutionHint": "An Honorary Member is invited only after the Board adopts its resolution.",
@@ -1396,9 +1396,9 @@
           "list": "Student Life’s enrollment list",
           "hint": "Paste it as it comes: only the @auib.edu.iq addresses in it are read.",
           "run": "Check {count} addresses",
-          "none": "No mismatches: every Member is on the list, and no non-voting member is.",
+          "none": "No mismatches: every Member is on the list, and no one else is.",
           "issues": {
-            "not_enrolled": "Not on the enrollment list: a non-voting member or a guest now?",
+            "not_enrolled": "Not on the enrollment list: alumni or a guest now?",
             "enrolled_associate": "On the enrollment list: a Member now?"
           }
         },
@@ -1497,14 +1497,14 @@
         },
         "departure": {
           "title": "Left AUIB",
-          "body": "For a student Member who has left AUIB, graduated or not. They become a non-voting member: the same account, number and history, the members’ group kept, no vote and no office; any role they hold ends.",
+          "body": "For a student Member who has left AUIB, graduated or not. Their account becomes an alumni account: the same number and history, the members’ group kept, no vote and no office; any role they hold ends.",
           "graduated": "Graduated",
-          "graduatedConfirm": "Make them a non-voting member",
-          "graduatedDescription": "{name} graduated: they become a non-voting member, and any role they hold ends.",
+          "graduatedConfirm": "Move them to an alumni account",
+          "graduatedDescription": "{name} graduated: their account becomes an alumni account, and any role they hold ends.",
           "left": "Left without graduating",
-          "leftConfirm": "Make them a non-voting member",
-          "leftDescription": "{name} left AUIB without graduating: they become a non-voting member with the same number, and any role they hold ends.",
-          "nowAssociate": "{name} is now a non-voting member."
+          "leftConfirm": "Move them to an alumni account",
+          "leftDescription": "{name} left AUIB without graduating: their account becomes an alumni account with the same number, and any role they hold ends.",
+          "nowAssociate": "{name} has an alumni account now."
         },
         "studentLife": "Student Life",
         "studentLifeIsEligible": "Eligible",
@@ -3964,7 +3964,7 @@
         "sending": "{count} invitations are being prepared. The draft appears in Resend → Broadcasts within a few minutes; send it from there."
       },
       "associateRequests": {
-        "title": "Requests for non-voting membership",
+        "title": "Requests for faculty, staff and alumni accounts",
         "empty": "No requests waiting.",
         "relations": {
           "faculty": "Faculty",
@@ -5407,11 +5407,11 @@
       "photo": "The typed page",
       "step2": "2. Whose page it is",
       "byCard": "Scan a card",
-      "byRequest": "Non-voting member request",
+      "byRequest": "Faculty, staff and alumni request",
       "cardHint": "A Member’s card or a Guest card, shown live on the writer’s phone. A visitor 18 or older who isn’t an AUIB student makes a guest account first:",
       "guestLink": "Make a guest account",
-      "requestHint": "Faculty, staff and alumni send a request for non-voting membership first; the page waits on it, private.",
-      "requestLink": "Request non-voting membership",
+      "requestHint": "Faculty, staff and alumni send a request for their account first; the page waits on it, private.",
+      "requestLink": "Request a faculty, staff and alumni account",
       "requestEmail": "The email they gave in their request",
       "keep": "Keep the page",
       "kept": "Kept, private, as {reference}. Ready for the next page.",
@@ -5471,7 +5471,7 @@
         "merge_pending": "A merge request is already waiting for the Director of Membership.",
         "not_a_student_member": "Only a student Member can say they have left AUIB.",
         "unknown": "That didn’t work. Try again in a moment.",
-        "minor_associate": "Non-voting members are 18 or older, so this can wait until you turn 18. The Director of Membership can help in the meantime."
+        "minor_associate": "Faculty, staff and alumni accounts are for people 18 or older, so this can wait until you turn 18. The Director of Membership can help in the meantime."
       },
       "auib": {
         "label": "Your AUIB address",
@@ -5481,7 +5481,7 @@
         "confirm": "Add the address",
         "merge": "Ask to merge the two accounts",
         "nowMember": "Done. You sign in with your AUIB address now, and you are a Member.",
-        "nowAssociate": "Done. You sign in with your AUIB address now, and you are a non-voting member."
+        "nowAssociate": "Done. You sign in with your AUIB address now, and your account is a faculty, staff and alumni account."
       },
       "merge": {
         "label": "Your other account’s address",
@@ -5500,8 +5500,8 @@
         "graduated": "I graduated",
         "left": "I left without graduating",
         "cancel": "Cancel",
-        "confirm": "Become a non-voting member",
-        "done": "Done. You are a non-voting member now."
+        "confirm": "Move to a faculty, staff and alumni account",
+        "done": "Done. Your account is a faculty, staff and alumni account now."
       }
     },
     "flow": {
@@ -5762,7 +5762,7 @@
           "invite": "Invited only",
           "classes": {
             "member": "Members",
-            "associate": "Non-voting members",
+            "associate": "Faculty, staff and alumni",
             "honorary": "Honorary Members",
             "guest": "Guests"
           },
@@ -6245,7 +6245,7 @@
       "run": {
         "open": {
           "title": "Open to every student",
-          "body": "Any enrolled AUIB student can join, with no audition. Faculty, staff and alumni join as Non-voting members. Members who attended at least two events or general meetings in the past 12 months vote."
+          "body": "Any enrolled AUIB student can join, with no audition. Faculty, staff and alumni have accounts without a vote. Members who attended at least two events or general meetings in the past 12 months vote."
         },
         "council": {
           "title": "A Board of nine",
@@ -6411,7 +6411,7 @@
           "can": "also vote, online or in person, and stand for office"
         },
         "associate": {
-          "name": "Non-voting member",
+          "name": "Faculty, staff and alumni",
           "if": "are AUIB faculty, staff or an alum",
           "can": "take part as a friend of the Society (no vote, no office)"
         },
@@ -6423,7 +6423,7 @@
       },
       "associateRequest": {
         "title": "Faculty, staff and alumni",
-        "lede": "Non-voting membership is for AUIB faculty, staff and alumni 18 or older; the Director of Membership approves alumni."
+        "lede": "Faculty, staff and alumni accounts are for AUIB faculty, staff and alumni 18 or older; the Director of Membership approves alumni."
       },
       "otherWaysLine": "Faculty, staff, alumni, guests and partners join another way.",
       "otherWays": {
@@ -6951,7 +6951,7 @@
       "items": [
         {
           "q": "Who can join the Society?",
-          "a": "Every AUIB student: students in a degree, and students in the English Language Academy on the way to one. Faculty, staff and alumni join as Non-voting members; everyone else 18 or older can make a guest account."
+          "a": "Every AUIB student: students in a degree, and students in the English Language Academy on the way to one. Faculty, staff and alumni have accounts without a vote; everyone else 18 or older can make a guest account."
         },
         {
           "q": "Are there dues?",
@@ -6963,11 +6963,11 @@
         },
         {
           "q": "I’m not an AUIB student. Can I take part?",
-          "a": "Yes, as a guest: you can book places at open events and submit work to Qirtas in any section but Games. Faculty, staff and alumni can ask for non-voting membership on the Join page."
+          "a": "Yes, as a guest: you can book places at open events and submit work to Qirtas in any section but Games. Faculty, staff and alumni can ask for their account on the Join page."
         },
         {
-          "q": "What’s the difference between a Member, a non-voting member and a guest?",
-          "a": "Members are AUIB students: they vote, hold office and can win the Mutanabbi Prize. Non-voting members (faculty, staff and alumni) and guests come to events and write, but don’t vote."
+          "q": "What’s the difference between a Member, faculty, staff and alumni, and a guest?",
+          "a": "Members are AUIB students: they vote, hold office and can win the Mutanabbi Prize. Faculty, staff, alumni and guests come to events and write, but don’t vote."
         },
         {
           "q": "I’m under 18. Can I join?",
@@ -7084,7 +7084,7 @@
           "meaning": "The Society’s Telegram bot, for reminders and the members’ group."
         },
         {
-          "term": "Member, non-voting member, Honorary Member, Guest",
+          "term": "Member, faculty, staff and alumni, Honorary Member, Guest",
           "meaning": "The four classes: AUIB students; faculty, staff and alumni; those the Board honors; everyone else."
         },
         {
