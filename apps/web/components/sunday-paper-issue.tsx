@@ -1,34 +1,20 @@
 import type { Locale } from "@repo/internationalization";
-import { formatClock, formatLongDate } from "@repo/internationalization/format";
+import { formatLongDate } from "@repo/internationalization/format";
 import { Link } from "@repo/internationalization/navigation";
 import { getTranslations } from "next-intl/server";
 import { NewsletterSignup } from "@/components/newsletter/signup";
-import { content, events, journal, localized } from "@/lib/data";
+import { content, journal, localized } from "@/lib/data";
 import { type Issue, issueOf } from "@/lib/sunday-paper";
 import { readPublished } from "@/lib/supabase";
 
-/** Whether a moment comes before the end of a window. */
-const isBefore = (at: string, end: Date) =>
-  end.getTime() - new Date(at).getTime() > 0;
-
 /** What an issue carried, from the records, in this language. */
 const issueContents = async (issue: Issue, locale: Locale) => {
-  const [pieces, upcoming] = await Promise.all([
-    readPublished(
-      ["journal"],
-      (c) => journal.piecesBetween(c, issue.piecesFrom, issue.sunday),
-      []
-    ),
-    readPublished(
-      ["events"],
-      (c) => events.publicEvents(c, { from: issue.sunday, limit: 60 }),
-      []
-    ),
-  ]);
-  return {
-    events: (upcoming ?? []).filter((e) => isBefore(e.starts_at, issue.until)),
-    pieces: journal.inLanguage(pieces, locale),
-  };
+  const pieces = await readPublished(
+    ["journal"],
+    (c) => journal.piecesBetween(c, issue.piecesFrom, issue.sunday),
+    []
+  );
+  return { pieces: journal.inLanguage(pieces, locale) };
 };
 
 /** The issues already sent, newest first: only the months recorded as sent. */
@@ -46,10 +32,10 @@ export const pastIssues = async () => {
 
 /**
  * One issue of the Sunday Paper, in a newspaper's layout (design review
- * C17): the nameplate and its Sunday, Qirtas's pieces of the month before
- * in columns by section, and Events for the month after. Rebuilt from
- * the same records the email was made from; the open places of the time
- * are not kept, so they are not shown.
+ * C17): the nameplate and its Sunday, and Qirtas's pieces of the month
+ * before in columns by section. Qirtas's alone (decisions.md, Qirtas): the
+ * Society's events are not in it. Rebuilt from the same records the email
+ * was made from.
  */
 export const SundayPaperIssue = async ({
   issue,
@@ -60,7 +46,7 @@ export const SundayPaperIssue = async ({
 }) => {
   const t = await getTranslations({ locale, namespace: "web.newsletter" });
   const tj = await getTranslations({ locale, namespace: "web.journal" });
-  const { events: on, pieces } = await issueContents(issue, locale);
+  const { pieces } = await issueContents(issue, locale);
   const desks = journal.desks.filter((d) => pieces.some((p) => p.desk === d));
 
   return (
@@ -75,7 +61,7 @@ export const SundayPaperIssue = async ({
         </p>
       </header>
 
-      <div className="grid gap-10 lg:grid-cols-[2fr_1fr]">
+      <div className="grid gap-10">
         <section aria-label={tj("title")} className="grid content-start gap-4">
           <h2
             className="type-label border-text border-b pb-2"
@@ -116,38 +102,6 @@ export const SundayPaperIssue = async ({
                 </div>
               ))}
             </div>
-          )}
-        </section>
-
-        <section
-          aria-label={t("archive.whatsOn")}
-          className="grid content-start gap-4"
-        >
-          <h2 className="type-label border-text border-b pb-2" id="issue-on">
-            {t("archive.whatsOn")}
-          </h2>
-          {on.length === 0 ? (
-            <p className="type-body text-text-secondary">
-              {t("archive.noEvents")}
-            </p>
-          ) : (
-            <ul className="grid gap-3">
-              {on.map((e) => (
-                <li className="border-line border-t pt-3" key={e.id}>
-                  <Link
-                    className="hover:text-accent grid gap-1"
-                    href={`/events/${e.slug}`}
-                  >
-                    <span className="type-caption">
-                      {`${formatLongDate(e.starts_at, locale)}, ${formatClock(e.starts_at, locale)}`}
-                    </span>
-                    <span className="type-subheading">
-                      {localized(e, "title", locale)}
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
           )}
         </section>
       </div>

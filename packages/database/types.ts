@@ -3447,6 +3447,130 @@ export type Database = {
           },
         ];
       };
+      chapter_petition_supports: {
+        Row: {
+          created_at: string;
+          petition_id: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          petition_id: string;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          petition_id?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "chapter_petition_supports_petition_id_fkey";
+            columns: ["petition_id"];
+            isOneToOne: false;
+            referencedRelation: "chapter_petitions";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      chapter_petitions: {
+        Row: {
+          adviser_accepted_at: string | null;
+          adviser_id: string | null;
+          adviser_title_ar: string;
+          adviser_title_en: string;
+          body_ar: string;
+          body_en: string;
+          chair_accepted_at: string | null;
+          chair_id: string | null;
+          chapter_ar: string;
+          chapter_en: string;
+          closes_at: string | null;
+          created_at: string;
+          created_by: string | null;
+          domain: string;
+          id: string;
+          local_changes_ar: string;
+          local_changes_en: string;
+          opened_at: string | null;
+          recognition_ar: string;
+          recognition_en: string;
+          required: number;
+          secretary_accepted_at: string | null;
+          secretary_id: string | null;
+          slug: string;
+          status: string;
+          submitted_at: string | null;
+          updated_at: string;
+          vice_chair_accepted_at: string | null;
+          vice_chair_id: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          adviser_accepted_at?: string | null;
+          adviser_id?: string | null;
+          adviser_title_ar?: string;
+          adviser_title_en?: string;
+          body_ar?: string;
+          body_en?: string;
+          chair_accepted_at?: string | null;
+          chair_id?: string | null;
+          chapter_ar: string;
+          chapter_en: string;
+          closes_at?: string | null;
+          created_at?: string;
+          created_by?: string | null;
+          domain: string;
+          id?: string;
+          local_changes_ar?: string;
+          local_changes_en?: string;
+          opened_at?: string | null;
+          recognition_ar?: string;
+          recognition_en?: string;
+          required?: number;
+          secretary_accepted_at?: string | null;
+          secretary_id?: string | null;
+          slug: string;
+          status?: string;
+          submitted_at?: string | null;
+          updated_at?: string;
+          vice_chair_accepted_at?: string | null;
+          vice_chair_id?: string | null;
+        };
+        Update: {
+          adviser_accepted_at?: string | null;
+          adviser_id?: string | null;
+          adviser_title_ar?: string;
+          adviser_title_en?: string;
+          body_ar?: string;
+          body_en?: string;
+          chair_accepted_at?: string | null;
+          chair_id?: string | null;
+          chapter_ar?: string;
+          chapter_en?: string;
+          closes_at?: string | null;
+          created_at?: string;
+          created_by?: string | null;
+          domain?: string;
+          id?: string;
+          local_changes_ar?: string;
+          local_changes_en?: string;
+          opened_at?: string | null;
+          recognition_ar?: string;
+          recognition_en?: string;
+          required?: number;
+          secretary_accepted_at?: string | null;
+          secretary_id?: string | null;
+          slug?: string;
+          status?: string;
+          submitted_at?: string | null;
+          updated_at?: string;
+          vice_chair_accepted_at?: string | null;
+          vice_chair_id?: string | null;
+        };
+        Relationships: [];
+      };
       conflict_declarations: {
         Row: {
           created_at: string;
@@ -4801,6 +4925,10 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
+      accept_chapter_petition: {
+        Args: { accept: boolean; petition_id: string };
+        Returns: string[];
+      };
       accept_partner_invitation: { Args: { code: string }; Returns: string };
       apply_as_partner: {
         Args: {
@@ -4827,6 +4955,56 @@ export type Database = {
       cast_ballot: {
         Args: { choices: Json; election_id: string };
         Returns: undefined;
+      };
+      chapter_petition: {
+        Args: { petition_slug: string };
+        Returns: {
+          adviser_accepted: boolean;
+          adviser_ar: string;
+          adviser_en: string;
+          adviser_title_ar: string;
+          adviser_title_en: string;
+          body_ar: string;
+          body_en: string;
+          can_sign: boolean;
+          chair_accepted: boolean;
+          chair_ar: string;
+          chair_en: string;
+          chapter_ar: string;
+          chapter_en: string;
+          closes_at: string;
+          domain: string;
+          id: string;
+          local_changes_ar: string;
+          local_changes_en: string;
+          mine: boolean;
+          my_seats: string[];
+          opened_at: string;
+          recognition_ar: string;
+          recognition_en: string;
+          required: number;
+          secretary_accepted: boolean;
+          secretary_ar: string;
+          secretary_en: string;
+          slug: string;
+          status: string;
+          submitted_at: string;
+          supporters: number;
+          vice_chair_accepted: boolean;
+          vice_chair_ar: string;
+          vice_chair_en: string;
+        }[];
+      };
+      chapter_petition_supporters: {
+        Args: { petition_id: string };
+        Returns: {
+          can_vote: boolean;
+          full_name_ar: string;
+          full_name_en: string;
+          may_sign: boolean;
+          signed_at: string;
+          user_id: string;
+        }[];
       };
       consent_link: {
         Args: { submission_id: string };
@@ -4930,6 +5108,20 @@ export type Database = {
       make_parent: {
         Args: { parent: string; submission_id: string };
         Returns: string;
+      };
+      my_chapter_petitions: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          awaiting_me: boolean;
+          chapter_ar: string;
+          chapter_en: string;
+          closes_at: string;
+          mine: boolean;
+          required: number;
+          slug: string;
+          status: string;
+          supporters: number;
+        }[];
       };
       my_children_consents: {
         Args: Record<PropertyKey, never>;
@@ -5246,6 +5438,10 @@ export type Database = {
           seat_ar: string;
           seat_en: string;
         }[];
+      };
+      support_chapter_petition: {
+        Args: { petition_id: string; support: boolean };
+        Returns: number;
       };
       support_motion: {
         Args: { submission_id: string; support: boolean };

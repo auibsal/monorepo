@@ -10,6 +10,7 @@ import { liveTopics, useLive } from "@/lib/diwan/live";
 import { useMyMembership, useProfile } from "@/lib/diwan/queries";
 import { DiwanPage } from "../page";
 import { Handovers } from "../service/roles";
+import { ChapterPetitions } from "../society/chapter-petition";
 import { Elections } from "../society/elections";
 import { Motions } from "../society/motions";
 import { PrizeVote } from "../society/prize-vote";
@@ -161,6 +162,7 @@ export const MemberHome = () => {
         <>
           <Elections />
           <PrizeVote />
+          <ChapterPetitions />
           <Motions />
           <div className="grid gap-x-16 gap-y-14 lg:grid-cols-2">
             <NextEvents />

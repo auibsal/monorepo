@@ -26,6 +26,8 @@ import {
   membershipRemoved,
   newsletterConfirm,
   parentAccount,
+  petitionNamed,
+  petitionSent,
   pieceNote,
   piecePublished,
   type RemovalInfo,
@@ -111,6 +113,12 @@ const audition = {
   starts_at: "2027-01-20T13:00:00Z",
 };
 
+const PETITION = {
+  chapter_ar: "فرع الجامعة الأمريكية في بغداد",
+  chapter_en: "the AUIB Chapter",
+  slug: "auib",
+};
+
 export const samples = {
   AccountDeleted: (l) => accountDeleted(l),
   AgreementReminder: (l) => agreementReminder(l, WORK, APP),
@@ -165,6 +173,8 @@ export const samples = {
         : "The last stanza repeats the first; try ending on a new image.",
       APP
     ),
+  PetitionNamed: (l) => petitionNamed(l, PETITION, "chair", APP),
+  PetitionSent: (l) => petitionSent(l, PETITION, 12, APP),
   ElectionNotice: (l) => electionStage(l, election, "notice", APP),
   ElectionResults: (l) => electionStage(l, election, "published", APP),
   ElectionVoting: (l) => electionStage(l, election, "voting", APP),
@@ -307,19 +317,19 @@ export const samples = {
   SubmissionReceivedNamed: (l) => submissionReceived(l, WORK, APP, "named"),
   SundayPaper: (l) =>
     sundayPaper(l, {
-      events: [{ ...event, url: "https://auibsal.org/events/sample" }],
-      front: "https://auibsal.org/qirtas",
-      getInvolved: "https://auibsal.org/get-involved",
-      pieces: [
+      calls: [
         {
-          desk_ar: "أخبار",
-          desk_en: "News",
-          title_ar: "عنوان تجريبي",
-          title_en: "Sample headline",
-          url: "https://auibsal.org/qirtas/pieces/sample",
+          closes_at: "2026-12-10T20:59:59Z",
+          title_ar: "«ملاذ»",
+          title_en: "Haven",
+          url: "https://auibsal.org/haven",
         },
       ],
-      places: [{ title_ar: "مصوّر", title_en: "Photographer" }],
+      front: "https://auibsal.org/qirtas",
+      games: "https://auibsal.org/qirtas/games",
+      month: "2026-12",
+      pieces: [],
+      write: "https://auibsal.org/qirtas/editions/open",
     }),
   ThanksForComing: (l) => thanksForComing(l, event, APP),
   TourInvitation: (l) =>

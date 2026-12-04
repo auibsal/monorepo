@@ -4,7 +4,7 @@ import { cn, dirOf } from "../../lib/utils";
 
 /**
  * Who it's with (decisions.md, Partners; Events), fixed in both languages
- * (claude/glossary_ar.md), every organization from the one register:
+ * (claude/glossary.md), every organization from the one register:
  *
  * - "Co-sponsored by" («برعاية مشتركة مع»): the partners and campus
  *   partners an event is run with, at the foot of its page.

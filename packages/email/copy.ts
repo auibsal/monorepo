@@ -915,22 +915,12 @@ export const partnerInvitation = (
     ],
   }));
 
-export interface MonthEvent {
-  starts_at: string;
+/** An open call the Sunday Paper points to, with its closing time. */
+export interface PaperCall {
+  closes_at: string;
   title_ar: string;
   title_en: string;
   url: string;
-}
-
-export interface SocietyItem {
-  title_ar: string;
-  title_en: string;
-  url: string;
-}
-
-export interface OpenPlace {
-  title_ar: string;
-  title_en: string;
 }
 
 const pick = (l: Lang, ar: string, en: string) =>
@@ -938,54 +928,78 @@ const pick = (l: Lang, ar: string, en: string) =>
 
 const PAPER_TITLES = {
   ar: {
-    events: "فعاليات هذا الشهر",
+    calls: "أرسل عملك",
+    closes: "يُغلق",
+    games: "الألعاب",
+    gamesLine: "ألعاب الكلمات الثلاث، كل يوم",
     heading: "جريدة الأحد",
-    lede: "ما نُشر في قرطاس هذا الشهر، وفعاليات الجمعية، والأماكن المفتوحة لمن يريد أن يشارك.",
-    open: "افتح قرطاس",
-    pieces: "جديد قرطاس",
-    places: "أدوار مفتوحة في «شارك معنا»",
-    society: "من الجمعية",
-    write: "أرسل عملك إلى قرطاس",
-    writeTitle: "أرسل عملك",
+    lede: "ما نُشر في «قرطاس» هذا الشهر، والألعاب، والدعوة إلى الكتابة.",
+    open: "افتح «قرطاس»",
+    openCall: "الدعوة المفتوحة",
+    pieces: "جديد «قرطاس»",
   },
   en: {
-    events: "Events this month",
+    calls: "Send your work",
+    closes: "Closes",
+    games: "Games",
+    gamesLine: "The three word games, every day",
     heading: "The Sunday Paper",
-    lede: "This month in Qirtas, what's on at the Society, and the places open to anyone who wants to get involved.",
+    lede: "This month in Qirtas, the games, and a call to write.",
     open: "Open Qirtas",
+    openCall: "The open call",
     pieces: "New in Qirtas",
-    places: "Open on Get involved",
-    society: "From the Society",
-    write: "Send your work to Qirtas",
-    writeTitle: "Send your work",
   },
 } as const;
 
+/** The first month of the Sunday Paper: Vol. 1, No. 1 (decisions.md, Documents). */
+const PAPER_FIRST = { month: 12, year: 2026 };
+
 /**
- * The Sunday Paper (decisions.md, Qirtas): sent by hand by the Managing
- * Editor, to members and to the public list alike: the editor's letter,
- * the month's pieces, "From the Society", Events, the open roles and a
- * call to write, each a list of links. The stop link is
- * in the footer and the List-Unsubscribe header.
+ * The Sunday Paper's number (decisions.md, Qirtas and Documents): a volume
+ * is one Society year, September to August, and each month's paper is
+ * numbered from No. 1 within it, Vol. 1 starting in December 2026.
+ */
+export const paperNumber = (month: string) => {
+  const [year, m] = month.split("-").map(Number) as [number, number];
+  const societyYear = m >= 9 ? year : year - 1;
+  const volume = societyYear - PAPER_FIRST.year + 1;
+  const startYear = volume === 1 ? PAPER_FIRST.year : societyYear;
+  const startMonth = volume === 1 ? PAPER_FIRST.month : 9;
+  const number = (year - startYear) * 12 + (m - startMonth) + 1;
+  return { number, volume };
+};
+
+/**
+ * The Sunday Paper (decisions.md, Qirtas): Qirtas's own monthly letter,
+ * carrying no Society promotion (the Society's events, roles and news go
+ * in the Society bulletin). The editor's letter, the month's pieces, the
+ * games and a call to write, each a list of links, under the paper's
+ * name and number. The stop link is in the footer and the
+ * List-Unsubscribe header.
  */
 export const sundayPaper = (
   lang: Lang,
   paper: {
-    getInvolved: string;
-    events: MonthEvent[];
+    /** The calls open now, Haven's or an issue's. */
+    calls?: PaperCall[];
     front: string;
+    games: string;
     /** The editor's letter, in this language (decisions.md, Qirtas). */
     letter?: string;
-    places: OpenPlace[];
+    /** "2026-12": gives the number, "Vol. 1, No. 1". */
+    month: string;
     pieces: SundayItem[];
-    /** "From the Society": the notices sent this month (decisions §5). */
-    society?: SocietyItem[];
-    /** Send your work (Qirtas's button). */
-    write?: string;
+    /** The open call (Send your work). */
+    write: string;
   }
 ) =>
   build(lang, (l) => {
     const titles = PAPER_TITLES[l];
+    const { number, volume } = paperNumber(paper.month);
+    const label =
+      l === "ar"
+        ? `المجلد ${volume}، العدد ${number}`
+        : `Vol. ${volume}, No. ${number}`;
     const lists: NoticeList[] = [
       {
         items: paper.pieces.map((i) => ({
@@ -996,30 +1010,19 @@ export const sundayPaper = (
         title: titles.pieces,
       },
       {
-        items: (paper.society ?? []).map((a) => ({
-          href: a.url,
-          title: pick(l, a.title_ar, a.title_en),
-        })),
-        title: titles.society,
+        items: [{ href: paper.games, title: titles.gamesLine }],
+        title: titles.games,
       },
       {
-        items: paper.events.map((e) => ({
-          href: e.url,
-          meta: formatLongDate(e.starts_at, l),
-          title: pick(l, e.title_ar, e.title_en),
-        })),
-        title: titles.events,
-      },
-      {
-        items: paper.places.map((o) => ({
-          href: paper.getInvolved,
-          title: pick(l, o.title_ar, o.title_en),
-        })),
-        title: titles.places,
-      },
-      {
-        items: paper.write ? [{ href: paper.write, title: titles.write }] : [],
-        title: titles.writeTitle,
+        items: [
+          ...(paper.calls ?? []).map((c) => ({
+            href: c.url,
+            meta: `${titles.closes} ${formatLongDate(c.closes_at, l)}${l === "ar" ? "، " : ", "}${formatClock(c.closes_at, l)}`,
+            title: pick(l, c.title_ar, c.title_en),
+          })),
+          { href: paper.write, title: titles.openCall },
+        ],
+        title: titles.calls,
       },
     ];
     const letter = (paper.letter ?? "")
@@ -1028,7 +1031,7 @@ export const sundayPaper = (
       .filter(Boolean);
     return {
       action: { href: paper.front, label: titles.open },
-      heading: titles.heading,
+      heading: `${titles.heading} · ${label}`,
       lists: lists.filter((list) => list.items.length > 0),
       paragraphs: letter.length > 0 ? letter : [titles.lede],
     };
@@ -1585,6 +1588,96 @@ const CANDIDACY: Record<
     ],
   },
 };
+
+export interface PetitionInfo {
+  /** "the AUIB Chapter" / «فرع الجامعة الأمريكية في بغداد». */
+  chapter_ar: string;
+  chapter_en: string;
+  slug: string;
+}
+
+export type PetitionSeat = "chair" | "vice_chair" | "secretary" | "adviser";
+
+const PETITION_SEATS: Record<PetitionSeat, Record<Lang, string>> = {
+  adviser: { ar: "المستشار من أعضاء هيئة التدريس", en: "faculty adviser" },
+  chair: { ar: "رئيس الفرع", en: "Chair" },
+  secretary: { ar: "أمين سر الفرع", en: "secretary" },
+  vice_chair: { ar: "نائب رئيس الفرع", en: "vice chair" },
+};
+
+/** The petition's own page, in the person's account. */
+const petitionPage = (base: string, l: Lang, slug: string) => ({
+  href: `${base}${localizedPath(l, `/chapters/${slug}/petition`)}`,
+  label: l === "ar" ? "افتح العريضة" : "Open the petition",
+});
+
+/**
+ * A chapter petition names a person to a seat (decisions.md, Chapters;
+ * ISAL-CHP-01, 4.1): read it and accept on its page.
+ */
+export const petitionNamed = (
+  lang: Lang,
+  petition: PetitionInfo,
+  seat: PetitionSeat,
+  app: string
+) =>
+  build(lang, (l) => {
+    const chapter = pick(l, petition.chapter_ar, petition.chapter_en);
+    const role = PETITION_SEATS[seat][l];
+    const officer = seat !== "adviser";
+    if (l === "ar") {
+      return {
+        action: petitionPage(app, l, petition.slug),
+        heading: `سُمّيت في عريضة تأسيس ${chapter}`,
+        paragraphs: [
+          `تسمّيك العريضة لمقعد «${role}». اقرأها، واقبل في صفحتها إن وافقت.`,
+          officer
+            ? "تُفتح العريضة لتأييد الأعضاء متى قبل المسؤولون الثلاثة."
+            : "يرسلها نائب الرئيس إلى مجلس الإدارة متى اكتمل تأييدها وقبول كل من تسمّيهم.",
+        ],
+      };
+    }
+    return {
+      action: petitionPage(app, l, petition.slug),
+      heading: `You’re named in the petition to charter ${chapter}`,
+      paragraphs: [
+        `The petition names you as its ${role}. Read it, and accept on its page if you agree.`,
+        officer
+          ? "It opens for Members’ support once the three officers have accepted."
+          : "The Vice President sends it to the Board once it has its supporters and every acceptance.",
+      ],
+    };
+  });
+
+/**
+ * The petition is with the Board ("petition received", decisions.md,
+ * Channels and email): to each supporter and each person it names.
+ */
+export const petitionSent = (
+  lang: Lang,
+  petition: PetitionInfo,
+  supporters: number,
+  app: string
+) =>
+  build(lang, (l) => {
+    const chapter = pick(l, petition.chapter_ar, petition.chapter_en);
+    const count = String(supporters);
+    return l === "ar"
+      ? {
+          action: petitionPage(app, l, petition.slug),
+          heading: `عريضة تأسيس ${chapter} لدى مجلس الإدارة`,
+          paragraphs: [
+            `أرسلها نائب الرئيس إلى مجلس الإدارة بتأييد ${count} من الأعضاء، ليصوّت المجلس على تأسيس الفرع. شكرًا لك.`,
+          ],
+        }
+      : {
+          action: petitionPage(app, l, petition.slug),
+          heading: `The petition to charter ${chapter} is with the Board`,
+          paragraphs: [
+            `The Vice President sent it to the Board with the support of ${count} Members, for the Board’s vote on the charter. Thank you.`,
+          ],
+        };
+  });
 
 /** A nominee's receipt: the nomination is with the Elections Committee. */
 export const candidacyReceived = (

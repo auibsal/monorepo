@@ -613,9 +613,11 @@ disagrees; the conventions for every change are in `AGENTS.md`.
   marks the Instagram post made. All notices are at
   `/qirtas/from-the-society`.
 - **The Sunday Paper** («جريدة الأحد»), monthly, to its topic, sent as one
-  Resend Broadcast per language (outbox kind `sunday_paper.broadcast`): the
-  letter, the month's pieces, From the Society, Events, open roles and
-  a call to write. Past issues are at `/sunday-paper/<yyyy-mm>`,
+  Resend Broadcast per language (outbox kind `sunday_paper.broadcast`):
+  Qirtas's alone, under its name and number (Vol. 1, No. 1, a volume a
+  Society year), with the letter, the month's pieces, the games and a
+  call to write (the calls closing within the month and the open call);
+  the Society's events, roles and notices go in the Society bulletin. Past issues are at `/sunday-paper/<yyyy-mm>`,
   only those sent (`content.sunday_paper_issues`), rebuilt from the
   records (`lib/sunday-paper.ts`). The sign-up (`NewsletterSignup`) never
   asks a signed-in member to subscribe.
