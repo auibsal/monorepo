@@ -4,26 +4,35 @@ import { type LocaleParams, sectionMetadata } from "@/lib/page";
 
 export const generateMetadata = sectionMetadata("web.mediaKit", "/about/press");
 
+// The kit's logos as supplied (packages/brand/assets/logos/isal), the
+// white ones shown on lapis (ISAL-MED-02, the logo: white on lapis).
 const LOGOS = [
-  ["horizontal", "sal-lockup-horizontal.svg", false],
-  ["horizontalReversed", "sal-lockup-horizontal-reversed.svg", true],
-  ["stacked", "sal-lockup-stacked.svg", false],
-  ["stackedReversed", "sal-lockup-stacked-reversed.svg", true],
-  ["horizontalAr", "sal-lockup-horizontal-ar.svg", false],
-  ["horizontalArReversed", "sal-lockup-horizontal-ar-reversed.svg", true],
-  ["symbol", "sal-symbol.svg", false],
-  ["symbolWhite", "sal-symbol-white.svg", true],
-  ["avatar", "sal-avatar.svg", false],
+  ["horizontal", "ISAL-MED-02-lockup-horizontal-lapis-EN.svg", false],
+  ["horizontalReversed", "ISAL-MED-02-lockup-horizontal-white-EN.svg", true],
+  ["stacked", "ISAL-MED-02-lockup-stacked-lapis-EN.svg", false],
+  ["stackedReversed", "ISAL-MED-02-lockup-stacked-white-EN.svg", true],
+  ["horizontalAr", "ISAL-MED-02-lockup-horizontal-lapis-AR.svg", false],
+  ["horizontalArReversed", "ISAL-MED-02-lockup-horizontal-white-AR.svg", true],
+  ["bookmark", "ISAL-MED-02-bookmark-lapis.svg", false],
+  ["bookmarkWhite", "ISAL-MED-02-bookmark-white.svg", true],
+  ["avatar", "ISAL-MED-02-avatar-lapis.svg", false],
 ] as const;
 
-// The six colors (packages/brand/assets/tokens.json).
+// Lapis, the committee colors and the neutrals
+// (packages/brand/assets/isal/tokens.json).
 const COLORS = [
-  ["White", "#ffffff"],
-  ["Ink", "#273236"],
+  ["Lapis", "#1d3c78"],
+  ["Clay", "#a65a33"],
   ["Crimson", "#9c213e"],
+  ["Teal", "#1f6f6b"],
+  ["Green", "#2f6b45"],
+  ["Ochre", "#8a6420"],
+  ["Plum", "#6b3a5e"],
+  ["White", "#ffffff"],
   ["Paper", "#f5f2ee"],
   ["Stone", "#e2ddd6"],
   ["Ash", "#5c6568"],
+  ["Ink", "#273236"],
 ] as const;
 
 const MediaKitPage = async ({ params }: LocaleParams) => {
@@ -37,7 +46,6 @@ const MediaKitPage = async ({ params }: LocaleParams) => {
 
       <Section id="name" title={t("nameTitle")}>
         <p className="type-body">{t("name")}</p>
-        <p className="type-body">{t("programLine")}</p>
       </Section>
 
       <Section id="about" title={t("aboutTitle")}>
@@ -56,7 +64,7 @@ const MediaKitPage = async ({ params }: LocaleParams) => {
                 className="flex h-32 items-center justify-center p-4"
                 data-theme={reversed ? "dark" : "light"}
                 style={{
-                  background: reversed ? "var(--sal-ink)" : "var(--sal-white)",
+                  background: reversed ? "var(--band)" : "var(--sal-white)",
                 }}
               >
                 {/* biome-ignore lint/performance/noImgElement: the logo file exactly as supplied */}
@@ -64,7 +72,7 @@ const MediaKitPage = async ({ params }: LocaleParams) => {
                   alt={t(`logos.${key}`)}
                   className="max-h-full w-auto"
                   height={96}
-                  src={`/brand/${file}`}
+                  src={`/brand/isal/${file}`}
                   width={192}
                 />
               </div>
@@ -73,7 +81,7 @@ const MediaKitPage = async ({ params }: LocaleParams) => {
                 <a
                   className="text-sm underline underline-offset-4"
                   download={file}
-                  href={`/brand/${file}`}
+                  href={`/brand/isal/${file}`}
                 >
                   {t("download")}
                 </a>

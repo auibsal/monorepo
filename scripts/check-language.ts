@@ -27,17 +27,18 @@
  * address moves with it.
  */
 import { readFile } from "node:fs/promises";
-import project from "../packages/config/project.json" with { type: "json" };
 import {
   RETIRED_NAMES,
   RETIRED_WITH_THE_SWITCH,
 } from "../apps/web/lib/data/retired-names";
+import project from "../packages/config/project.json" with { type: "json" };
 
 // The site's live addresses, held until the domain moves (decisions.md,
 // Retired names: a retired address only redirects or is held until it ends).
-const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&");
+const escapeRegExp = (text: string) =>
+  text.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&");
 const LIVE_ADDRESSES = new RegExp(
-  `[\\w.-]*@?\\b${escape(project.domain)}[\\w./-]*|(t\\.me/|@)${escape(project.handle)}_bot\\b`,
+  `[\\w.-]*@?\\b${escapeRegExp(project.domain)}[\\w./-]*|(t\\.me/|@)${escapeRegExp(project.handle)}_bot\\b`,
   "gu"
 );
 const SWITCH_RULE: Rule = {
@@ -177,8 +178,7 @@ const readMessages = async (locale: string) =>
 const findings: string[] = [];
 const check = (where: string, text: string, rules: Rule[]) => {
   for (const rule of rules) {
-    const seen =
-      rule === SWITCH_RULE ? text.replace(LIVE_ADDRESSES, "") : text;
+    const seen = rule === SWITCH_RULE ? text.replace(LIVE_ADDRESSES, "") : text;
     if (rule.pattern.test(seen)) {
       findings.push(`${where}: ${rule.why}\n    ${text.slice(0, 120)}`);
     }

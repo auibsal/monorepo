@@ -3,7 +3,6 @@
     "society": "Iraqi Society of Arts and Letters",
     "societyShort": "The Society",
     "motto": "The paper and the pen.",
-    "programLine": "an Iraqi Society of Arts and Letters program",
     "language": "Language",
     "languages": "Languages",
     "otherLanguage": "العربية",
@@ -6483,26 +6482,25 @@
       "title": "Press kit",
       "lede": "The Society’s name, logos and colors, for partners and the press.",
       "nameTitle": "Our name",
-      "name": "“Iraqi Society of Arts and Letters” in full on first use in formal documents; then “the Society”. Never “the club”, and never a short form in public copy.",
-      "programLine": "Endorsed programs carry the line “an Iraqi Society of Arts and Letters program”.",
+      "name": "“Iraqi Society of Arts and Letters” in full on first use; then “the Society”. Never “the club”, and never a short form in public copy.",
       "aboutTitle": "About the Society",
-      "about": "The Iraqi Society of Arts and Letters is a student society at the American University of Iraq – Baghdad. Its mission is to cultivate a culture of literature and creative expression across AUIB.",
+      "about": "The Iraqi Society of Arts and Letters publishes Qirtas, Iraq’s paper of news, letters, and art; runs the Company, its theater; makes Next Stop, its show; and holds events all year, with chapters across Iraq. Begun in 2026 at the American University of Iraq – Baghdad, it is independent of any government, university, or party.",
       "logosTitle": "Logos",
-      "logosNote": "Use the files exactly as supplied, in the piece’s language. Never stretch, recolor, rotate, retype or rearrange them, set them on one line, add effects or shadows, put anything on the Bookmark, or put lapis or any brand color on ink.",
+      "logosNote": "Use the files as supplied, in the piece’s language. Never stretch, recolor, rotate or retype them. Put nothing on the Bookmark, and no brand color on ink.",
       "download": "Download SVG",
       "logos": {
         "horizontal": "Horizontal lockup",
-        "horizontalReversed": "Horizontal lockup, reversed",
+        "horizontalReversed": "Horizontal lockup, white",
         "stacked": "Stacked lockup",
-        "stackedReversed": "Stacked lockup, reversed",
-        "symbol": "Symbol",
-        "symbolWhite": "Symbol, white",
-        "avatar": "Avatar",
+        "stackedReversed": "Stacked lockup, white",
         "horizontalAr": "Arabic horizontal lockup",
-        "horizontalArReversed": "Arabic horizontal lockup, reversed"
+        "horizontalArReversed": "Arabic horizontal lockup, white",
+        "bookmark": "The Bookmark",
+        "bookmarkWhite": "The Bookmark, white",
+        "avatar": "Avatar"
       },
       "colorsTitle": "Colors",
-      "contactPress": "For anything else, contact the Media Director through any of our channels."
+      "contactPress": "For anything else, write to the Director of Media through any of our channels."
     },
     "privacy": {
       "p": {
