@@ -18,25 +18,33 @@
  * apostrophes, "for example" over "e.g.", the ellipsis character, no
  * exclamation marks, no retired names and no retired document codes.
  *
- * The names the refounding retired that the first brand still wears
- * (RETIRED_WITH_THE_SWITCH) are refused in ISAL-MED-02's copy
- * (messages/isal) now, and in every file with --switch
- * (`bun run check:switch`), the brand switch's gate.
+ * The names the refounding retired that the first brand wore
+ * (RETIRED_WITH_THE_SWITCH) are refused everywhere since the site took
+ * ISAL-MED-02 (`bun run check:switch` runs this file too). The site's own
+ * addresses are set aside while they still live at the old domain: the
+ * site and its mailboxes stay at project.json's `domain` until the new one
+ * is bought (decisions.md, The site: The domain), and Hudhud's Telegram
+ * address moves with it.
  */
 import { readFile } from "node:fs/promises";
+import project from "../packages/config/project.json" with { type: "json" };
 import {
   RETIRED_NAMES,
   RETIRED_WITH_THE_SWITCH,
 } from "../apps/web/lib/data/retired-names";
 
-// --switch: refuse the first brand's names everywhere (the switch's gate).
-const SWITCH = process.argv.includes("--switch");
+// The site's live addresses, held until the domain moves (decisions.md,
+// Retired names: a retired address only redirects or is held until it ends).
+const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&");
+const LIVE_ADDRESSES = new RegExp(
+  `[\\w.-]*@?\\b${escape(project.domain)}[\\w./-]*|(t\\.me/|@)${escape(project.handle)}_bot\\b`,
+  "gu"
+);
 const SWITCH_RULE: Rule = {
   pattern: RETIRED_WITH_THE_SWITCH,
   why: "a name retired with the switch (decisions.md, Retired names)",
 };
-const switchRules = (file: string): Rule[] =>
-  SWITCH || file.startsWith("isal/") ? [SWITCH_RULE] : [];
+const switchRules = (_file: string): Rule[] => [SWITCH_RULE];
 
 const MESSAGES = "packages/internationalization/messages";
 // Arabic in these files is checked line by line (they mix both languages).
@@ -169,7 +177,9 @@ const readMessages = async (locale: string) =>
 const findings: string[] = [];
 const check = (where: string, text: string, rules: Rule[]) => {
   for (const rule of rules) {
-    if (rule.pattern.test(text)) {
+    const seen =
+      rule === SWITCH_RULE ? text.replace(LIVE_ADDRESSES, "") : text;
+    if (rule.pattern.test(seen)) {
       findings.push(`${where}: ${rule.why}\n    ${text.slice(0, 120)}`);
     }
   }
@@ -210,7 +220,7 @@ const copies = await Promise.all(
 );
 for (const { file, lines } of copies) {
   for (const [index, line] of lines.entries()) {
-    if (SWITCH && !line.includes("language-ignore")) {
+    if (!line.includes("language-ignore")) {
       check(`${file}:${index + 1}`, line, [SWITCH_RULE]);
     }
     if (!HAS_ARABIC.test(line) || line.includes("language-ignore")) {

@@ -1,9 +1,9 @@
 {
   "common": {
-    "society": "AUIB Society of Arts and Letters",
-    "societyShort": "SAL",
+    "society": "Iraqi Society of Arts and Letters",
+    "societyShort": "The Society",
     "motto": "The paper and the pen.",
-    "programLine": "a Society of Arts and Letters program",
+    "programLine": "an Iraqi Society of Arts and Letters program",
     "language": "Language",
     "languages": "Languages",
     "otherLanguage": "العربية",
@@ -120,7 +120,7 @@
     },
     "signIn": {
       "title": "Sign in",
-      "description": "Your account with the AUIB Society of Arts and Letters.",
+      "description": "Your account with the Iraqi Society of Arts and Letters.",
       "submit": "Sign in",
       "submitting": "Signing in…",
       "forgot": "Forgot your password?",
@@ -141,7 +141,7 @@
     },
     "signUp": {
       "title": "Join the Society",
-      "description": "One account for everyone. An AUIB address makes you a member or an Associate; any other address, a guest.",
+      "description": "One account for everyone. An AUIB address makes you a member or a non-voting member; any other address, a guest.",
       "submit": "Create account",
       "submitting": "Creating account…",
       "checkInbox": "Check your inbox",
@@ -162,8 +162,8 @@
       "mailing": "Send me the Sunday Paper and Society news and events. You can stop either at any time.",
       "emailHint": "Your @{domain} address if you have one.",
       "studied": "I studied at AUIB",
-      "studiedHint": "For alumni 18 or older: we send the Director of Membership your request for Associate membership, and they approve it. Until then, your account is a guest’s.",
-      "adultOnly": "Under 18, you sign up with your AUIB student address, or through the invitation your school or parent was sent. Associate Members are 18 or older.",
+      "studiedHint": "For alumni 18 or older: we send the Director of Membership your request for non-voting membership, and they approve it. Until then, your account is a guest’s.",
+      "adultOnly": "Under 18, you sign up with your AUIB student address, or through the invitation your school or parent was sent. Non-voting members are 18 or older.",
       "line": "By creating an account, you agree to the <terms>Terms</terms>, the <privacy>Privacy Notice</privacy>, and the <conduct>Code of Conduct</conduct> and to signing electronically.",
       "wrongAddress": "Wrong address? Fix it",
       "wrongAddressFailed": "That didn’t work. Sign up again with the right address; the other one is deleted after seven days if it isn’t confirmed.",
@@ -266,7 +266,7 @@
       "openShifts": "See open shifts",
       "subscribeCalendar": "Add the Society calendar to your phone",
       "readConstitution": "Read how elections work",
-      "readRoles": "Read how the Council is formed",
+      "readRoles": "Read how the Board is formed",
       "readDocuments": "Read the founding documents"
     },
     "setup": {
@@ -290,7 +290,7 @@
       "preferences": "Your choices",
       "locale": "Language for the website and emails",
       "notifications": "Email me reminders for the events I book",
-      "cameraShyHint": "You’ll get a camera-shy sticker at events, and we’ll leave you out of SAL photos and videos.",
+      "cameraShyHint": "You’ll get a camera-shy sticker at events, and we’ll leave you out of the Society’s photos and videos.",
       "submit": "Continue",
       "name": {
         "title": "Your name",
@@ -328,7 +328,7 @@
       },
       "welcome": {
         "title": "Welcome, {name}",
-        "body": "You’re a member of the AUIB Society of Arts and Letters. This is your membership card: show it at the door.",
+        "body": "You’re a member of the Iraqi Society of Arts and Letters. This is your membership card: show it at the door.",
         "open": "Open your account",
         "more": "Tell us more about yourself (two minutes, optional)"
       },
@@ -415,7 +415,7 @@
       },
       "tiers": {
         "member": "Member",
-        "associate": "Associate Member",
+        "associate": "Non-voting member",
         "honorary": "Honorary Member"
       },
       "roleChecklist": {
@@ -474,20 +474,20 @@
         },
         "organization": {
           "partnerTitle": "Here for an organization?",
-          "partnerBody": "Your address is an organization’s. If it works with the Society, it can apply to be a partner: you sign the memorandum, and the Council votes.",
+          "partnerBody": "Your address is an organization’s. If it works with the Society, it can apply to be a partner: you sign the memorandum, and the Board votes.",
           "apply": "Apply as a partner",
           "notNow": "Not now",
           "joinTitle": "Are you with {name}?",
-          "joinBody": "{name} is a partner of the Society, and its team is open to people at your organization’s address. Ask to join, and its Partner Lead approves or declines.",
+          "joinBody": "{name} is a partner of the Society, and its team is open to people at your organization’s address. Ask to join, and its Primary Contact approves or declines.",
           "ask": "Ask to join the team",
           "askedTitle": "Waiting for {name}",
-          "askedBody": "You asked to join {name}’s team. Its Partner Lead will approve or decline, and you’ll hear by email.",
+          "askedBody": "You asked to join {name}’s team. Its Primary Contact will approve or decline, and you’ll hear by email.",
           "withdraw": "Withdraw the request"
         },
         "associate": {
-          "pendingTitle": "Your request for Associate membership",
-          "pendingBody": "You told us you studied at AUIB. The Director of Membership approves Associate membership for alumni 18 or older, and you’ll hear by email. Until then, your account is a guest’s.",
-          "declinedTitle": "Your request for Associate membership was declined",
+          "pendingTitle": "Your request for non-voting membership",
+          "pendingBody": "You told us you studied at AUIB. The Director of Membership approves non-voting membership for alumni 18 or older, and you’ll hear by email. Until then, your account is a guest’s.",
+          "declinedTitle": "Your request for non-voting membership was declined",
           "declinedBody": "The Director of Membership could not confirm that you studied at AUIB, and your account stays a guest’s. If you think this is a mistake, write to <email>{address}</email>."
         },
         "assignment": {
@@ -577,7 +577,7 @@
       "minutes": {
         "title": "Adopted minutes",
         "empty": "No minutes have been adopted yet.",
-        "council": "Council",
+        "council": "Board",
         "adoptedOn": "Adopted {date}"
       },
       "elections": {
@@ -710,9 +710,9 @@
       "setupTitle": "Set up two-step sign-in",
       "setupBody": "Your role reaches members’ personal data, the Society’s records or votes, so it needs a second step at sign-in: a six-digit code from an authenticator app on your phone (Google Authenticator, Microsoft Authenticator, 1Password or similar), or a sign-in with a passkey. It takes a minute and you do it once.",
       "verifyTitle": "Enter your sign-in code",
-      "verifyBody": "Open your authenticator app and enter the six-digit code for SAL, or use a passkey instead. Your administration tools open once it’s accepted.",
+      "verifyBody": "Open your authenticator app and enter the six-digit code for the Society, or use a passkey instead. Your administration tools open once it’s accepted.",
       "start": "Set up my authenticator",
-      "qrAlt": "QR code to add SAL to an authenticator app",
+      "qrAlt": "QR code to add the Society to an authenticator app",
       "manual": "Can’t scan it? Enter this key in the app instead:",
       "codeLabel": "Six-digit code",
       "verify": "Confirm",
@@ -898,7 +898,7 @@
         "draftTitle": "Your draft",
         "haven": {
           "title": "Haven",
-          "dek": "Dreams and memories · Edition 0, Qirtas’s pilot",
+          "dek": "Dreams and memories · Issue 0",
           "memories": "Our memories and dreams are the most intimate parts of ourselves. Each of us holds a memory from childhood, or a dream close to the heart, that refuses to die.",
           "call": "A poem, a short story, a creative essay or an artwork about a memory, a dream or both.",
           "rulesTitle": "What to send",
@@ -1056,7 +1056,7 @@
         "joinStaff": "Join the Diwan group"
       },
       "titleForm": "The Arabic form of your title",
-      "titleFormHint": "Optional. Where an Arabic title names you (the Council page, Qirtas’s masthead, your card, letters), it takes this form, as in «نائبة الرئيس».",
+      "titleFormHint": "Optional. Where an Arabic title names you (the Board page, Qirtas’s masthead, your card, letters), it takes this form, as in «نائبة الرئيس».",
       "titleForms": {
         "unset": "Not given",
         "masculine": "Masculine",
@@ -1276,7 +1276,7 @@
             "council_role": "{subject} as {detail}",
             "legal_name": "{subject}’s legal name corrected to {detail}",
             "student_life_export": "A list for Student Life: {detail}",
-            "member_removal": "{subject} removed from membership by the Council’s vote: {detail}"
+            "member_removal": "{subject} removed from membership by the Board’s vote: {detail}"
           },
           "asked": "Asked by {name} on {date}",
           "yours": "Waiting for another officer.",
@@ -1290,7 +1290,7 @@
           "urgent": "Urgent",
           "open": "Open",
           "teams": {
-            "council": "Council",
+            "council": "Board",
             "qirtas": "Qirtas",
             "media": "Media",
             "events": "Events",
@@ -1300,7 +1300,7 @@
           }
         },
         "noLogo": "Without a logo",
-        "noLogoDetail": "Campus partners and sponsors in kind show with their name alone until the Director of Partnerships adds a logo.",
+        "noLogoDetail": "University partners and sponsors in kind show with their name alone until the Director of Partnerships adds a logo.",
         "addLogos": "Add logos",
         "logosWaiting": "Logos to approve",
         "logosWaitingDetail": "Partners sent these from their dashboards; each shows once approved.",
@@ -1382,12 +1382,12 @@
         },
         "notAMember": "Guest or partner",
         "classes": {
-          "hint": "Associate Members (faculty, staff and friends of the Society) and Honorary Members join by invitation, one named person at a time. The link works for that address only, for fourteen days. An invitation never gives a role or a seat.",
+          "hint": "Non-voting members (faculty, staff and friends of the Society) and Honorary Members join by invitation, one named person at a time. The link works for that address only, for fourteen days. An invitation never gives a role or a seat.",
           "class": "Class",
-          "associate": "Associate Member",
+          "associate": "Non-voting member",
           "honorary": "Honorary Member",
-          "resolution": "The Council’s resolution",
-          "resolutionHint": "An Honorary Member is invited only after the Council adopts its resolution.",
+          "resolution": "The Board’s resolution",
+          "resolutionHint": "An Honorary Member is invited only after the Board adopts its resolution.",
           "email": "Their email",
           "invite": "Send the invitation",
           "sent": "Invitation sent."
@@ -1397,9 +1397,9 @@
           "list": "Student Life’s enrollment list",
           "hint": "Paste it as it comes: only the @auib.edu.iq addresses in it are read.",
           "run": "Check {count} addresses",
-          "none": "No mismatches: every Member is on the list, and no Associate is.",
+          "none": "No mismatches: every Member is on the list, and no non-voting member is.",
           "issues": {
-            "not_enrolled": "Not on the enrollment list: an Associate or a guest now?",
+            "not_enrolled": "Not on the enrollment list: a non-voting member or a guest now?",
             "enrolled_associate": "On the enrollment list: a Member now?"
           }
         },
@@ -1441,7 +1441,7 @@
           "global": "Society-wide",
           "program": "The Company or Qirtas",
           "event": "One event",
-          "issue": "Qirtas Edition",
+          "issue": "Qirtas issue",
           "campaign": "Campaign",
           "production": "Production",
           "partner": "Partner",
@@ -1460,16 +1460,16 @@
         "assignButton": "Assign role",
         "assignConfirm": "Give {name} the role {role}? It grants that role’s permissions from the start date.",
         "choose": "Choose…",
-        "exception": "Council resolution allowing it",
-        "exceptionHint": "Only when the Council has adopted a resolution allowing a second Council seat (to cover a seat, Constitution 6.6). Choose the resolution.",
+        "exception": "Board resolution allowing it",
+        "exceptionHint": "Only when the Board has adopted a resolution allowing a second Board seat (to cover a seat, Constitution 6.6). Choose the resolution.",
         "noException": "No exception",
         "rules": {
           "already_holds_role": "They already hold this role for that period.",
-          "one_council_seat": "They already hold a Council seat. No person holds more than one (Constitution 6.6). End the other seat first.",
-          "advisor_holds_no_other_role": "The Faculty Advisor is a member of faculty or staff (Constitution 9.1) and holds no other Society role.",
+          "one_council_seat": "They already hold a Board seat. No person holds more than one (Constitution 6.6). End the other seat first.",
+          "advisor_holds_no_other_role": "The faculty adviser is a member of faculty or staff (Constitution 9.1) and holds no other Society role.",
           "two_assistant_editors_at_most": "That section already has two assistant editors, the most it takes.",
           "role_retired": "This role is retired: it stays on record but is no longer given.",
-          "exception_needs_adopted_resolution": "The exception needs a Council resolution that has been adopted."
+          "exception_needs_adopted_resolution": "The exception needs a Board resolution that has been adopted."
         },
         "twoStep": {
           "title": "Two-step sign-in",
@@ -1479,7 +1479,7 @@
           "done": "Reset. {name} sets up a new authenticator at their next sign-in."
         },
         "probation": "First semester (on probation)",
-        "confirmRole": "Confirm after the first semester",
+        "confirmRole": "Confirm after the introductory period",
         "studentLifeEligible": "Student Life says eligible",
         "studentLifeNotEligible": "Student Life says not eligible",
         "name": {
@@ -1498,24 +1498,24 @@
         },
         "departure": {
           "title": "Left AUIB",
-          "body": "For a student Member who has left AUIB, graduated or not. They become an Associate Member: the same account, number and history, the members’ group kept, no vote and no office; any role they hold ends.",
+          "body": "For a student Member who has left AUIB, graduated or not. They become a non-voting member: the same account, number and history, the members’ group kept, no vote and no office; any role they hold ends.",
           "graduated": "Graduated",
-          "graduatedConfirm": "Make them an Associate Member",
-          "graduatedDescription": "{name} graduated: their class becomes Associate Member and any role they hold ends.",
+          "graduatedConfirm": "Make them a non-voting member",
+          "graduatedDescription": "{name} graduated: they become a non-voting member, and any role they hold ends.",
           "left": "Left without graduating",
-          "leftConfirm": "Make them an Associate Member",
-          "leftDescription": "{name} left AUIB without graduating: they become an Associate Member with the same number, and any role they hold ends.",
-          "nowAssociate": "{name} is now an Associate Member."
+          "leftConfirm": "Make them a non-voting member",
+          "leftDescription": "{name} left AUIB without graduating: they become a non-voting member with the same number, and any role they hold ends.",
+          "nowAssociate": "{name} is now a non-voting member."
         },
         "studentLife": "Student Life",
         "studentLifeIsEligible": "Eligible",
         "recoveryBy": "Not eligible; must recover by {date}",
-        "waitingSecondOfficer": "Asked. A Council role is assigned once a second officer approves it on the Desk.",
+        "waitingSecondOfficer": "Asked. A Board role is assigned once a second officer approves it on the Desk.",
         "removal": {
           "title": "Remove from membership",
-          "body": "Only by the Council’s vote: two thirds of those voting, after notice and a hearing (decisions.md, Governance). Cite the adopted resolution; another officer approves on the Desk before it takes effect. The account, its number and history stay; membership and any role end, and the person is told by email.",
-          "resolution": "The Council’s resolution",
-          "none": "No adopted resolution yet. The Council votes first.",
+          "body": "Only by the Board’s vote: two thirds of those voting, after notice and a hearing (decisions.md, Governance). Cite the adopted resolution; another officer approves on the Desk before it takes effect. The account, its number and history stay; membership and any role end, and the person is told by email.",
+          "resolution": "The Board’s resolution",
+          "none": "No adopted resolution yet. The Board votes first.",
           "reason": "Reason, as the resolution states it",
           "submit": "Ask a second officer to approve",
           "sent": "Sent to the Desk for a second officer."
@@ -1544,11 +1544,11 @@
         "partnerWill": "What they will do",
         "asks": "They ask for",
         "sign": "Countersign for the Society",
-        "signConfirm": "Countersign the memorandum with {name} under the Council’s resolution? It becomes an active partner, and whoever applied leads its dashboard.",
+        "signConfirm": "Countersign the memorandum with {name} under the Board’s resolution? It becomes an active partner, and whoever applied leads its dashboard.",
         "declineConfirm": "Decline {name}'s application? It stays on record.",
         "earlier": "Earlier requests",
-        "resolution": "The Council’s resolution",
-        "noResolution": "No adopted Council resolution to choose yet. The Council adopts it at its meeting, under that meeting’s minutes.",
+        "resolution": "The Board’s resolution",
+        "noResolution": "No adopted Board resolution to choose yet. The Board adopts it at its meeting, under that meeting’s minutes.",
         "signingAs": "You countersign for the Society as"
       },
       "events": {
@@ -1829,7 +1829,7 @@
         "checkedIn": "Checked in: {name}",
         "already": "Already checked in: {name}",
         "invalidTicket": "That ticket isn’t valid for this event.",
-        "unknownCode": "That isn’t a SAL ticket or membership card.",
+        "unknownCode": "That isn’t the Society’s ticket or membership card.",
         "lookup": "Look up by name or email",
         "hasRsvp": "Has a booking",
         "noRsvp": "No booking",
@@ -2044,12 +2044,12 @@
           "allPrograms": "Everywhere",
           "kinds": {
             "role": "A team role",
-            "event_team": "An event’s lead",
+            "event_team": "An event’s planner",
             "qalam_mentor": "A Qalam mentor"
           },
           "kindHints": {
             "role": "A role the Society needs filled, chosen from its roles. New team members serve their first semester on probation, then are confirmed.",
-            "event_team": "The lead of one event: one place, appointed through Get involved. Everyone else on the night signs up for a volunteer shift on the event’s page.",
+            "event_team": "The planner of one event: one place, appointed through Get involved. Everyone else on the night signs up for a volunteer shift on the event’s page.",
             "qalam_mentor": "A mentor’s place in Qalam. Students never get accounts: record nothing about them here."
           },
           "event": "Event",
@@ -2062,7 +2062,7 @@
           "questionAdd": "Add a question",
           "asksFiles": "Ask for links to the applicant’s work",
           "secondReviewer": "Second reviewer",
-          "ebResolution": "Executive Board resolution",
+          "ebResolution": "Executive Committee resolution",
           "ebHint": "A director seat opens on Get involved only once its approval is recorded (decisions §4).",
           "ebPlaceholder": "R-2026-01"
         },
@@ -2182,7 +2182,7 @@
           "notFound": "No meeting with this link.",
           "draftNote": "Drafts are visible only to minute-takers and governance managers.",
           "locked": "Adopted: this is the official copy and is locked.",
-          "fromNotion": "Minutes are written in Notion (Work, Meetings) and come here when their Status is Minutes in the Diwan; the Council adopts them here. Meetings are events in Notion’s Events database.",
+          "fromNotion": "Minutes are written in Notion (Work, Meetings) and come here when their Status is Minutes in the Diwan; the Board adopts them here. Meetings are events in Notion’s Events database.",
           "titleField": "Title",
           "meetingOn": "Meeting date"
         },
@@ -2228,7 +2228,7 @@
             "published": "Results published"
           },
           "positions": "Positions",
-          "addPositions": "Add the three Executive Board positions",
+          "addPositions": "Add the three Executive Committee positions",
           "candidates": "Candidates",
           "noCandidates": "No nominations yet.",
           "approveCandidate": "Approve",
@@ -2274,7 +2274,7 @@
           "recordLotConfirm": "Record that {name} won the draw at a public meeting?",
           "byLot": "Elected by lot: {name}",
           "studentLifeList": "Candidates for Student Life (CSV)",
-          "councilList": "The Council for Student Life (CSV)",
+          "councilList": "The Board’s list for Student Life (CSV)",
           "votingPoint": "The voting point in person",
           "votingPointAt": "When the voting point is open",
           "forum": {
@@ -2285,11 +2285,11 @@
           }
         },
         "bodies": {
-          "council": "The Council",
+          "council": "The Board",
           "general": "A general meeting",
           "annual": "The Annual Meeting",
           "special": "A special meeting",
-          "founding": "The Founding Meeting"
+          "founding": "The founders’ meeting"
         },
         "accessReview": {
           "title": "Access review",
@@ -2352,7 +2352,7 @@
       "settings": {
         "notion": {
           "title": "Notion",
-          "notConfigured": "Not connected. Add the SAL Platform connection’s token as NOTION_TOKEN on the auibsal project in Vercel, then redeploy.",
+          "notConfigured": "Not connected. Add the Notion connection’s token as NOTION_TOKEN on the site’s project in Vercel, then redeploy.",
           "lastSync": "Last sync {date}, {time}.",
           "counts": "{created} added, {updated} updated, {published} published, {refused} sent back for changes.",
           "problems": "{count} problems in the last sync",
@@ -2382,7 +2382,7 @@
           "makeCode": "Make a setup code",
           "newCode": "Make a new code",
           "botTitle": "The bot",
-          "notConfigured": "Not set up yet: add {missing} to the auibsal project in Vercel, then redeploy.",
+          "notConfigured": "Not set up yet: add {missing} to the site’s project in Vercel, then redeploy.",
           "connected": "Connected: Telegram delivers messages to the API.",
           "notConnected": "Set up but not connected to Telegram yet.",
           "connect": "Connect the bot to Telegram",
@@ -2778,10 +2778,10 @@
           "missing": "This partner is not in the register",
           "guests": "Guests",
           "relation": "What it is",
-          "relationHint": "A partner comes only from an application; campus partners and sponsors in kind are added here.",
+          "relationHint": "A partner comes only from an application; university partners and sponsors in kind are added here.",
           "relations": {
             "partner": "Partner",
-            "campus": "Campus partner",
+            "campus": "University partner",
             "sponsor": "Sponsor in kind"
           },
           "addTitle": "Add a campus partner or a sponsor in kind",
@@ -2800,7 +2800,7 @@
           "noPeople": "No one yet.",
           "peopleRoles": {
             "applicant": "Applied",
-            "partner_lead": "Partner Lead",
+            "partner_lead": "Primary Contact",
             "partner_rep": "Team"
           },
           "pendingListing": {
@@ -2848,12 +2848,12 @@
             "starts_on": "From",
             "ends_on": "To",
             "renew_by": "Review and renew by",
-            "sal_will": "SAL will",
+            "sal_will": "The Society will",
             "partner_will": "The partner will",
             "money": "Money",
             "branding": "Branding",
             "people_safety": "People and safety",
-            "sal_contact": "SAL contact (name, role, email)",
+            "sal_contact": "The Society’s contact (name, role, email)",
             "partner_contact": "Partner contact (name, role, email)",
             "grants": "On the platform"
           },
@@ -3230,9 +3230,9 @@
           "status": "Status",
           "version": "Version",
           "adopted": "Adopted on",
-          "adoptedHint": "Only once the Assembly or Council has adopted it.",
+          "adoptedHint": "Only once the Annual Meeting or the Board has adopted it.",
           "vote": "The vote",
-          "voteHint": "One line, for example: Adopted by the Founding Meeting, 41 for, 2 against."
+          "voteHint": "One line, for example: Adopted by the founders’ meeting, 41 for, 2 against."
         },
         "adoptedNoDate": "An adopted document should record the date it was adopted.",
         "shelves": {
@@ -3251,7 +3251,7 @@
         "mirror": "The team’s Notion workspace keeps a read-only copy of this, where projects, tasks and meetings link to it.",
         "program": "This row is written in the team’s Notion workspace (Publishing): its name, summary and rhythm come from there.",
         "document": "This document is written in the team’s Notion workspace (Publishing, Documents): its text comes from there.",
-        "minutes": "These minutes are written in the team’s Notion workspace (Work, Meetings) and come here when their Status is Minutes in the Diwan. The Council adopts them here; once adopted, this copy is locked."
+        "minutes": "These minutes are written in the team’s Notion workspace (Work, Meetings) and come here when their Status is Minutes in the Diwan. The Board adopts them here; once adopted, this copy is locked."
       },
       "qirtas": {
         "title": "Qirtas",
@@ -3621,7 +3621,7 @@
         "eligibleOn": "Student Life: eligible, {date}",
         "eligibleWaiting": "Waiting for Student Life’s answer on the GPA check.",
         "markEligible": "Student Life says eligible",
-        "resolution": "Executive Board resolution",
+        "resolution": "Executive Committee resolution",
         "appoint": "Appoint",
         "reviews": "Reviews",
         "recused": "recused",
@@ -3673,7 +3673,7 @@
           "membership": "Membership",
           "partnerships": "Partnerships",
           "media": "Media",
-          "council": "The Council",
+          "council": "The Board",
           "invitations": "Invitations",
           "announcements": "Announcements",
           "sundayPaper": "The Sunday Paper",
@@ -3681,7 +3681,7 @@
           "mediaLibrary": "Library",
           "petitions": "Petitions"
         },
-        "council": "The Council",
+        "council": "The Board",
         "media": "Media",
         "partnerships": "Partnerships",
         "membership": "Membership"
@@ -3965,7 +3965,7 @@
         "sending": "{count} invitations are being prepared. The draft appears in Resend → Broadcasts within a few minutes; send it from there."
       },
       "associateRequests": {
-        "title": "Requests for Associate membership",
+        "title": "Requests for non-voting membership",
         "empty": "No requests waiting.",
         "relations": {
           "faculty": "Faculty",
@@ -4071,7 +4071,7 @@
           "qirtas": "Qirtas",
           "word": "Daily word",
           "brief": "Morning brief (Diwan group)",
-          "council": "Council alerts (Diwan group)",
+          "council": "Board alerts (Diwan group)",
           "media": "Media alerts (Diwan group)",
           "membership": "Membership alerts (Diwan group)",
           "partnerships": "Partnerships alerts (Diwan group)",
@@ -4349,7 +4349,7 @@
       "noProgram": "The Society",
       "activity": "Activity",
       "what": "What you did",
-      "confirmNote": "An event lead or the Secretary confirms each entry. Shifts and event staffing are recorded for you.",
+      "confirmNote": "An event planner or the Secretary confirms each entry. Shifts and event staffing are recorded for you.",
       "log": "Log hours",
       "recordsTitle": "Your service",
       "noRecords": "No service recorded yet.",
@@ -4361,7 +4361,7 @@
         "rejected": "Not confirmed"
       },
       "certificatesTitle": "Your certificates",
-      "noCertificates": "Certificates appear here once the President and the Faculty Advisor have signed them.",
+      "noCertificates": "Certificates appear here once the President and the faculty adviser have signed them.",
       "revoked": "revoked",
       "year": {
         "section": "Your year",
@@ -4418,7 +4418,7 @@
       "linkedIn": "Add to LinkedIn",
       "qr": "Scan to check this certificate",
       "draftNote": {
-        "qalam": "A draft: it is issued once the Qalam lead and the Editor-in-Chief have both signed.",
+        "qalam": "A draft: it is issued once the Qalam Coordinator and the Editor-in-Chief have both signed.",
         "prize": "A draft: it is issued once the Editor-in-Chief and the President have both signed."
       },
       "otherEdition": "The other language’s edition",
@@ -4576,16 +4576,16 @@
           "options": {
             "access": {
               "open": "Open",
-              "rsvp": "RSVP",
+              "rsvp": "Booking",
               "private": "Private"
             }
           },
-          "purpose": "Anyone, within or outside the Society, may pitch; one page is enough. If the Council agrees, it goes on the semester calendar and the Director of Events picks a lead."
+          "purpose": "Anyone, within or outside the Society, may pitch; one page is enough. If the Board agrees, it goes on the semester calendar and the Director of Events picks a lead."
         },
         "media-release": {
           "title": "Media release",
           "action": "Sign a media release",
-          "preamble": "I agree that the AUIB Society of Arts and Letters may photograph, film and record me at the event or shoot below, and publish the result on its channels and in its archive. I understand that I can ask for anything showing me to be removed at any time, and that what is on the site will be hidden at once and taken down from the Society’s channels within two business days unless the request is declined with a reason. I am not paid for this. I will be credited by name unless I choose otherwise.",
+          "preamble": "I agree that the Iraqi Society of Arts and Letters may photograph, film and record me at the event or shoot below, and publish the result on its channels and in its archive. I understand that I can ask for anything showing me to be removed at any time, and that what is on the site will be hidden at once and taken down from the Society’s channels within two business days unless the request is declined with a reason. I am not paid for this. I will be credited by name unless I choose otherwise.",
           "fields": {
             "occasion": "The event or shoot",
             "on_date": "Date",
@@ -4605,7 +4605,7 @@
         "partnership-memorandum": {
           "title": "Partnership memorandum",
           "action": "Sign a partnership memorandum",
-          "preamble": "Made in good faith between the AUIB Society of Arts and Letters and the partner below; not a legal contract. Each side gives items and help, never payments. Both sides approve materials. Either side may end it with 14 days’ written notice; public commitments are honored. Both follow AUIB policy; the Society informs Student Life.",
+          "preamble": "Made in good faith between the Iraqi Society of Arts and Letters and the partner below; not a legal contract. Each side gives items and help, never payments. Both sides approve materials. Either side may end it with 14 days’ written notice; public commitments are honored. Both follow AUIB policy; the Society informs Student Life.",
           "fields": {
             "partner": "The partner",
             "dates": "Dates",
@@ -4616,7 +4616,7 @@
             "contacts": "Contacts",
             "purpose": "Purpose"
           },
-          "purpose": "For any partnership with shared branding or shared responsibility, approved by the Council. Signed by the President and the partner, each by typing their name."
+          "purpose": "For any partnership with shared branding or shared responsibility, approved by the Board. Signed by the President and the partner, each by typing their name."
         },
         "concern": {
           "title": "Concern",
@@ -4655,7 +4655,7 @@
         "qalam-mentor-agreement": {
           "title": "Qalam mentor agreement",
           "action": "Sign the Qalam mentor agreement",
-          "preamble": "I have completed Qalam training and read the Qalam Program Handbook and the safeguarding policy in the Policy Manual. I agree that I will never be alone with a student: two screened adults are in the room at all times, including breaks; that I will never meet a student one-to-one, in person or online; that I will contact students and families only through the school’s teacher, and will never ask for, give or use a student’s phone number, email or social media; that I will not message, call, friend or follow any student, in any app, before, during or after Qalam, and if a student contacts me I will not reply and will tell the Qalam lead; that I will give no lifts, make no visits, and give no gifts or favors to one student; that I will have no physical contact beyond a handshake the student offers; that I will make no remarks about appearance, keep off party politics, religion, sect and ethnicity, and keep no secrets with a student; that I will never photograph a student on my own phone, and will follow each student’s consent form; that I will collect work and give feedback only through the teacher or in the room, in sight of other adults; that if a student tells me something worrying, or I am worried about an adult, I will tell the Qalam lead the same day, or Student Life directly; and that I will follow the Code of Conduct at every moment. I understand that if I break any of these rules I will be stood down from Qalam at once while the matter is looked at.",
+          "preamble": "I have completed Qalam training and read the Qalam Program Handbook and the safeguarding policy in the Policy Manual. I agree that I will never be alone with a student: two screened adults are in the room at all times, including breaks; that I will never meet a student one-to-one, in person or online; that I will contact students and families only through the school’s teacher, and will never ask for, give or use a student’s phone number, email or social media; that I will not message, call, friend or follow any student, in any app, before, during or after Qalam, and if a student contacts me I will not reply and will tell the Qalam Coordinator; that I will give no lifts, make no visits, and give no gifts or favors to one student; that I will have no physical contact beyond a handshake the student offers; that I will make no remarks about appearance, keep off party politics, religion, sect and ethnicity, and keep no secrets with a student; that I will never photograph a student on my own phone, and will follow each student’s consent form; that I will collect work and give feedback only through the teacher or in the room, in sight of other adults; that if a student tells me something worrying, or I am worried about an adult, I will tell the Qalam Coordinator the same day, or Student Life directly; and that I will follow the Code of Conduct at every moment. I understand that if I break any of these rules I will be stood down from Qalam at once while the matter is looked at.",
           "fields": {
             "year": "Year",
             "role": "Role",
@@ -4663,17 +4663,17 @@
           },
           "options": {
             "role": {
-              "lead": "Qalam lead",
+              "lead": "Qalam Coordinator",
               "deputy": "Deputy",
               "mentor": "Mentor"
             }
           },
-          "purpose": "Every Qalam mentor, after training. Countersigned by the Qalam lead."
+          "purpose": "Every Qalam mentor, after training. Countersigned by the Qalam Coordinator."
         },
         "qalam-parent-consent": {
           "title": "Qalam parental consent",
           "action": "Give consent for Qalam",
-          "preamble": "I agree that my child may take part in Qalam, the summer program of Qirtas, the paper of the AUIB Society of Arts and Letters. Qalam is never filmed for Next Stop or any public video. On public channels, photos show no faces and name students by first name only. If published, the byline is the student’s first name, last initial and school; the full name appears only on the certificate. My child may stop at any time, and I may withdraw this consent at any time from your account or by telling the teacher. All contact with Qalam is through the teacher.",
+          "preamble": "I agree that my child may take part in Qalam, the summer program of Qirtas, the paper of the Iraqi Society of Arts and Letters. Qalam is never filmed for Next Stop or any public video. On public channels, photos show no faces and name students by first name only. If published, the byline is the student’s first name, last initial and school; the full name appears only on the certificate. My child may stop at any time, and I may withdraw this consent at any time from your account or by telling the teacher. All contact with Qalam is through the teacher.",
           "fields": {
             "student_first_name": "The student’s first name",
             "student_last_name": "The student’s family name",
@@ -4728,7 +4728,7 @@
         "parent-consent": {
           "title": "Parent’s consent for a member under 18",
           "action": "Give consent for a member under 18",
-          "preamble": "I agree that my child, an enrolled AUIB student, may be a member of the AUIB Society of Arts and Letters until they turn 18, on the terms in the Terms of Use, the Privacy Notice and the Code of Conduct. Members under 18 are covered by the Society’s safeguarding: no one-on-one meetings with adults, and a separate consent for any trip. My child may hold team roles but not a Council seat until 18. I may withdraw this consent at any time by writing to hello@auibsal.org.",
+          "preamble": "I agree that my child, an enrolled AUIB student, may be a member of the Iraqi Society of Arts and Letters until they turn 18, on the terms in the Terms of Use, the Privacy Notice and the Code of Conduct. Members under 18 are covered by the Society’s safeguarding: no one-on-one meetings with adults, and a separate consent for any trip. My child may hold team roles but not a Board seat until 18. I may withdraw this consent at any time by writing to hello@auibsal.org.",
           "fields": {
             "relationship": "Your relationship to the student",
             "photos": "Photos",
@@ -4957,7 +4957,7 @@
         "media": "Media",
         "partnerships": "Partnerships",
         "membership": "Membership",
-        "council": "The Council"
+        "council": "The Board"
       },
       "application": {
         "new": "You said you’re interested. The Secretary’s team will be in touch.",
@@ -4970,7 +4970,7 @@
       },
       "kinds": {
         "role": "Team role",
-        "event_team": "Event lead",
+        "event_team": "Event planner",
         "qalam_mentor": "Qalam mentor",
         "shift": "Shift",
         "audition": "Audition"
@@ -5030,7 +5030,7 @@
           "paper": "Once a month, on the first Sunday.",
           "news": "Announcements: openings, calls, elections, new episodes and productions.",
           "reminders": "The events you booked, your shifts, what you have to sign.",
-          "notices": "Your RSVPs, applications, decisions on your work, your account.",
+          "notices": "Your bookings, applications, decisions on your work, your account.",
           "word": "Each day’s word at 9:00 a.m."
         },
         "always": "Always",
@@ -5049,14 +5049,14 @@
         "officialName": "Your official name",
         "officialNameHint": "As on your papers, given at sign-up; the Director of Membership corrects it.",
         "officialNameIncomplete": "Part of your official name is missing. Write to the Director of Membership with your full name as on your papers, and they will add it.",
-        "shortName": "Your short name",
+        "shortName": "Your preferred name",
         "shortNameHint": "Shown on the site, your card and the menu. Signatures, certificates and letters use your full name.",
         "shortNames": {
           "father": "Your given and father’s names",
           "fourth": "Your given and family names"
         },
         "arabicForm": "The Arabic form of your titles",
-        "arabicFormHint": "How a title that names you reads in Arabic, on the Council page, the masthead, your card and letters.",
+        "arabicFormHint": "How a title that names you reads in Arabic, on the Board page, the masthead, your card and letters.",
         "arabicForms": {
           "unset": "Not chosen",
           "masculine": "Masculine (مدير)",
@@ -5112,7 +5112,7 @@
       "places": "{count, plural, one {One place} other {{n} places}}",
       "kinds": {
         "role": "Team role",
-        "event_team": "Event lead",
+        "event_team": "Event planner",
         "qalam_mentor": "Qalam mentor",
         "audition": "Audition"
       },
@@ -5159,7 +5159,7 @@
       "auditions": {
         "title": "Your auditions"
       },
-      "sentence": "Every open role in the Society, from Council seats to event teams, Qalam mentors and the Company’s auditions."
+      "sentence": "Every open role in the Society, from Board seats to event teams, Qalam mentors and the Company’s auditions."
     },
     "partnerJoin": {
       "title": "Partner with the Society",
@@ -5174,7 +5174,7 @@
       "contactRole": "Your role at the organization",
       "accept": "I sign this memorandum for {name}, and I may sign for it.",
       "receivedTitle": "Application received",
-      "waiting": "{name}’s application, signed on {date}, is with the Society. Once the Council approves it, {name}’s dashboard opens for you.",
+      "waiting": "{name}’s application, signed on {date}, is with the Society. Once the Board approves it, {name}’s dashboard opens for you.",
       "partneredTitle": "You are a partner",
       "partnered": "{name} is a partner of the Society. Its dashboard keeps its profile, guests and team.",
       "openDesk": "Open the dashboard",
@@ -5182,16 +5182,16 @@
       "memorandum": {
         "title": "Memorandum of Partnership",
         "yourOrganization": "your organization",
-        "one": "{name} and the AUIB Society of Arts and Letters agree to the partnership described above.",
-        "two": "Every partnership has a written memorandum, approved by the Council’s vote. This is that memorandum, once the Council approves it.",
+        "one": "{name} and the Iraqi Society of Arts and Letters agree to the partnership described above.",
+        "two": "Every partnership has a written memorandum, approved by the Board’s vote. This is that memorandum, once the Board approves it.",
         "three": "The Society does not accept sponsorship from political parties, religious or sectarian bodies, tobacco, alcohol or gambling businesses, or any sponsor that would compromise its independence.",
         "four": "Sponsors get acknowledgment, never editorial influence.",
         "five": "{name} verifies its own people on the platform, and only people who belong to it. What it turns on for itself and its guests, and what it publishes, waits for the Society’s approval.",
         "six": "Nothing is paid through the platform: the Society takes no online payments.",
         "yourOrganizationStart": "Your organization",
-        "society": "AUIB Society of Arts and Letters",
+        "society": "Iraqi Society of Arts and Letters",
         "dated": "Made on {date}",
-        "preamble": "This memorandum is made on {date} between the AUIB Society of Arts and Letters (“the Society”) and <name></name>, in Arabic <ar></ar> (“the Partner”).",
+        "preamble": "This memorandum is made on {date} between the Iraqi Society of Arts and Letters (“the Society”) and <name></name>, in Arabic <ar></ar> (“the Partner”).",
         "nameBlank": "name of the organization",
         "nameArBlank": "optional",
         "kindClause": "{name} is:",
@@ -5203,14 +5203,14 @@
         "forPartner": "For {name}",
         "role": "Signing as <blank></blank> of the organization.",
         "forSociety": "For the Society",
-        "presidentSigns": "The Council’s approval is recorded here once it votes.",
+        "presidentSigns": "The Board’s approval is recorded here once it votes.",
         "urlBlank": "https://"
       },
       "oneMembership": "You are the Society’s guest, and a guest is never on a partner’s team. Apply with your organization’s own address: sign out, then come back here.",
       "members": "Leading an AUIB club and already a member? Apply signed in as yourself: you stay a member, and the club’s dashboard opens beside Membership.",
       "kindOther": "What kind of organization",
       "stepTwo": "Step 2 of 2: the memorandum",
-      "guestNote": "You’re the Society’s guest now. Once the Council approves the partnership, this account becomes your organization’s, with the partner dashboard, and is no longer a guest’s.",
+      "guestNote": "You’re the Society’s guest now. Once the Board approves the partnership, this account becomes your organization’s, with the partner dashboard, and is no longer a guest’s.",
       "acceptFirst": "Agree to the memorandum above first."
     },
     "partnerDesk": {
@@ -5315,7 +5315,7 @@
       "pending": "Waiting for {name}",
       "pendingLine": "Your partner confirms that you belong to it; then you are its guest.",
       "applied": "{name} has applied to partner",
-      "appliedLine": "The application is with the Society until the Council votes on it.",
+      "appliedLine": "The application is with the Society until the Board votes on it.",
       "nothing": "No membership yet. Membership is for AUIB students; others join as a guest, by invitation from the Society or one of its partners.",
       "aboutPartners": "About our partners",
       "do": "What you can do",
@@ -5355,9 +5355,9 @@
         "unknown": "Something went wrong. Try again.",
         "one_membership": "This account already holds a membership of another kind. An account is one kind only: a member, a guest or a partner’s."
       },
-      "society": "The AUIB Society of Arts and Letters invites you as its guest: book places at events, submit work to Qirtas and carry a guest’s card.",
-      "associate": "The AUIB Society of Arts and Letters invites you to join as an Associate Member: come to events, submit work to Qirtas and carry the live membership card.",
-      "honorary": "The Council of the AUIB Society of Arts and Letters has voted to invite you to join as an Honorary Member.",
+      "society": "The Iraqi Society of Arts and Letters invites you as its guest: book places at events, submit work to Qirtas and carry a guest’s card.",
+      "associate": "The Iraqi Society of Arts and Letters invites you to make an account: book places at events, submit work to Qirtas and carry your live code.",
+      "honorary": "The Board of the Iraqi Society of Arts and Letters has voted to invite you to join as an Honorary Member.",
       "acceptClass": "Accept to join the Society."
     },
     "joint": {
@@ -5403,16 +5403,16 @@
     "station": {
       "title": "The Tour’s station",
       "closed": "The station is closed.",
-      "closedHint": "It opens only for a volunteer confirmed on a station shift, while the shift runs. Ask the event lead if you think you should be on one.",
+      "closedHint": "It opens only for a volunteer confirmed on a station shift, while the shift runs. Ask the event planner if you think you should be on one.",
       "step1": "1. Photograph the page",
       "photo": "The typed page",
       "step2": "2. Whose page it is",
       "byCard": "Scan a card",
-      "byRequest": "Associate request",
+      "byRequest": "Non-voting member request",
       "cardHint": "A Member’s card or a Guest card, shown live on the writer’s phone. A visitor 18 or older who isn’t an AUIB student makes a guest account first:",
       "guestLink": "Make a guest account",
-      "requestHint": "Faculty, staff and alumni send a request for Associate membership first; the page waits on it, private.",
-      "requestLink": "Request Associate membership",
+      "requestHint": "Faculty, staff and alumni send a request for non-voting membership first; the page waits on it, private.",
+      "requestLink": "Request non-voting membership",
       "requestEmail": "The email they gave in their request",
       "keep": "Keep the page",
       "kept": "Kept, private, as {reference}. Ready for the next page.",
@@ -5433,10 +5433,10 @@
       "page": "The page",
       "message": "What happened",
       "messageHint": "What you did, what you expected and what you saw. Don’t include passwords or anyone’s personal details.",
-      "signedIn": "Your account goes with the report, so the web lead can reply.",
+      "signedIn": "Your account goes with the report, so the Web Administrator can reply.",
       "replyTo": "Your email, for a reply (optional)",
       "send": "Send the report",
-      "sent": "Sent. Thank you: the web lead reads every report and fixes what they can.",
+      "sent": "Sent. Thank you: the Web Administrator reads every report and fixes what they can.",
       "failed": "That didn’t send. Try again in a moment.",
       "rate_limited": "You’ve sent several reports just now. Try again in a few minutes.",
       "admin": {
@@ -5446,7 +5446,7 @@
         "fixed": "Fixed",
         "close": "Close without a fix"
       },
-      "sentence": "Tell the web lead when something on the site is broken, wrong or hard to use."
+      "sentence": "Tell the Web Administrator when something on the site is broken, wrong or hard to use."
     },
     "esign": {
       "title": "Signing electronically",
@@ -5472,7 +5472,7 @@
         "merge_pending": "A merge request is already waiting for the Director of Membership.",
         "not_a_student_member": "Only a student Member can say they have left AUIB.",
         "unknown": "That didn’t work. Try again in a moment.",
-        "minor_associate": "Associate Members are 18 or older, so this can wait until you turn 18. The Director of Membership can help in the meantime."
+        "minor_associate": "Non-voting members are 18 or older, so this can wait until you turn 18. The Director of Membership can help in the meantime."
       },
       "auib": {
         "label": "Your AUIB address",
@@ -5482,7 +5482,7 @@
         "confirm": "Add the address",
         "merge": "Ask to merge the two accounts",
         "nowMember": "Done. You sign in with your AUIB address now, and you are a Member.",
-        "nowAssociate": "Done. You sign in with your AUIB address now, and you are an Associate Member."
+        "nowAssociate": "Done. You sign in with your AUIB address now, and you are a non-voting member."
       },
       "merge": {
         "label": "Your other account’s address",
@@ -5501,8 +5501,8 @@
         "graduated": "I graduated",
         "left": "I left without graduating",
         "cancel": "Cancel",
-        "confirm": "Become an Associate Member",
-        "done": "Done. You are an Associate Member now."
+        "confirm": "Become a non-voting member",
+        "done": "Done. You are a non-voting member now."
       }
     },
     "flow": {
@@ -5513,13 +5513,13 @@
         "interview": "Interview",
         "offer": "Offer",
         "callback": "Callback",
-        "councilVote": "The Council’s vote",
+        "councilVote": "The Board’s vote",
         "decision": "Decision",
         "withdrawn": "Withdrawn",
         "draft": "Draft, not sent"
       },
       "decisions": {
-        "accepted": "Decision: accepted, waiting for the Executive Board and Student Life",
+        "accepted": "Decision: accepted, waiting for the Executive Committee and Student Life",
         "appointed": "Decision: appointed",
         "approved": "Decision: approved",
         "cast": "Decision: cast",
@@ -5553,7 +5553,7 @@
         "openingAnyTime": "You hear back within 14 days.",
         "audition": "The cast list is posted on the site after callbacks; you hear back by email the same day.",
         "nomination": "The Elections Committee confirms the candidates once nominations close, {date}.",
-        "partner": "A decision at the Council’s next meeting, within 30 days."
+        "partner": "A decision at the Board’s next meeting, within 30 days."
       },
       "terms": {
         "title": "How it works",
@@ -5569,9 +5569,9 @@
           "decided": "The director and the Artistic Director cast together, after callbacks."
         },
         "partner": {
-          "who": "Other AUIB clubs, charities, partner schools and organizations outside AUIB. AUIB’s own offices are campus partners, not partners.",
+          "who": "Other AUIB clubs, charities, partner schools and organizations outside AUIB. AUIB’s own offices are university partners, not partners.",
           "what": "The partnership memorandum above, filled in and signed on the site.",
-          "decided": "The Council votes by resolution; the President then signs for the Society and the memorandum takes its MOU number.",
+          "decided": "The Board votes by resolution; the President then signs for the Society and the memorandum takes its MOU number.",
           "fees": "None: each side gives items and help, never payments."
         },
         "nomination": {
@@ -5613,7 +5613,7 @@
         "policies": "Policies"
       },
       "about": "About",
-      "council": "The Council",
+      "council": "The Board",
       "press": "Press",
       "partners": "Partners",
       "contact": "Contact",
@@ -5637,11 +5637,11 @@
         "linkedin": "LinkedIn"
       },
       "concern": "Raise a concern",
-      "recognition": "A registered student organization at the",
-      "address": "AUIB Society of Arts and Letters, c/o Office of Student Life, American University of Iraq – Baghdad, Airport Road, Baghdad, Iraq",
+      "recognition": "Iraqi Society of Arts and Letters. Registration pending.",
+      "address": "Iraqi Society of Arts and Letters, c/o Office of Student Life, American University of Iraq – Baghdad, Airport Road, Baghdad, Iraq",
       "paperless": "Paperless by default. Printed with purpose.",
       "pieces": "Each piece belongs to its writer, under the license shown on it.",
-      "copyright": "© {years} AUIB Society of Arts and Letters. All rights reserved.",
+      "copyright": "© {years} Iraqi Society of Arts and Letters. All rights reserved.",
       "help": "Help",
       "report": "Report a problem",
       "version": "Version {version}, build {build}",
@@ -5654,7 +5654,7 @@
     "home": {
       "metaTitle": "The paper and the pen",
       "title": "The paper and the pen.",
-      "lede": "A society for literature, theater and the arts at the American University of Iraq – Baghdad, under a line of al‑Mutanabbi.",
+      "lede": "The Iraqi Society of Arts and Letters publishes Qirtas, runs the Company, makes Next Stop and holds events all year, with chapters at Iraq’s universities.",
       "join": "Join the Society",
       "thisTerm": "Coming up",
       "allEvents": "The whole calendar",
@@ -5678,8 +5678,8 @@
         "keptBy": "Kept by the {seat}",
         "adopted": "Version {version} · Effective {date}",
         "effective": "Effective {date} · Version {version}, proposed",
-        "proposedFounding": "Version {version}, proposed until the Founding Meeting adopts it",
-        "proposedCouncil": "Version {version}, proposed until the Council adopts it",
+        "proposedFounding": "Version {version}, proposed until the founders’ meeting adopts it",
+        "proposedCouncil": "Version {version}, proposed until the Board adopts it",
         "other": {
           "ar": "العربية",
           "en": "English"
@@ -5763,7 +5763,7 @@
           "invite": "Invited only",
           "classes": {
             "member": "Members",
-            "associate": "Associate Members",
+            "associate": "Non-voting members",
             "honorary": "Honorary Members",
             "guest": "Guests"
           },
@@ -5849,7 +5849,7 @@
     },
     "journal": {
       "title": "Qirtas",
-      "lede": "AUIB’s paper of news, letters and art, in Arabic and English.",
+      "lede": "Iraq’s paper of news, letters, and art, in Arabic and English.",
       "calls": "Open calls",
       "noCalls": "No call is open at the moment.",
       "closes": "Closes {date}",
@@ -5922,7 +5922,7 @@
         "video": "Video",
         "games": "Games"
       },
-      "tagline": "AUIB’s paper of news, letters and art",
+      "tagline": "Iraq’s paper of news, letters, and art",
       "sections": "Sections",
       "editions": "Editions",
       "firstEdition": "The first pieces arrive with the News desk on November 15.",
@@ -5985,7 +5985,7 @@
           "original_music": "Original Music",
           "title_design": "Title Design"
         },
-        "closing": "Filmed on location at the American University of Iraq – Baghdad with the support of the Office of Student Life. A production of the AUIB Society of Arts and Letters.",
+        "closing": "Filmed on location at the American University of Iraq – Baghdad with the support of the Office of Student Life. A production of the Iraqi Society of Arts and Letters.",
         "captions": "Captions",
         "captionsFile": "{language} captions (WebVTT)",
         "watchLatest": "Watch the latest"
@@ -6105,14 +6105,14 @@
       "correctionsPolicy": "How Qirtas corrects its errors",
       "haven": {
         "title": "Haven",
-        "dek": "Dreams and memories · Edition 0, Qirtas’s pilot",
+        "dek": "Dreams and memories · Issue 0",
         "call": "Send a poem, a short story, a creative essay or an artwork, about a memory, a dream or both. Everything is read blind.",
         "submit": "Submit your work now."
       },
       "fromTheSocietyLede": "The Society’s notices, newest first: calls, openings, elections and results, and what changes.",
       "fromTheSocietyEmpty": "No notices yet.",
       "fromTheSocietyAll": "All notices",
-      "colophon": "Set in Ubuntu and Markazi Text. Written in Baghdad.",
+      "colophon": "Set in Kufam and Scheherazade New. Written across Iraq.",
       "deskEditor": "Edited by {name}",
       "submitLink": "Send your work",
       "callPage": {
@@ -6173,7 +6173,7 @@
         "parts": {
           "owner": {
             "title": "Who owns it",
-            "body": "Qirtas is the publication of the AUIB Society of Arts and Letters, a registered student organization at the American University of Iraq – Baghdad. No person or company owns a share of it."
+            "body": "Qirtas is the publication of the Iraqi Society of Arts and Letters, a registered student organization at the American University of Iraq – Baghdad. No person or company owns a share of it."
           },
           "money": {
             "title": "How it is paid for",
@@ -6190,7 +6190,7 @@
           },
           "standards": {
             "title": "The standards it keeps",
-            "body": "The Editorial Standards and Stylebook (SAL-EDT-01) sets out its ethics, sourcing, corrections and house style. Every News piece shows what kind of work it is and how to reach the editors.",
+            "body": "The Editorial Standards and Stylebook (ISAL-EDT-01) sets out its ethics, sourcing, corrections and house style. Every News piece shows what kind of work it is and how to reach the editors.",
             "link": "Editorial Standards and Stylebook"
           },
           "corrections": {
@@ -6240,21 +6240,21 @@
         },
         "events": {
           "title": "Events",
-          "body": "Events all year, at least one a month each semester, on one calendar: among them the Typewriter Tour in the spring club fair week and Second Chapter, a book drive and sale for a charity, at the fall club fair."
+          "body": "Events all year, at least one a month each semester, on one calendar: among them the Typewriter Tour in the spring club fair week and Books for Good, a book drive and sale for a charity, at the fall club fair."
         }
       },
       "run": {
         "open": {
           "title": "Open to every student",
-          "body": "Any enrolled AUIB student can join, with no audition. Faculty, staff and alumni join as Associate Members. Members who attended at least two events or general meetings in the past 12 months vote."
+          "body": "Any enrolled AUIB student can join, with no audition. Faculty, staff and alumni join as Non-voting members. Members who attended at least two events or general meetings in the past 12 months vote."
         },
         "council": {
-          "title": "A Council of nine",
-          "body": "Three officers, the President, Vice President and Secretary, and six directors, each with their own work. The Council meets monthly in the semester; every member is welcome at the general meetings, every two weeks."
+          "title": "A Board of nine",
+          "body": "Three officers, the President, Vice President and Secretary, and six directors, each with their own work. The Board meets monthly in the semester; every member is welcome at the general meetings, every two weeks."
         },
         "elections": {
           "title": "Elections",
-          "body": "Members elect the officers by secret ballot, online or at the meeting; a winner needs a majority of the votes cast, or the top two go to a runoff. Qirtas’s staff elect its Editor-in-Chief; the President appoints the other directors after an open call, with the Executive Board’s approval. The first elections are in October 2027, then every April."
+          "body": "Members elect the officers by secret ballot, online or at the meeting; a winner needs a majority of the votes cast, or the top two go to a runoff. Qirtas’s staff elect its Editor-in-Chief; the President appoints the other directors after an open call, with the Executive Committee’s approval. The first elections are in October 2027, then every April."
         },
         "editors": {
           "title": "Editors decide the paper",
@@ -6262,11 +6262,11 @@
         },
         "money": {
           "title": "No money of its own",
-          "body": "The Society holds no budget, no account and no money, and charges no dues. The Office of Student Life provides what it needs, and sponsors give in kind. Money collected for a charity, at Second Chapter or elsewhere, belongs to the charity: every dinar goes to it."
+          "body": "The Society holds no budget, no account and no money, and charges no dues. The Office of Student Life provides what it needs, and sponsors give in kind. Money collected for a charity, at Books for Good or elsewhere, belongs to the charity: every dinar goes to it."
         },
         "process": {
           "title": "Fair process",
-          "body": "No one is removed from a role without notice and a hearing. Removal takes a two-thirds vote of the Council, or of a members’ meeting for an officer."
+          "body": "No one is removed from a role without notice and a hearing. Removal takes a two-thirds vote of the Board, or of a members’ meeting for an officer."
         },
         "rules": {
           "title": "Written rules",
@@ -6280,7 +6280,7 @@
         "fair": "Its first table at the club fair.",
         "fall": "Registered again for the fall, at the fall club fair.",
         "launch": "auibsal.org launches; joining and sending work to Qirtas open.",
-        "founding": "The Founding Meeting, where members adopt the Constitution and Bylaws."
+        "founding": "The founders’ meeting, where members adopt the Constitution and Bylaws."
       },
       "spring2026": "Spring 2026",
       "verseTranslation": "The horses, the night and the desert know me, and the sword, the lance, the paper and the pen.",
@@ -6294,7 +6294,7 @@
       },
       "numbersNote": "Counted by the site from its own records.",
       "independenceTitle": "Independence",
-      "independence": "The AUIB Society of Arts and Letters is a registered student organization at the American University of Iraq – Baghdad. Its views and publications are its own and not those of the University.",
+      "independence": "The Iraqi Society of Arts and Letters is a registered student organization at the American University of Iraq – Baghdad. Its views and publications are its own and not those of the University.",
       "verseFirst": "الخيلُ والليلُ والبيداءُ تعرفني",
       "verseSecond": "والسيفُ والرمحُ والقرطاسُ والقلمُ",
       "paper": {
@@ -6314,7 +6314,7 @@
         },
         "need": {
           "title": "Print to the need",
-          "body": "Only what is confirmed: the RSVP count plus 10 percent, or the number asked for; booklets in multiples of four pages."
+          "body": "Only what is confirmed: the booking count plus 10 percent, or the number asked for; booklets in multiples of four pages."
         },
         "editions": {
           "title": "Paper for Editions",
@@ -6322,7 +6322,7 @@
         },
         "reuse": {
           "title": "Reuse",
-          "body": "No single-use decorations; books go round again through Second Chapter; trips share rides."
+          "body": "No single-use decorations; books go round again through Books for Good; trips share rides."
         },
         "days": {
           "title": "The days it marks",
@@ -6412,19 +6412,19 @@
           "can": "also vote, online or in person, and stand for office"
         },
         "associate": {
-          "name": "Associate Member",
+          "name": "Non-voting member",
           "if": "are AUIB faculty, staff or an alum",
           "can": "take part as a friend of the Society (no vote, no office)"
         },
         "honorary": {
           "name": "Honorary Member",
-          "if": "are voted by the Council for outstanding contribution",
+          "if": "are voted by the Board for outstanding contribution",
           "can": "join us as an honored friend (no vote)"
         }
       },
       "associateRequest": {
         "title": "Faculty, staff and alumni",
-        "lede": "Associate membership is for AUIB faculty, staff and alumni 18 or older; the Director of Membership approves alumni."
+        "lede": "Non-voting membership is for AUIB faculty, staff and alumni 18 or older; the Director of Membership approves alumni."
       },
       "otherWaysLine": "Faculty, staff, alumni, guests and partners join another way.",
       "otherWays": {
@@ -6483,12 +6483,12 @@
       "title": "Press kit",
       "lede": "The Society’s name, logos and colors, for partners and the press.",
       "nameTitle": "Our name",
-      "name": "“AUIB Society of Arts and Letters” in full on first use in formal documents; then “the Society” or “SAL”. Never “the club”.",
-      "programLine": "Endorsed programs carry the line “a Society of Arts and Letters program”.",
+      "name": "“Iraqi Society of Arts and Letters” in full on first use in formal documents; then “the Society”. Never “the club”, and never a short form in public copy.",
+      "programLine": "Endorsed programs carry the line “an Iraqi Society of Arts and Letters program”.",
       "aboutTitle": "About the Society",
-      "about": "The AUIB Society of Arts and Letters is a student society at the American University of Iraq – Baghdad. Its mission is to cultivate a culture of literature and creative expression across AUIB.",
+      "about": "The Iraqi Society of Arts and Letters is a student society at the American University of Iraq – Baghdad. Its mission is to cultivate a culture of literature and creative expression across AUIB.",
       "logosTitle": "Logos",
-      "logosNote": "Use the files exactly as supplied. Never stretch, recolor, rotate, re-break the wordmark lines, add effects or shadows, or put the crimson symbol on ink. Where the AUIB logo appears it leads, and the SAL lockup follows at equal or smaller height.",
+      "logosNote": "Use the files exactly as supplied, in the piece’s language. Never stretch, recolor, rotate, retype or rearrange them, set them on one line, add effects or shadows, put anything on the Bookmark, or put lapis or any brand color on ink.",
       "download": "Download SVG",
       "logos": {
         "horizontal": "Horizontal lockup",
@@ -6558,7 +6558,7 @@
       "empty": "Our first partnerships are being agreed. They will appear here once signed.",
       "visit": "Visit {name}",
       "workTitle": "Work with us",
-      "work": "Clubs, departments, charities and cultural organizations apply here and sign the memorandum by name; the Society’s Council votes on each. Sponsors are acknowledged and never have editorial influence.",
+      "work": "Clubs, departments, charities and cultural organizations apply here and sign the memorandum by name; the Society’s Board votes on each. Sponsors are acknowledged and never have editorial influence.",
       "apply": "Apply to partner",
       "teamSignIn": "Partner team sign in",
       "gets": {
@@ -6584,8 +6584,8 @@
         }
       },
       "secondChapter": {
-        "title": "Second Chapter",
-        "body": "Second Chapter is our book drive and sale for a charity, at the fall club fair, from October 2027. Books find new readers, and what the sale raises goes to the charity, never to the Society. The Director of Partnerships chooses the charity and runs it with them."
+        "title": "Books for Good",
+        "body": "Books for Good is our book drive and sale for a charity, at the fall club fair, from October 2027. Books find new readers, and what the sale raises goes to the charity, never to the Society. The Director of Partnerships chooses the charity and runs it with them."
       },
       "groups": {
         "clubs": "Clubs",
@@ -6631,7 +6631,7 @@
       "letterRevoked": "This service letter was withdrawn on {date}.",
       "letterSignedBy": "Written on this website by the Director of Membership.",
       "signedBy": {
-        "qalam": "Signed on this website by the Qalam lead and the Editor-in-Chief.",
+        "qalam": "Signed on this website by the Qalam Coordinator and the Editor-in-Chief.",
         "prize": "Signed on this website by the Editor-in-Chief and the President."
       },
       "tooMany": "Too many checks from here in a short time. Try again in ten minutes.",
@@ -6690,7 +6690,7 @@
       "asList": "See the productions as a list"
     },
     "institutions": {
-      "campusPartners": "Campus partners",
+      "campusPartners": "University partners",
       "coSponsoredBy": "Co-sponsored by",
       "thanksTo": "Thanks to"
     },
@@ -6833,10 +6833,10 @@
       "emailForPaper": "Your address for the Sunday Paper"
     },
     "governance": {
-      "title": "The Council",
-      "lede": "The Council, what the Society has adopted, and whom members elected.",
-      "council": "The Council",
-      "councilEmpty": "The Council appears here once its members hold their roles.",
+      "title": "The Board",
+      "lede": "The Board, what the Society has adopted, and whom members elected.",
+      "council": "The Board",
+      "councilEmpty": "The Board appears here once its members hold their roles.",
       "resolutions": "Resolutions about partners and documents",
       "resolutionsEmpty": "No resolutions about partners or documents have been adopted yet. Members read every adopted resolution in their account.",
       "votes": "{for} for, {against} against, {abstain} abstaining",
@@ -6844,7 +6844,7 @@
       "electionsEmpty": "Results appear here once the Elections Committee publishes them.",
       "turnout": "{counted} ballots from {eligible} eligible voters",
       "reopened": "Re-open nominations: the office will be filled again",
-      "rules": "How the Council works and how elections run is set out in the Constitution and the Bylaws.",
+      "rules": "How the Board works and how elections run is set out in the Constitution and the Bylaws.",
       "documents": "Read the documents",
       "seats": {
         "president": "President",
@@ -6870,16 +6870,16 @@
       },
       "seatOpen": "Open",
       "body": {
-        "council": "The Council",
+        "council": "The Board",
         "general": "A general meeting",
         "annual": "The Annual Meeting",
         "special": "A special meeting",
-        "founding": "The Founding Meeting"
+        "founding": "The founders’ meeting"
       }
     },
     "personalEmail": {
       "title": "Confirm your personal email",
-      "lede": "Press the button to confirm this address as your personal email with the AUIB Society of Arts and Letters.",
+      "lede": "Press the button to confirm this address as your personal email with the Iraqi Society of Arts and Letters.",
       "button": "Confirm the address",
       "done": "Confirmed. The Society will use this address after you graduate.",
       "invalid": "This link has expired or was used. Send a new one from Profile.",
@@ -6896,9 +6896,9 @@
     },
     "company": {
       "season": "The first season",
-      "seasonPlan": "A staged reading in fall 2027 and a full production in spring 2028, set by the Council once the Artistic Director is appointed.",
+      "seasonPlan": "A staged reading in fall 2027 and a full production in spring 2028, set by the Board once the Artistic Director is appointed.",
       "openingTitle": "The Artistic Director",
-      "openingBody": "The Company is looking for its Artistic Director, the Council seat that leads it. Read the opening and apply.",
+      "openingBody": "The Company is looking for its Artistic Director, the Board seat that leads it. Read the opening and apply.",
       "productions": "Plays",
       "by": "By {playwright}",
       "auditions": "Auditions",
@@ -6948,12 +6948,12 @@
       "words": "Words we use",
       "wordsLede": "The Society’s own words, and what each one means.",
       "report": "Report a problem",
-      "reportLine": "Something on the site not working? Tell the web lead.",
+      "reportLine": "Something on the site not working? Tell the Web Administrator.",
       "contact": "Contact",
       "items": [
         {
           "q": "Who can join the Society?",
-          "a": "Every AUIB student: students in a degree, and students in the English Language Academy on the way to one. Faculty, staff and alumni join as Associate Members; everyone else 18 or older can make a guest account."
+          "a": "Every AUIB student: students in a degree, and students in the English Language Academy on the way to one. Faculty, staff and alumni join as Non-voting members; everyone else 18 or older can make a guest account."
         },
         {
           "q": "Are there dues?",
@@ -6965,22 +6965,22 @@
         },
         {
           "q": "I’m not an AUIB student. Can I take part?",
-          "a": "Yes, as a guest: you can RSVP to open events and submit work to Qirtas in any section but Games. Faculty, staff and alumni can ask for Associate membership on the Join page."
+          "a": "Yes, as a guest: you can book places at open events and submit work to Qirtas in any section but Games. Faculty, staff and alumni can ask for non-voting membership on the Join page."
         },
         {
-          "q": "What’s the difference between a Member, an Associate and a guest?",
-          "a": "Members are AUIB students: they vote, hold office and can win the Mutanabbi Prize. Associates (faculty, staff and alumni) and guests come to events and write, but don’t vote."
+          "q": "What’s the difference between a Member, a non-voting member and a guest?",
+          "a": "Members are AUIB students: they vote, hold office and can win the Mutanabbi Prize. Non-voting members (faculty, staff and alumni) and guests come to events and write, but don’t vote."
         },
         {
           "q": "I’m under 18. Can I join?",
           "a": "Yes, if you’re an AUIB student. A parent gives consent once by a link we email them; until then your account stays private."
         },
         {
-          "q": "How do I RSVP to an event?",
-          "a": "Open the event on Events and choose RSVP. Its confirmation stays on the page and comes by email; if it’s full, you join the waitlist."
+          "q": "How do I book a place at an event?",
+          "a": "Open the event on Events and choose Book a place. Its confirmation stays on the page and comes by email; if it’s full, you join the waitlist."
         },
         {
-          "q": "How do I cancel an RSVP?",
+          "q": "How do I cancel a booking?",
           "a": "Open the event, or Your account → Calendar, and choose Cancel before it starts. Your place goes to the next person on the waitlist."
         },
         {
@@ -7035,10 +7035,10 @@
       "terms": [
         {
           "term": "The Society",
-          "meaning": "The AUIB Society of Arts and Letters (SAL), AUIB’s student organization for literature and the arts."
+          "meaning": "The Iraqi Society of Arts and Letters (the Society), AUIB’s student organization for literature and the arts."
         },
         {
-          "term": "The Council",
+          "term": "The Board",
           "meaning": "The Society’s nine elected and appointed seats: the President, the Vice President, the Secretary and six directors."
         },
         {
@@ -7051,7 +7051,7 @@
         },
         {
           "term": "Qirtas",
-          "meaning": "AUIB’s paper of news, letters and art, published by the Society on the site."
+          "meaning": "Iraq’s paper of news, letters, and art, published by the Society on the site."
         },
         {
           "term": "Edition",
@@ -7078,7 +7078,7 @@
           "meaning": "Where anyone types six words on a typewriter, for the Society’s six-word pages."
         },
         {
-          "term": "Second Chapter",
+          "term": "Books for Good",
           "meaning": "The Society’s used-book drive: books are reused, not thrown away."
         },
         {
@@ -7086,8 +7086,8 @@
           "meaning": "The Society’s Telegram bot, for reminders and the members’ group."
         },
         {
-          "term": "Member, Associate, Honorary Member, Guest",
-          "meaning": "The four classes: AUIB students; faculty, staff and alumni; those the Council honors; everyone else."
+          "term": "Member, non-voting member, Honorary Member, Guest",
+          "meaning": "The four classes: AUIB students; faculty, staff and alumni; those the Board honors; everyone else."
         },
         {
           "term": "Get involved",
@@ -7095,7 +7095,7 @@
         },
         {
           "term": "The Register",
-          "meaning": "The private list of members, seen only by the Executive Board and the Director of Membership."
+          "meaning": "The private list of members, seen only by the Executive Committee and the Director of Membership."
         },
         {
           "term": "The Mutanabbi Prize",
@@ -7113,7 +7113,7 @@
       "fonts": "Fonts",
       "icons": "Icons",
       "software": "Software",
-      "rights": "The site’s own code and design are the AUIB Society of Arts and Letters’; all rights reserved."
+      "rights": "The site’s own code and design are the Iraqi Society of Arts and Letters’s; all rights reserved."
     },
     "studentLifeWeek": {
       "title": "Next week’s events",
@@ -7145,7 +7145,7 @@
     },
     "howRun": {
       "title": "How it’s run",
-      "lede": "Who may join, how the Council is chosen, and the rules the Society keeps."
+      "lede": "Who may join, how the Board is chosen, and the rules the Society keeps."
     },
     "history": {
       "title": "History",
@@ -7157,7 +7157,7 @@
     },
     "people": {
       "title": "Our people",
-      "lede": "Each department’s team, under the Council seat it answers to.",
+      "lede": "Each department’s team, under the Board seat it answers to.",
       "departments": {
         "eic": "Qirtas",
         "media_director": "Media",
