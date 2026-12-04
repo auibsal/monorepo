@@ -8,8 +8,8 @@ export const ConsoleNote = () => {
   useEffect(() => {
     console.info(
       `%c${project.motto.ar}%c\n${project.motto.en}\n\nReading the source? It is open: ${project.repoUrl}\nWrite with us: ${project.url}/join`,
-      "font: bold 20px Ubuntu, sans-serif; color: #9c213e;",
-      "font: 13px Ubuntu, sans-serif;"
+      "font: 20px Kufam, sans-serif; color: #1d3c78;",
+      "font: 13px Kufam, sans-serif;"
     );
   }, []);
   return null;

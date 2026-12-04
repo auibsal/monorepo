@@ -1,6 +1,6 @@
 Use this system for anything that carries the Society's name: screens, posts, documents, video and print, in Arabic, Sorani, Badini and English. The Society sounds like a well-read friend: warm, precise and never grand. It looks like the best-made page in the country: wide margins, clear type, one lapis mark.
 
-This is ISAL-MED-02, Brand and Identity, Version 1, in short: approved by the President on Sunday, November 29, 2026, adopted by the Board at its next meeting, and switched off on the site until the owner turns it on (the switch is `brand` in `@repo/config`; until then the site wears the first brand). The full guide is the design system's Guide, in the Diwan at /diwan/media/design (`packages/brand/guide`), and the PDF in four editions. Where it is silent, the standard it names decides: USWDS and WCAG 2.2 AA for screens, the W3C Design Tokens format, Canada's Federal Identity Program for multilingual signs, Chicago and AP for writing, PDF/UA for documents, FOGRA39 for print, C2PA for photos, the DCMP Captioning Key for video.
+This is ISAL-MED-02, Brand and Identity, Version 1, in short: approved by the President on Sunday, November 29, 2026, adopted by the Board at its next meeting, and the site's brand since the President turned it on on Friday, December 4, 2026 (`brand` in `@repo/config`). The live copy is the Design System "Iraqi Society of Arts and Letters"; this package is rebuilt from it, and changes go there first. The full guide is the design system's Guide, in the Diwan at /diwan/media/design (`packages/brand/guide`), and the PDF in four editions. Where it is silent, the standard it names decides: USWDS and WCAG 2.2 AA for screens, the W3C Design Tokens format, Canada's Federal Identity Program for multilingual signs, Chicago and AP for writing, PDF/UA-1 for documents, PSO Uncoated v3 (FOGRA52) for print, C2PA for photos, the DCMP Captioning Key for video.
 
 ## The idea
 
@@ -15,7 +15,7 @@ Iraq, all of it: every layer, every region, every language, told plainly. Four t
 - "Iraqi Society of Arts and Letters" on first formal use; then "the Society". Never "the club", never a short form in public copy. "ISAL" appears only in codes (ISAL-MED-02, ISAL-GOV-01).
 - Arabic «الجمعيةُ العراقيةُ للفنونِ والآدابِ» (the filed name, with its diacritics in the logo and the seal); Sorani «کۆمەڵەی عێراقی بۆ هونەر و ئەدەب»; Badini «کۆمەلا عێراقی بۆ هونەر و ئەدەب».
 - Online everywhere: @theiraqisal and theiraqisal.org (the site moves when the domain is bought: `domain` in `@repo/config`).
-- The parts keep their names: Qirtas («قرطاس»), the Company, Next Stop, the Diwan, Hudhud, Six Words, the Typewriter Tour and Second Chapter. A chapter is "[University] Chapter" or "[City] Chapter".
+- The parts keep their names: Qirtas («قرطاس»), the Company, Next Stop, the Diwan, Hudhud, Six Words, the Typewriter Tour and Books for Good. A chapter is "[University] Chapter" or "[City] Chapter".
 - The legal line until registration: "Iraqi Society of Arts and Letters. Registration pending."
 
 ## The logo
@@ -29,7 +29,7 @@ Iraq, all of it: every layer, every region, every language, told plainly. Four t
 ## Color
 
 - **Lapis #1D3C78** for everything Society-wide: the logo, the site, Join, the Board, governance, finance and chapters.
-- One committee color per part: Editorial clay #A65A33 (Qirtas, the Mutanabbi Prize, Qalam), Artistic crimson #9C213E (the Company), Media teal #1F6F6B (Next Stop), Events green #2F6B45, Membership ochre #8A6420 (the Typewriter Tour), Partnerships plum #6B3A5E (Second Chapter). One piece, one color; a part's pages carry its color as a thin bar at the top.
+- One committee color per part: Editorial clay #A65A33 (Qirtas, the Mutanabbi Prize, Qalam), Artistic crimson #9C213E (the Company), Media teal #1F6F6B (Next Stop), Events green #2F6B45, Membership ochre #8A6420 (the Typewriter Tour), Partnerships plum #6B3A5E (Books for Good). One piece, one color; a part's pages carry its color as a thin bar at the top.
 - Every color is a USWDS grade scale, 5 to 90 (`assets/isal/tokens.json`, W3C Design Tokens): grades 50 apart pass 4.5:1. Tints (5–20) are grounds behind ink text, never text.
 - One gray scale: white (the page), paper #F5F2EE (reading grounds), stone #E2DDD6 (hairlines only), ash #5C6568 (secondary text), ink #273236 (text and the footer).
 - Dark mode turns the scale over: the page #141A1D, text #ECE8E1, secondary #A3ACAF, links lapis-20 #B1C9F2. Paper things (certificates, letters, the card) stay light. **No brand color ever sits on ink.**
@@ -38,12 +38,13 @@ Iraq, all of it: every layer, every region, every language, told plainly. Four t
 
 ## Type
 
-- **Kufam** for everything the Society writes, in every language: Regular 400 for headlines and text (Kufam has no Light), Medium 500 for labels, Bold 700 only in the logo, the Qirtas nameplate and emphasis inside a sentence.
+- **Kufam** for everything the Society writes, in every language: Regular 400 for headlines and text (Kufam has no Light), Medium 500 for labels, Bold 700 only in the logo, the Qirtas nameplate and the parts' wordmarks.
 - **Scheherazade New** only for the body of Qirtas's pieces, 10–15% larger than the Kufam beside it.
-- **Ubuntu Mono** for codes only. **Mrs Saint Delafield** (English) and **Noto Nastaliq Urdu** (Arabic, Sorani, Badini) for signatures only.
+- **Ubuntu Mono** for codes only. **Mrs Saint Delafield** (English) and **Aref Ruqaa** (Arabic, Sorani, Badini) for signatures only.
 - Headlines stand alone, in one color, sentence case: no kicker or label above them, no exclamation mark. Labels are small tracked capitals, never in Arabic script.
 - Arabic, Sorani and Badini about 10% larger than Latin beside them; never tracked, no italic, no manual tatweel; Latin digits.
-- Retired: Ubuntu, Ubuntu Arabic, Markazi Text and Aref Ruqaa.
+- Line heights, the same in all four languages: 1.15 for headlines, 1.6 for Kufam text, 1.85 for Scheherazade New.
+- Not in the brand: Ubuntu, Ubuntu Arabic, Markazi Text and Noto Nastaliq Urdu.
 
 ## Layout and shape
 

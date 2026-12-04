@@ -1,9 +1,9 @@
 import { cn } from "@repo/brand/lib/utils";
 import {
+  Aref_Ruqaa,
   Kufam,
   Mrs_Saint_Delafield,
-  Noto_Nastaliq_Urdu,
-  Scheherazade_New,
+    Scheherazade_New,
   Ubuntu_Mono,
 } from "next/font/google";
 
@@ -13,8 +13,9 @@ import {
  * Medium 500 for labels, Bold 700 for emphasis inside a sentence and the
  * Qirtas nameplate; Kufam has no Light); Scheherazade New for the body of
  * Qirtas's pieces only; Ubuntu Mono for codes only; and two hands for
- * signatures, Mrs Saint Delafield (English) and Noto Nastaliq Urdu
- * (Arabic, Sorani and Badini), never preloaded.
+ * signatures, Mrs Saint Delafield (English) and Aref Ruqaa
+ * (Arabic, Sorani and Badini: Ruqʿa, Iraq's everyday hand, with every
+ * Kurdish letter), never preloaded.
  *
  * The app loads this file in place of fonts.ts under ISAL-MED-02
  * (@repo/config `brand`; apps/web/next.config.ts aliases `@repo/brand/lib/fonts`),
@@ -51,11 +52,11 @@ const signature = Mrs_Saint_Delafield({
   weight: "400",
 });
 
-const signatureArabic = Noto_Nastaliq_Urdu({
+const signatureArabic = Aref_Ruqaa({
   display: "swap",
   preload: false,
   subsets: ["arabic"],
-  variable: "--font-nastaliq",
+  variable: "--font-ruqaa",
   weight: "400",
 });
 

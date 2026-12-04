@@ -12,12 +12,11 @@ Branch: `claude/new-session-qosn60`, one pull request per prompt.
 
 ## Open
 
-- [ ] **ISAL-MED-02, when the owner turns it on:** set `"brand": "isal"`
-  in `packages/config/project.json` and deploy. Afterwards, one pull
-  request retires the first brand: the `sal` branches of `brand`, the
-  `--sal-*` palette and the first brand's faces in `fonts.ts` (fonts-isal.ts takes its place), `assets/logos/sal-*`, the
-  guilloche, `assets/mascot/*` (keeping `isal/`), and the first brand's
-  bullets in AGENTS.md; `messages/isal` folds into the messages.
+- [ ] **Retire the first brand** (ISAL-MED-02 is on): one pull request
+  removes the `sal` branches of `brand`, the `--sal-*` palette and the
+  first brand's faces in `fonts.ts` (fonts-isal.ts takes its place),
+  `assets/logos/sal-*`, the guilloche, `assets/mascot/*` (keeping `isal/`),
+  the first brand's bullets in AGENTS.md and the empty `messages/isal`.
 - [ ] **ISAL-MED-02 follow-ups:** Sorani (`/ckb`) and Badini (`/kmr`)
   editions of the site (the language list names them once enabled); the
   chapter on the card once chapters are in the register; the domain moves
@@ -54,6 +53,9 @@ Branch: `claude/new-session-qosn60`, one pull request per prompt.
   the plan in prompt 26's report.
 - [ ] **Record pages** for requests to Student Life and disclosures, which
   still open on their lists (decisions.md, The site: One record page).
+- [ ] **Arabic share images:** Satori lays out each Arabic word by its
+  unjoined width, so the gaps between words in `/ar/og` are uneven; shape
+  the line before drawing it.
 - [ ] **Autosave** on the remaining long forms (an event's sections, a
   piece's text, an opening), with `useAutosave` as the announcement editor
   and the Edition call form use it.
@@ -81,6 +83,9 @@ as it is; decisions.md is the target. Each item cites its section.
   Bylaws acceptance (`membership-acceptance`). The class no longer comes
   from the address; the short name becomes the preferred name, per
   language; Associate and Guest are no longer classes.
+  Until then the copy names the old Associate class by who it is for
+  (faculty, staff and alumni) and calls its record an account, since
+  decisions.md retires the class with no replacement term.
 - [ ] **Chapters in the menu:** Events · Qirtas · The Company · Next Stop ·
   Chapters · Get involved · About, with Join (decisions.md, The site: The
   menu), and the chapters' data (place, letter, charter, standing,
@@ -91,11 +96,8 @@ as it is; decisions.md is the target. Each item cites its section.
   Qirtas's copies sold at cost, both only once the Society is registered
   (decisions.md, Money and needs; The site: The Diwan). Until then the
   site keeps "Money: none".
-- [ ] **Retired names** (decisions.md, Retired names): the first brand's
-  names in `RETIRED_WITH_THE_SWITCH` (`lib/data/retired-names.ts`) leave
-  the copy with the switch; `bun run check:switch` lists them and must
-  pass before `brand` turns to "isal". Each new chapter's code joins the
-  document families (`lib/api/notion/rules.ts` and
+- [ ] **Retired names** (decisions.md, Retired names): each new chapter's
+  code joins the document families (`lib/api/notion/rules.ts` and
   `governance.society_documents`) when the chapter is chartered.
 - [ ] **The media release without email** (decisions.md, Documents,
   agreements and records: Signatures; Next Stop's shoots): a signer with

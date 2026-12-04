@@ -5,11 +5,11 @@ A well-read friend: warm, precise and never grand, in four languages.
 | Write | Not |
 | --- | --- |
 | We would love you to join us. | An AMAZING opportunity!!! |
-| Tuesday, December 1, 6:00 p.m., [Room]. | Soon, somewhere on campus. |
+| Tuesday, December 1, 6:00 p.m., [Place]. | Soon, somewhere. |
 | A paper read blind and printed with care. | Iraq's premier literary institution. |
 | Bring a book you love and someone who hasn't read it. | Don't miss out! |
 
-- **Principles:** warm, not gushing; confident, not grand; playful about ideas, never about people. Concrete: a day, a time, a place, a link. Plain language at an eighth-grade level or lower. Membership is never called free; event pages say "Free admission" where true. No emoji, no exclamation marks in headlines. Short, plain titles.
+- **Principles:** warm, not gushing; confident, not grand; playful about ideas, never about people. Concrete: a day, a time, a place, a link. Plain language at an eighth-grade level or lower. Membership is never called free; event pages say "Free admission" where true. The button is "Book a place". No emoji, no exclamation marks in headlines. Short, plain titles.
 - **Four languages, one per piece:** Modern Standard Arabic for the site, documents, emails, certificates and Qirtas; Iraqi Arabic only where the Society chats (Hudhud's chats, captions and stories, the members' group, signs at the door); Sorani and Badini in their formal written standard, everyday Sorani and Badini where the Society chats; English is American, with no exceptions.
 - Never two registers or two languages in one message; posts and messages go to each person in the language they chose; partners with Arabic or Kurdish names are named in their own language first. The languages desk checks every page, document and message in its language.
 
@@ -21,8 +21,8 @@ English: the Chicago Manual of Style with Merriam-Webster (AP for Qirtas's news,
 | --- | --- | --- |
 | Dates | Tuesday, December 1 | الثلاثاء 1 كانون الأول |
 | Times | 6:00 p.m., Baghdad time | 6:00 م بتوقيت بغداد |
-| Numbers | words through one hundred, numerals from 101; numerals in tables | the same, with Latin digits |
-| Codes | ISAL-MED-02 · F-14 | the same, in Latin letters |
+| Numbers | words for zero through nine, numerals from 10; numerals in dates, times, tables and codes | the same, with Latin digits |
+| Codes | ISAL-MED-02 · LTR-2027-001 | the same, in Latin letters |
 
 ## Names and words
 

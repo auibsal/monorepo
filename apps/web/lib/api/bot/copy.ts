@@ -87,7 +87,7 @@ const en = {
     readPaper: "Read it",
     remindersOff: "Reminders here: off",
     remindersOn: "Reminders here: on",
-    rsvp: "RSVP",
+    rsvp: "Book a place",
     rules: "Code of Conduct",
     send: "Send your work",
     site: "auibsal.org",
@@ -109,7 +109,7 @@ const en = {
     word: "Play today's word",
   },
   description:
-    "Hudhud, the messenger of the AUIB Society of Arts and Letters. Events and RSVPs, Qirtas, a daily word, and your Society notices, all in Telegram.",
+    "Hudhud, the messenger of the Iraqi Society of Arts and Letters. Events and booking, Qirtas, a daily word, and your Society notices, all in Telegram.",
   eventMissing:
     "I couldn't find that event. It may have been moved or canceled.",
   eventsNone:
@@ -117,12 +117,12 @@ const en = {
 
   // Events
   eventsTitle: "<b>Coming up</b>",
-  full: "Full: an RSVP joins the waitlist",
+  full: "Full: a booking joins the waitlist",
   generic: "Something went wrong on my side. Try again in a minute.",
   going: "You have a place.",
 
   greeting: (name?: string) =>
-    `${name ? `Hello, ${name}.` : "Hello."} I'm Hudhud, the messenger of the AUIB Society of Arts and Letters.\n\nI carry the Society's news: what's on and how to get a place, what's new in Qirtas, and a word to guess every day. Where shall we start?`,
+    `${name ? `Hello, ${name}.` : "Hello."} I'm Hudhud, the messenger of the Iraqi Society of Arts and Letters.\n\nI carry the Society's news: what's on and how to get a place, what's new in Qirtas, and a word to guess every day. Where shall we start?`,
   help: [
     "<b>What I can do</b>",
     "/events: what's coming up, and your place in one tap",
@@ -130,7 +130,7 @@ const en = {
     "/word: play today's word",
     "/me: your membership and your places",
     "",
-    "Link your SAL account and I'll also bring your notices here: reminders, RSVPs and Qirtas decisions.",
+    "Link your Society account and I'll also bring your notices here: reminders, bookings and Qirtas decisions.",
     "",
     "In any chat, type my name and a few words to share an event or a Qirtas piece.",
   ].join("\n"),
@@ -143,9 +143,9 @@ const en = {
   joinStaffOnly: (group: string) =>
     `${group} is for the Society's officers. An admin will look at your request.`,
   joinStaffWaiting: (group: string) =>
-    `${group} is for the Society's officers. If you hold a Society role, link your SAL account and I'll let you in right away; otherwise an admin will look at your request.`,
+    `${group} is for the Society's officers. If you hold a Society role, link your Society account and I'll let you in right away; otherwise an admin will look at your request.`,
   joinWaiting: (group: string) =>
-    `Thank you for asking to join ${group}. An admin will look at your request soon. If you have a SAL account, link it and I'll let you in right away.`,
+    `Thank you for asking to join ${group}. An admin will look at your request soon. If you have a Society account, link it and I'll let you in right away.`,
   linked: (name: string) =>
     `Linked. Good to meet you properly, ${name}. Your notices will come here too; /me turns them off.`,
   linkFailed:
@@ -154,14 +154,14 @@ const en = {
   // Linking
   linkHow:
     "To link your account, open Your account on auibsal.org, then Settings, and choose <b>Connect Telegram</b>. It takes one tap.",
-  memberNo: "Not verified yet: finish joining on auibsal.org to RSVP.",
+  memberNo: "Not verified yet: finish joining on auibsal.org to book a place.",
   membersOnly: "Members only",
   memberYes: "Verified member",
 
   // Account
   meTitle: (name: string) => `<b>${name}</b>`,
   myPlaces: "<b>Your places</b>",
-  needLink: "Link your SAL account first, then I can RSVP for you.",
+  needLink: "Link your Society account first, then I can book a place for you.",
 
   noPlaces: "No places yet. /events shows what's on.",
   notAdmin: "Only the group's admins can do that.",
@@ -170,7 +170,7 @@ const en = {
   notifyOff: "Your notices will go by email only.",
   notifyOn: "Your notices will come here again.",
   notLinked:
-    "Your Telegram isn't linked to a SAL account yet, so I only know your Telegram name.",
+    "Your Telegram isn't linked to a Society account yet, so I only know your Telegram name.",
   onePlaceLeft: "1 place left",
   paperOut:
     "<b>The Sunday Paper</b> is out. This month's issue is waiting for you.",
@@ -184,7 +184,7 @@ const en = {
   postEventSoon: (date: string) => `<b>In two days</b>: ${date}`,
   postLastCall: (date: string) => `<b>Last call</b>: it closes ${date}.`,
   postPiece: "<b>New in Qirtas</b>",
-  postWeek: "<b>This week at SAL</b>",
+  postWeek: "<b>This week at the Society</b>",
   postWeekCalls: "Open calls",
   postWeekCloses: (date: string) => `closes ${date}`,
   postWeekEvents: "Events",
@@ -193,7 +193,7 @@ const en = {
   purposeNames: {
     announcements: "announcements",
     brief: "the morning brief and event summaries",
-    council: "the Council's alerts",
+    council: "the Board's alerts",
     events: "events",
     media: "Media's alerts",
     membership: "Membership's alerts",
@@ -208,14 +208,14 @@ const en = {
   // Qirtas
   qirtasTitle: "<b>New in Qirtas</b>",
   removalWarning: (name: string) =>
-    `${name}, this group is for the Society's members, and I can't find your SAL account. Join on auibsal.org and link it here within a week, or I'll have to remove you from the group. Student Life's staff and the Faculty Advisor aren't affected.`,
+    `${name}, this group is for the Society's members, and I can't find your Society account. Join on auibsal.org and link it here within a week, or I'll have to remove you from the group. Student Life's staff and the faculty adviser aren't affected.`,
   rsvpAlready: "You already have a place.",
   rsvpCanceled: "Done. Your place is free for someone else.",
-  rsvpClosed: "This event doesn't take RSVPs.",
+  rsvpClosed: "This event doesn't take bookings.",
   rsvpConfirmed: "You're in. I'll remind you before it starts.",
   rsvpEnded: "This event has ended.",
   rsvpNotMember:
-    "RSVPs are for verified members. Finish joining on auibsal.org first.",
+    "Bookings are for verified members. Finish joining on auibsal.org first.",
   rsvpWaitlisted:
     "It's full, so you're on the waitlist. I'll tell you if a place opens.",
   setupBad:
@@ -226,7 +226,7 @@ const en = {
     "Connected. I'm the Society's messenger here now.\n\nNext:\n1. Make me an admin who can invite users.\n2. Choose each topic's purpose, the language and who the group is for in the Diwan, under Media → Channels.\n3. Turn on <b>Approve new members</b> for the invite link: I let linked members in at once and leave everyone else to you.",
   setupUsage: "Send /setup with the code from the Diwan (Media, Channels).",
   shortDescription:
-    "The messenger of the AUIB Society of Arts and Letters: events, Qirtas and a daily word.",
+    "The messenger of the Iraqi Society of Arts and Letters: events, Qirtas and a daily word.",
   streamLive: "<b>Live now</b> in the members' group.",
   streamSoon: (when: string) => `<b>Live in the members' group</b>: ${when}`,
   summaryCame: (came: string, booked: string, walkIns: string) =>
@@ -240,7 +240,7 @@ const en = {
   todoHandover: (role: string) =>
     `Your handover for <b>${role}</b> is waiting for your signature, in Your account.`,
   unlinked:
-    "Unlinked. Your SAL account no longer gets notices here. You can link it again from Settings in Your account.",
+    "Unlinked. Your Society account no longer gets notices here. You can link it again from Settings in Your account.",
   voteClosing: (title: string, at: string) =>
     `<b>Voting closes tomorrow</b>: ${title}, at ${at}.`,
   voteOpen: (title: string, at: string) =>
@@ -334,7 +334,7 @@ const ar: Copy = {
   // The bot's profile in Telegram is read by people who don't know the
   // Society yet, so it stays in standard Arabic.
   description:
-    "هدهد، حامل رسائل جمعية الفنون والآداب في الجامعة الأمريكية. الفعاليات والحجز، وقرطاس، وكلمة كل يوم، وإشعاراتك من الجمعية، كلها في تيليغرام.",
+    "هدهد، حامل رسائل الجمعية العراقية للفنون والآداب. الفعاليات والحجز، وقرطاس، وكلمة كل يوم، وإشعاراتك من الجمعية، كلها في تيليغرام.",
   eventMissing: "ما لگيت هالفعالية. يمكن انتقلت أو انلغت.",
   eventsNone:
     "بعد ماكو شي بالتقويم. أول ما تنعلن فعالية جديدة أنزّلها بالمجموعة.",
@@ -345,7 +345,7 @@ const ar: Copy = {
   going: "عندك مقعد.",
 
   greeting: (name?: string) =>
-    `${name ? `هلا ${name}.` : "هلا."} آني هدهد، حامل رسائل جمعية الفنون والآداب.\n\nأجيبلك أخبار الجمعية: شنو دا يصير وشلون تحجز مقعدك، والجديد بقرطاس، وكلمة تحزرها كل يوم. منين نبدي؟`,
+    `${name ? `هلا ${name}.` : "هلا."} آني هدهد، حامل رسائل الجمعية العراقية للفنون والآداب.\n\nأجيبلك أخبار الجمعية: شنو دا يصير وشلون تحجز مقعدك، والجديد بقرطاس، وكلمة تحزرها كل يوم. منين نبدي؟`,
   help: [
     "<b>شنو أگدر أسوي</b>",
     "/events: شنو جاي، ومقعدك بكبسة وحدة",
@@ -442,7 +442,7 @@ const ar: Copy = {
     "انربطت. من هسه آني حامل رسائل الجمعية هنا.\n\nبعدين:\n1. سوّوني مشرف يگدر يدعي مستخدمين.\n2. اختاروا غرض كل موضوع، واللغة، ولمنو المجموعة من الديوان، من «الإعلام ← القنوات».\n3. فعّلوا <b>الموافقة على الأعضاء الجدد</b> لرابط الدعوة: أدخّل الأعضاء المربوطين هسه وأخلّي الباقين عليكم.",
   setupUsage: "دز /setup ويّا الرمز من الديوان («الإعلام»، «القنوات»).",
   shortDescription:
-    "حامل رسائل جمعية الفنون والآداب: الفعاليات وقرطاس وكلمة كل يوم.",
+    "حامل رسائل الجمعية العراقية للفنون والآداب: الفعاليات وقرطاس وكلمة كل يوم.",
   streamLive: "<b>بث مباشر هسه</b> بمجموعة الأعضاء.",
   streamSoon: (when: string) => `<b>بث مباشر بمجموعة الأعضاء</b>: ${when}`,
   summaryCame: (came: string, booked: string, walkIns: string) =>

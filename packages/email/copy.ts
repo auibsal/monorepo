@@ -9,7 +9,7 @@ import type {
 
 /**
  * The words of every platform email, in both languages. Each email goes
- * out in the member's language only (SAL-MED-02: one language per piece).
+ * out in the member's language only (ISAL-MED-02: one language per piece).
  * Arabic here is Modern Standard Arabic, written for the platform.
  */
 export type Lang = "en" | "ar";
@@ -241,7 +241,7 @@ export interface CitedEdition {
   readonly title_en: string | null;
 }
 
-/** "Edition 0: Haven, Fall 2026" («الإصدار 0: ملاذ، خريف 2026»). */
+/** "Issue 0: Haven, Fall 2026" («العدد 0: ملاذ، خريف 2026»). */
 export const editionCitation = (l: Lang, edition: CitedEdition) => {
   const named = l === "ar" ? edition.title_ar : edition.title_en;
   const season = l === "ar" ? edition.season_ar : edition.season_en;
@@ -561,8 +561,8 @@ export const newsletterConfirm = (lang: Lang, confirm: string) =>
         : "Confirm your subscription to the Sunday Paper",
     paragraphs: [
       l === "ar"
-        ? "طلب أحدهم بهذا العنوان «جريدة الأحد»، رسالة قرطاس الشهرية من جمعية الفنون والآداب، في أول أحد من كل شهر. اضغط الزر للتأكيد."
-        : "Someone asked for the Sunday Paper, the monthly email from Qirtas and the AUIB Society of Arts and Letters, sent on the first Sunday of each month, at this address. Press the button to confirm.",
+        ? "طلب أحدهم بهذا العنوان «جريدة الأحد»، رسالة قرطاس الشهرية من الجمعية العراقية للفنون والآداب، في أول أحد من كل شهر. اضغط الزر للتأكيد."
+        : "Someone asked for the Sunday Paper, the monthly email from Qirtas and the Iraqi Society of Arts and Letters, sent on the first Sunday of each month, at this address. Press the button to confirm.",
       l === "ar"
         ? "إن لم تطلبه فتجاهل هذه الرسالة؛ لن نراسلك."
         : "If it was not you, ignore this email; we will not write again.",
@@ -576,8 +576,8 @@ export const newsletterConfirm = (lang: Lang, confirm: string) =>
  */
 const TWO_STEP_RESET = {
   officer: {
-    ar: "أزال أحد المسؤولين في جمعية الفنون والآداب تطبيق المصادقة من حسابك. عند دخولك القادم إلى الديوان، اضبط تطبيق المصادقة من جديد واحفظ رموز الاسترداد الجديدة.",
-    en: "An officer of the AUIB Society of Arts and Letters removed the authenticator app from your account. The next time you open the Diwan, set up your authenticator app again and save your new recovery codes.",
+    ar: "أزال أحد المسؤولين في الجمعية العراقية للفنون والآداب تطبيق المصادقة من حسابك. عند دخولك القادم إلى الديوان، اضبط تطبيق المصادقة من جديد واحفظ رموز الاسترداد الجديدة.",
+    en: "An officer of the Iraqi Society of Arts and Letters removed the authenticator app from your account. The next time you open the Diwan, set up your authenticator app again and save your new recovery codes.",
   },
   recovery_code: {
     ar: "استُخدم أحد رموز الاسترداد لإزالة تطبيق المصادقة من حسابك. اضبط تطبيق المصادقة من جديد عند دخولك القادم إلى الديوان.",
@@ -600,7 +600,7 @@ export const twoStepReset = (
       TWO_STEP_RESET[via][l],
       l === "ar"
         ? "إن لم تطلب ذلك، فردّ على هذه الرسالة فورًا وأخبر المجلس."
-        : "If you didn't ask for this, reply to this email right away and tell the Council.",
+        : "If you didn't ask for this, reply to this email right away and tell the Board.",
     ],
   }));
 
@@ -623,7 +623,7 @@ export const recoveryAttempts = (lang: Lang, app: string) =>
   }));
 
 /**
- * The Council's answer to an account from outside AUIB: verified (the
+ * The Board's answer to an account from outside AUIB: verified (the
  * member finishes setting up and is in), or not.
  */
 export const verificationDecided = (
@@ -639,8 +639,8 @@ export const verificationDecided = (
             l === "ar" ? "تم التحقق من حسابك" : "Your account is verified",
           paragraphs: [
             l === "ar"
-              ? "راجعت الهيئة الإدارية لجمعية الفنون والآداب حسابك ووافقت عليه. أكمل إعداد حسابك، وستجد بطاقتك والفعاليات وكل ما في الجمعية في «حسابك»."
-              : "The Council of the AUIB Society of Arts and Letters has checked and approved your account. Finish setting up, and your card, the events and everything else are in your account.",
+              ? "راجعت الهيئة الإدارية للجمعية العراقية للفنون والآداب حسابك ووافقت عليه. أكمل إعداد حسابك، وستجد بطاقتك والفعاليات وكل ما في الجمعية في «حسابك»."
+              : "The Board of the Iraqi Society of Arts and Letters has checked and approved your account. Finish setting up, and your card, the events and everything else are in your account.",
           ],
         }
       : {
@@ -650,8 +650,8 @@ export const verificationDecided = (
               : "We couldn't verify your account",
           paragraphs: [
             l === "ar"
-              ? "راجعت الهيئة الإدارية لجمعية الفنون والآداب طلبك ولم تتمكن من التحقق منه. يمكنك ما زلت قراءة قرطاس وحضور الفعاليات العامة."
-              : "The Council of the AUIB Society of Arts and Letters looked at your request and couldn't verify it. You can still read Qirtas and come to public events.",
+              ? "راجعت الهيئة الإدارية للجمعية العراقية للفنون والآداب طلبك ولم تتمكن من التحقق منه. يمكنك ما زلت قراءة قرطاس وحضور الفعاليات العامة."
+              : "The Board of the Iraqi Society of Arts and Letters looked at your request and couldn't verify it. You can still read Qirtas and come to public events.",
             l === "ar"
               ? "إن ظننت أن في الأمر خطأ، فردّ على هذه الرسالة وأخبرنا بصلتك بالجامعة الأمريكية في بغداد أو بالجمعية."
               : "If you think this is a mistake, reply to this email and tell us how you're connected to AUIB or the Society.",
@@ -670,8 +670,8 @@ export const personalEmailConfirm = (lang: Lang, confirm: string) =>
     heading: l === "ar" ? "أكّد بريدك الشخصي" : "Confirm your personal email",
     paragraphs: [
       l === "ar"
-        ? "أضاف أحد أعضاء جمعية الفنون والآداب هذا العنوان بريدًا شخصيًا له، لتبقى الجمعية على صلة به بعد تخرجه. اضغط الزر للتأكيد؛ يعمل الرابط سبعة أيام."
-        : "A member of the AUIB Society of Arts and Letters added this address as their personal email, so the Society can keep in touch after they graduate. Press the button to confirm; the link works for seven days.",
+        ? "أضاف أحد أعضاء الجمعية العراقية للفنون والآداب هذا العنوان بريدًا شخصيًا له، لتبقى الجمعية على صلة به بعد تخرجه. اضغط الزر للتأكيد؛ يعمل الرابط سبعة أيام."
+        : "A member of the Iraqi Society of Arts and Letters added this address as their personal email, so the Society can keep in touch after they graduate. Press the button to confirm; the link works for seven days.",
       l === "ar"
         ? "إن لم تكن أنت فتجاهل هذه الرسالة؛ لن يُستخدم العنوان."
         : "If it was not you, ignore this email; the address will not be used.",
@@ -685,21 +685,21 @@ const ADDRESS_CODE: Record<
   auib_address: {
     ar: {
       heading: "رمز إضافة بريدك الجامعي",
-      line: "طلب أحدهم إضافة هذا العنوان الجامعي إلى حسابه في جمعية الفنون والآداب. أدخل هذا الرمز في «الإعدادات» ليصبح عنوان تسجيل الدخول.",
+      line: "طلب أحدهم إضافة هذا العنوان الجامعي إلى حسابه في الجمعية العراقية للفنون والآداب. أدخل هذا الرمز في «الإعدادات» ليصبح عنوان تسجيل الدخول.",
     },
     en: {
       heading: "Your code to add your AUIB address",
-      line: "Someone asked to add this AUIB address to their account with the AUIB Society of Arts and Letters. Type this code in Settings to make it the address you sign in with.",
+      line: "Someone asked to add this AUIB address to their account with the Iraqi Society of Arts and Letters. Type this code in Settings to make it the address you sign in with.",
     },
   },
   merge: {
     ar: {
       heading: "رمز دمج حسابيك",
-      line: "طلب أحدهم، من حساب آخر في جمعية الفنون والآداب، دمج ذلك الحساب مع الحساب المسجَّل بهذا العنوان. أدخل هذا الرمز في «الإعدادات» لتأكيد أن الحسابين لك؛ ثم يراجع مدير العضوية الطلب.",
+      line: "طلب أحدهم، من حساب آخر في الجمعية العراقية للفنون والآداب، دمج ذلك الحساب مع الحساب المسجَّل بهذا العنوان. أدخل هذا الرمز في «الإعدادات» لتأكيد أن الحسابين لك؛ ثم يراجع مدير العضوية الطلب.",
     },
     en: {
       heading: "Your code to merge your accounts",
-      line: "Someone asked, from another account with the AUIB Society of Arts and Letters, to merge it with the account at this address. Type this code in Settings to confirm both accounts are yours; the Director of Membership then reviews the request.",
+      line: "Someone asked, from another account with the Iraqi Society of Arts and Letters, to merge it with the account at this address. Type this code in Settings to confirm both accounts are yours; the Director of Membership then reviews the request.",
     },
   },
 };
@@ -823,7 +823,7 @@ export const mergeDecided = (lang: Lang, approved: boolean, app: string) =>
     };
   });
 
-const SOCIETY_AR = "جمعية الفنون والآداب في الجامعة الأمريكية";
+const SOCIETY_AR = "الجمعية العراقية للفنون والآداب";
 
 /** A partner invitation's heading and first lines, by kind and language. */
 type InvitationKind = "team" | "guest" | "society" | "associate" | "honorary";
@@ -837,12 +837,12 @@ const invitationLines = (
   if (kind === "associate") {
     return l === "ar"
       ? {
-          body: `تدعوك ${SOCIETY_AR} لتكون عضوًا منتسبًا: تحضر الفعاليات وتكتب لقرطاس وتحمل بطاقة العضوية الحيّة. لا يصوّت العضو المنتسب ولا يشغل منصبًا.`,
-          heading: "أنت مدعو عضوًا منتسبًا",
+          body: `تدعوك ${SOCIETY_AR} إلى حساب لأعضاء الهيئة التدريسية والموظفين والأصدقاء: تحضر الفعاليات وتكتب لقرطاس وتحمل البطاقة الحيّة، بلا تصويت ولا منصب.`,
+          heading: "دعوة إلى حساب في الجمعية",
         }
       : {
-          body: "The AUIB Society of Arts and Letters invites you to join as an Associate Member: you come to events, write for Qirtas and carry the live membership card. Associate Members don’t vote or hold office.",
-          heading: "You are invited to join as an Associate Member",
+          body: "The Iraqi Society of Arts and Letters invites you to an account for faculty, staff and friends: you come to events, write for Qirtas and carry the live card, with no vote or office.",
+          heading: "You are invited to an account with the Society",
         };
   }
   if (kind === "honorary") {
@@ -852,11 +852,11 @@ const invitationLines = (
           heading: "أنت مدعو عضوًا فخريًا",
         }
       : {
-          body: "The Council of the AUIB Society of Arts and Letters has voted to invite you to join as an Honorary Member. You come to events, write for Qirtas and carry the live membership card.",
+          body: "The Board of the Iraqi Society of Arts and Letters has voted to invite you to join as an Honorary Member. You come to events, write for Qirtas and carry the live membership card.",
           heading: "You are invited to join as an Honorary Member",
         };
   }
-  // The Society's own guest, invited by an event's lead.
+  // The Society's own guest, invited by an event's planner.
   if (kind === "society") {
     return l === "ar"
       ? {
@@ -864,7 +864,7 @@ const invitationLines = (
           heading: "أنت مدعو ضيفًا للجمعية",
         }
       : {
-          body: "The AUIB Society of Arts and Letters invites you as its guest: you book places at events and carry a guest's live card.",
+          body: "The Iraqi Society of Arts and Letters invites you as its guest: you book places at events and carry a guest's live card.",
           heading: "You are invited as the Society's guest",
         };
   }
@@ -875,7 +875,7 @@ const invitationLines = (
           heading: `انضم إلى فريق ${partner}`,
         }
       : {
-          body: `${partner} is a partner of the AUIB Society of Arts and Letters and invites you to its team on the Society's platform: the partner's profile and its guests.`,
+          body: `${partner} is a partner of the Iraqi Society of Arts and Letters and invites you to its team on the Society's platform: the partner's profile and its guests.`,
           heading: `Join ${partner}'s team`,
         };
   }
@@ -885,7 +885,7 @@ const invitationLines = (
         heading: `يدعوك ${partner} ضيفًا`,
       }
     : {
-        body: `${partner} is a partner of the AUIB Society of Arts and Letters. As its guest you book places at events and write for Qirtas when a call is open to ${partner}.`,
+        body: `${partner} is a partner of the Iraqi Society of Arts and Letters. As its guest you book places at events and write for Qirtas when a call is open to ${partner}.`,
         heading: `${partner} invites you as its guest`,
       };
 };
@@ -1053,7 +1053,7 @@ export const roleEnding = (lang: Lang, role: RoleInfo, app: string) =>
     paragraphs: [
       l === "ar"
         ? `ينتهي في ${formatLongDate(role.ends_at, l)}. سلّم ما لديك لمن يخلفك، وراجع المجلس إن كان يجب تمديده.`
-        : `It ends on ${formatLongDate(role.ends_at, l)}. Hand over to your successor, and speak to the Council if it should be extended.`,
+        : `It ends on ${formatLongDate(role.ends_at, l)}. Hand over to your successor, and speak to the Board if it should be extended.`,
     ],
   }));
 
@@ -1162,7 +1162,10 @@ const CLASS_WORDS: Record<
   (typeof CLASS_ORDER)[number],
   Record<Lang, string>
 > = {
-  associate: { ar: "الأعضاء المنتسبين", en: "Associate Members" },
+  associate: {
+    ar: "الهيئة التدريسية والموظفون والخريجون",
+    en: "Faculty, staff and alumni",
+  },
   guest: { ar: "الضيوف", en: "Guests" },
   honorary: { ar: "الأعضاء الفخريين", en: "Honorary Members" },
   member: { ar: "الأعضاء", en: "Members" },
@@ -1349,15 +1352,15 @@ export const applicationReceived = (lang: Lang, partner: string, app: string) =>
       l === "ar" ? `وصلنا طلب ${partner}` : `We have ${partner}'s application`,
     paragraphs: [
       l === "ar"
-        ? "شكرًا لطلبك الشراكة مع جمعية الفنون والآداب. تقرأ «الشراكات» الطلب، ثم يصوّت عليه مجلس الجمعية في اجتماعه."
-        : "Thank you for applying to partner with the AUIB Society of Arts and Letters. Partnerships reads the application, and the Society’s Council votes on it at its meeting.",
+        ? "شكرًا لطلبك الشراكة مع الجمعية العراقية للفنون والآداب. تقرأ «الشراكات» الطلب، ثم يصوّت عليه مجلس الجمعية في اجتماعه."
+        : "Thank you for applying to partner with the Iraqi Society of Arts and Letters. Partnerships reads the application, and the Society’s Board votes on it at its meeting.",
       l === "ar"
         ? "سنكتب إليك حين يُتّخذ القرار. ويمكنك رؤية الطلب في أي وقت من الرابط أدناه."
         : "We'll write to you when it's decided. You can see the application at any time from the link below.",
     ],
   }));
 
-/** The applicant: the Council approved the partnership, or it is not taken forward. */
+/** The applicant: the Board approved the partnership, or it is not taken forward. */
 export const applicationDecided = (
   lang: Lang,
   partner: string,
@@ -1379,7 +1382,7 @@ export const applicationDecided = (
           paragraphs: [
             l === "ar"
               ? "وافق مجلس الجمعية على الشراكة. لوحة الشريك مفتوحة لك الآن: الملف والمذكرة، والفريق والضيوف."
-              : "The Society’s Council has approved the partnership. Your partner dashboard is open: the profile and memorandum, and your team and guests.",
+              : "The Society’s Board has approved the partnership. Your partner dashboard is open: the profile and memorandum, and your team and guests.",
           ],
         }
       : {
@@ -1408,7 +1411,7 @@ const partnerDashboard = (
 });
 
 /**
- * For the Partner Lead: someone at the partner's own domain asks to join
+ * For the Primary Contact: someone at the partner's own domain asks to join
  * its team (decisions.md, Partners).
  */
 /**
@@ -1469,8 +1472,8 @@ export const joinDecided = (
               : `You’re on ${partner}’s team`,
           paragraphs: [
             l === "ar"
-              ? "وافق مسؤول الشريك على طلبك. لوحة الشريك مفتوحة لك الآن: فعاليات الشريك وقائمة مهامه وضيوفه."
-              : "The Partner Lead approved your request. The partner dashboard is open to you: the partner’s events, checklist and guests.",
+              ? "وافقت جهة الاتصال الرئيسية على طلبك. لوحة الشريك مفتوحة لك الآن: فعاليات الشريك وقائمة مهامه وضيوفه."
+              : "The Primary Contact approved your request. The partner dashboard is open to you: the partner’s events, checklist and guests.",
           ],
         }
       : {
@@ -1481,8 +1484,8 @@ export const joinDecided = (
               : `About your request to join ${partner}’s team`,
           paragraphs: [
             l === "ar"
-              ? "لم يوافق مسؤول الشريك على الطلب، فبقي حسابك كما هو. إن ظننت أن في الأمر خطأ، فاسأل مسؤول الشريك في مؤسستك."
-              : "The Partner Lead didn’t approve the request, so your account stays as it is. If you think this is a mistake, ask the Partner Lead at your organization.",
+              ? "لم توافق جهة الاتصال الرئيسية على الطلب، فبقي حسابك كما هو. إن ظننت أن في الأمر خطأ، فاسأل جهة الاتصال الرئيسية في مؤسستك."
+              : "The Primary Contact didn’t approve the request, so your account stays as it is. If you think this is a mistake, ask the Primary Contact at your organization.",
           ],
         }
   );
@@ -1699,15 +1702,12 @@ export const candidacyReceived = (
   }));
 
 /**
- * A request for Associate membership (decisions.md, Members), received:
+ * A request for a faculty, staff and alumni account (decisions.md, Members), received:
  * the Director of Membership answers by email.
  */
 export const associateRequestReceived = (lang: Lang) =>
   build(lang, (l) => ({
-    heading:
-      l === "ar"
-        ? "وصل طلب العضوية المنتسبة"
-        : "Your request for Associate membership is in",
+    heading: l === "ar" ? "وصل طلب حسابك" : "Your request for an account is in",
     paragraphs: [
       l === "ar"
         ? "يراجعه مدير العضوية، ويصلك الردّ بالبريد خلال يومي عمل. إن قُبل، تصلك دعوة لإنشاء حسابك."
@@ -1733,7 +1733,7 @@ export const candidacyDecided = (
 
 /**
  * A Mutanabbi Prize certificate, signed by both and issued (a Qalam
- * student has no account: the Qalam lead hands theirs over).
+ * student has no account: the Qalam Coordinator hands theirs over).
  */
 export const certificateIssued = (
   lang: Lang,
@@ -2055,12 +2055,12 @@ const REPLY_LINES: Record<
   accepted: {
     ar: {
       body: () =>
-        "قبلتَ العرض. يُعيَّن المدير بعد قرار الهيئة التنفيذية وتأكيد شؤون الطلبة أهليته، وسنكتب إليك حينها.",
+        "قبلتَ العرض. يُعيَّن المدير بعد قرار اللجنة التنفيذية وتأكيد شؤون الطلبة أهليته، وسنكتب إليك حينها.",
       heading: "قبلتَ",
     },
     en: {
       body: () =>
-        "You accepted. A director is appointed once the Executive Board has resolved and Student Life has confirmed eligibility; we'll write to you then.",
+        "You accepted. A director is appointed once the Executive Committee has resolved and Student Life has confirmed eligibility; we'll write to you then.",
       heading: "You accepted",
     },
   },
@@ -2317,8 +2317,8 @@ export const parentAccount = (
         : "Thank you for your consent; here is your account",
     paragraphs: [
       l === "ar"
-        ? "صار لك حساب ضيف في جمعية الفنون والآداب، يعرض الموافقات التي وقّعتها لابنك أو ابنتك، ويتيح لك سحب أي منها متى شئت."
-        : "You now have a guest account with the AUIB Society of Arts and Letters. It shows the consents you signed for your child and lets you withdraw any of them at any time.",
+        ? "صار لك حساب ضيف في الجمعية العراقية للفنون والآداب، يعرض الموافقات التي وقّعتها لابنك أو ابنتك، ويتيح لك سحب أي منها متى شئت."
+        : "You now have a guest account with the Iraqi Society of Arts and Letters. It shows the consents you signed for your child and lets you withdraw any of them at any time.",
       ...(qalam
         ? [
             l === "ar"
@@ -2331,7 +2331,7 @@ export const parentAccount = (
   }));
 
 /**
- * To a member the Council removed from membership (decisions.md,
+ * To a member the Board removed from membership (decisions.md,
  * Governance): plain, with where to ask. The account stays.
  */
 export const membershipRemoved = (lang: Lang, app: string) =>
@@ -2344,7 +2344,7 @@ export const membershipRemoved = (lang: Lang, app: string) =>
     paragraphs: [
       l === "ar"
         ? "صوّت المجلس على إسقاط عضويتك بعد الإخطار والاستماع، ووافق على ذلك مسؤولان. انتهت عضويتك وأي دور كنت تشغله اليوم."
-        : "The Council voted to remove you from membership after notice and a hearing, and two officers recorded it. Your membership and any role you held ended today.",
+        : "The Board voted to remove you from membership after notice and a hearing, and two officers recorded it. Your membership and any role you held ended today.",
       l === "ar"
         ? "يبقى حسابك وسجلّك. لأي سؤال أو اعتراض، اكتب إلى ⁦hello@auibsal.org⁩."
         : "Your account and your record stay. For any question or appeal, write to hello@auibsal.org.",
@@ -2358,8 +2358,8 @@ export const welcome = (lang: Lang, app: string) =>
       action: account(app, l),
       heading:
         l === "ar"
-          ? "أهلًا بك في جمعية الفنون والآداب"
-          : "Welcome to the AUIB Society of Arts and Letters",
+          ? "أهلًا بك في الجمعية العراقية للفنون والآداب"
+          : "Welcome to the Iraqi Society of Arts and Letters",
       lists: [
         {
           items: [
@@ -2450,8 +2450,8 @@ export const accountDeletionScheduled = (
         : `Your account will be deleted on ${formatLongDate(deletesOn, l)}`,
     paragraphs: [
       l === "ar"
-        ? "طلبت حذف حسابك في جمعية الفنون والآداب. سيُحذف هو وحجوزاتك وملفك الشخصي في هذا التاريخ."
-        : "You asked to delete your account with the AUIB Society of Arts and Letters. It goes on that date, with your bookings and your profile.",
+        ? "طلبت حذف حسابك في الجمعية العراقية للفنون والآداب. سيُحذف هو وحجوزاتك وملفك الشخصي في هذا التاريخ."
+        : "You asked to delete your account with the Iraqi Society of Arts and Letters. It goes on that date, with your bookings and your profile.",
       l === "ar"
         ? "غيّرت رأيك؟ سجّل الدخول قبل ذلك ويبقى حسابك كما هو. وإن لم تطلب ذلك، فسجّل الدخول وغيّر كلمة المرور."
         : "Changed your mind? Sign in before then and your account stays as it is. If you didn't ask for this, sign in and change your password.",
@@ -2488,8 +2488,8 @@ export const accountDeleted = (lang: Lang) =>
     heading: l === "ar" ? "حُذف حسابك" : "Your account is deleted",
     paragraphs: [
       l === "ar"
-        ? "حذفنا حسابك في جمعية الفنون والآداب وما كان فيه، كما طلبت. لن تصلك منا رسائل بعد هذه."
-        : "We've deleted your account with the AUIB Society of Arts and Letters and what it held, as you asked. This is the last email you'll get from us.",
+        ? "حذفنا حسابك في الجمعية العراقية للفنون والآداب وما كان فيه، كما طلبت. لن تصلك منا رسائل بعد هذه."
+        : "We've deleted your account with the Iraqi Society of Arts and Letters and what it held, as you asked. This is the last email you'll get from us.",
       l === "ar"
         ? "إن لم تطلب ذلك، فردّ على هذه الرسالة فورًا."
         : "If you didn't ask for this, reply to this email right away.",
@@ -2587,8 +2587,8 @@ const presidentSignoff = (
         name: signer.name,
         title:
           l === "ar"
-            ? `${signer.feminine ? "رئيسة" : "رئيس"} جمعية الفنون والآداب`
-            : "President, AUIB Society of Arts and Letters",
+            ? `${signer.feminine ? "رئيسة" : "رئيس"} الجمعية العراقية للفنون والآداب`
+            : "President, Iraqi Society of Arts and Letters",
       }
     : undefined;
 
@@ -2604,13 +2604,13 @@ const plainInvitation = (
   action: { fallback: true, href: join, label: JOIN_LABEL[l] },
   heading:
     l === "ar"
-      ? "انضم إلى جمعية الفنون والآداب"
-      : "Join the AUIB Society of Arts and Letters",
+      ? "انضم إلى الجمعية العراقية للفنون والآداب"
+      : "Join the Iraqi Society of Arts and Letters",
   paragraphs: [
     hello,
     l === "ar"
-      ? "أودّ أن أدعوك إلى الانضمام إلى جمعية الفنون والآداب في الجامعة الأمريكية. نُصدر «قرطاس»، صحيفة الجامعة الأمريكية للأخبار والآداب والفن، ونُدير «الفرقة»، مسرحنا، ونصنع «المحطة التالية»، برنامجنا المصوّر، ونقيم الفعاليات طوال العام."
-      : "I’d like to invite you to join the AUIB Society of Arts and Letters. We publish Qirtas, AUIB’s paper of news, letters and art; run the Company, our theater; make Next Stop, our show; and hold events all year.",
+      ? "أودّ أن أدعوك إلى الانضمام إلى الجمعية العراقية للفنون والآداب. نُصدر «قرطاس»، صحيفة العراق للأخبار والآداب والفن، ونُدير «الفرقة»، مسرحنا، ونصنع «المحطة التالية»، برنامجنا المصوّر، ونقيم الفعاليات طوال العام."
+      : "I’d like to invite you to join the Iraqi Society of Arts and Letters. We publish Qirtas, Iraq’s paper of news, letters, and art; run the Company, our theater; make Next Stop, our show; and hold events all year.",
     l === "ar"
       ? "انضم عبر ⁦auibsal.org/join⁩ بهذا البريد. إن لم ترغب في ذلك فتجاهل هذه الرسالة؛ لن نكتب إليك مرة أخرى."
       : "Join at auibsal.org/join with this email. If you’d rather not, simply ignore this email; we won’t write to you again.",
@@ -2650,8 +2650,8 @@ export const contactField = (key: string) => `{{{contact.${key}}}}`;
 
 const PREVIEW = {
   plain: {
-    ar: "دعوة شخصية للانضمام إلى جمعية الفنون والآداب.",
-    en: "A personal invitation to join the AUIB Society of Arts and Letters.",
+    ar: "دعوة شخصية للانضمام إلى الجمعية العراقية للفنون والآداب.",
+    en: "A personal invitation to join the Iraqi Society of Arts and Letters.",
   },
   tour: {
     ar: "في شباط الماضي كتبتَ ست كلمات على آلتنا الكاتبة. احتفظنا بصفحتك.",
@@ -2865,12 +2865,12 @@ const AUTH: Record<
     ar: {
       button: "أكّد بريدك",
       heading: "أكّد بريدك الإلكتروني",
-      line: "أهلًا بك في جمعية الفنون والآداب. اضغط الزر لتأكيد بريدك وإكمال حسابك.",
+      line: "أهلًا بك في الجمعية العراقية للفنون والآداب. اضغط الزر لتأكيد بريدك وإكمال حسابك.",
     },
     en: {
       button: "Confirm your email",
       heading: "Confirm your email",
-      line: "Welcome to the AUIB Society of Arts and Letters. Press the button to confirm your email and finish your account.",
+      line: "Welcome to the Iraqi Society of Arts and Letters. Press the button to confirm your email and finish your account.",
     },
   },
 };

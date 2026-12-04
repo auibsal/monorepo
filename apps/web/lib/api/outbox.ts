@@ -612,7 +612,7 @@ const counted = (titles: string[]) => {
 };
 
 const PENDING_KINDS: Record<string, Record<DigestLang, string>> = {
-  council_role: { ar: "دور في المجلس", en: "A Council role" },
+  council_role: { ar: "دور في المجلس", en: "A Board role" },
   legal_name: { ar: "تصحيح اسم قانوني", en: "A legal name corrected" },
   student_life_export: {
     ar: "قائمة لشؤون الطلبة",
@@ -1947,7 +1947,7 @@ const handlers: Record<string, Handler> = {
       await send(to, serviceLetterWritten(to.lang, role, letter.id, appUrl()));
     }
   },
-  // The Council decided an account from outside AUIB
+  // The Board decided an account from outside AUIB
   // (membership.decide_verification).
   "membership.verification_decided": async (admin, payload) => {
     const to = await recipient(admin, payload.user_id);
@@ -2294,7 +2294,7 @@ const handlers: Record<string, Handler> = {
         send(a, cronFailed(a.lang, jobs, day), { category: "officer" })
       )
     );
-    // And the Council's topic in the Diwan group, at once (staff alerts).
+    // And the Board's topic in the Diwan group, at once (staff alerts).
     const n = String(jobs.length);
     await staffAlert({
       key: `cron:${day}`,

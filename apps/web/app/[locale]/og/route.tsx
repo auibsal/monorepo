@@ -1,16 +1,16 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { allInBrand, project } from "@repo/config";
+import { project } from "@repo/config";
 import { ImageResponse } from "next/og";
 import { isSignedOgTitle } from "@/lib/og-signature";
 
-// The brand's post on the white ground (packages/brand/assets/components/previews/
-// SocialPost.md), at the Open Graph size: the lockup in the page's language
-// at the top start, a Light headline in ink with nothing above it, and the
-// link and @auibsal at the bottom start. One language per image. Colors from
-// packages/brand/assets/tokens.json; logos as supplied. assets-og/ holds Ubuntu Light (Latin)
-// and Ubuntu's Arabic file with its Extension lookups rewritten as direct ones
-// (Satori cannot read type 7).
+// The link preview (ISAL-MED-02, the site: link previews made from each
+// page, 1200 × 630): the white ground, the lockup in the page's language at
+// the top start, a Kufam Regular headline in ink with nothing above it, and
+// the address and handle at the bottom start. One language per image. Colors
+// from packages/brand/assets/isal/tokens.json; logos as supplied. assets-og/
+// holds Kufam Regular with its Extension lookups rewritten as direct ones
+// (Satori cannot read types 7 and 9).
 const WHITE = "#ffffff";
 const INK = "#273236";
 const ASH = "#5c6568";
@@ -31,10 +31,10 @@ const wordsOf = (text: string) => {
 const asset = (name: string) =>
   readFile(join(process.cwd(), "assets-og", name));
 
-const NAME = allInBrand({
-  ar: "جمعية الفنون والآداب",
-  en: "AUIB Society of Arts and Letters",
-} as const);
+const NAME = {
+  ar: "الجمعية العراقية للفنون والآداب",
+  en: project.name,
+} as const;
 
 /**
  * Satori lays words out left to right whatever the direction, so an Arabic
@@ -82,10 +82,13 @@ export const GET = async (
     asked && isSignedOgTitle(lang, asked, search.get("sig"))
       ? asked
       : NAME[lang];
-  const [light, arabic, lockup] = await Promise.all([
-    asset("Ubuntu-Light.ttf"),
-    asset("UbuntuArabic-Regular.ttf"),
-    asset(rtl ? "sal-lockup-horizontal-ar.svg" : "sal-lockup-horizontal.svg"),
+  const [kufam, lockup] = await Promise.all([
+    asset("Kufam-Regular.ttf"),
+    asset(
+      rtl
+        ? "ISAL-MED-02-lockup-horizontal-lapis-AR.svg"
+        : "ISAL-MED-02-lockup-horizontal-lapis-EN.svg"
+    ),
   ]);
   const lockupSrc = `data:image/svg+xml;base64,${lockup.toString("base64")}`;
 
@@ -97,7 +100,7 @@ export const GET = async (
         color: INK,
         display: "flex",
         flexDirection: "column",
-        fontFamily: rtl ? "UbuntuAr" : "Ubuntu",
+        fontFamily: "Kufam",
         height: "100%",
         justifyContent: "space-between",
         padding: "56px 72px",
@@ -107,18 +110,18 @@ export const GET = async (
       {/* biome-ignore lint/performance/noImgElement: Satori renders plain img */}
       <img
         alt={NAME[lang]}
-        height={96}
+        height={rtl ? 112 : 96}
         src={lockupSrc}
-        width={rtl ? 184 : 192}
+        width={rtl ? 179 : 183}
       />
       <Line
         rtl={rtl}
         style={{
           color: INK,
-          fontSize: title.length > 60 ? 60 : 76,
-          fontWeight: rtl ? 400 : 300,
-          letterSpacing: rtl ? 0 : "-0.03em",
-          lineHeight: rtl ? 1.3 : 1.05,
+          fontSize: (title.length > 60 ? 56 : 72) * (rtl ? 1.1 : 1),
+          fontWeight: 400,
+          letterSpacing: rtl ? 0 : "-0.015em",
+          lineHeight: 1.15,
         }}
         text={title}
       />
@@ -128,10 +131,7 @@ export const GET = async (
     </div>,
     {
       ...SIZE,
-      fonts: [
-        { data: light, name: "Ubuntu", style: "normal", weight: 300 },
-        { data: arabic, name: "UbuntuAr", style: "normal", weight: 400 },
-      ],
+      fonts: [{ data: kufam, name: "Kufam", style: "normal", weight: 400 }],
       headers: { "Cache-Control": "public, max-age=86400, immutable" },
     }
   );

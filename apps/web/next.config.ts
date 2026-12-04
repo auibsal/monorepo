@@ -66,7 +66,10 @@ let nextConfig: NextConfig = {
   ],
   outputFileTracingIncludes: {
     "/api/design/[...path]": ["./design/**/*"],
-    "/api/email/signature": ["../../packages/brand/assets/fonts/*.ttf"],
+    "/api/email/signature": [
+      "../../packages/brand/assets/fonts/*.ttf",
+      "./assets-og/Kufam-Regular.ttf",
+    ],
     "/api/seal": ["../../packages/brand/assets/logos/isal/*seal-lapis.svg"],
     "/api/wallet/rosette/[number]": [
       "../../packages/brand/assets/patterns/*.svg",
