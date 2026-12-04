@@ -153,7 +153,6 @@ export interface ApplicationInput {
   readonly answers: Record<string, string>;
   readonly availability: string;
   readonly files: readonly string[];
-  readonly gpaConsentName: string;
   readonly lang: "ar" | "en";
   readonly openingId: string;
 }
@@ -170,7 +169,8 @@ export const saveApplication = async (
       answers: input.answers,
       availability: input.availability,
       files: [...input.files],
-      gpa_consent_name: input.gpaConsentName,
+      // No GPA check for a national seat (decisions.md, Chapters).
+      gpa_consent_name: "",
       lang: input.lang,
       opening_id: input.openingId,
       submit,
