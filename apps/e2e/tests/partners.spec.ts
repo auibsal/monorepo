@@ -116,9 +116,7 @@ test("an organization applies, the Council votes, and its dashboard opens", asyn
   await signer.goto(`${urls.app}/partnerships/applications`);
   await setUpTwoStep(signer);
   await expect(signer.getByText(organization)).toBeVisible();
-  await signer
-    .getByRole("button", { name: "The Board’s resolution" })
-    .click();
+  await signer.getByRole("button", { name: "The Board’s resolution" }).click();
   await signer.getByRole("option", { name: new RegExp(code, "u") }).click();
   await signer
     .getByRole("button", { name: "Countersign for the Society" })
