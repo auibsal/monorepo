@@ -1,6 +1,6 @@
 # Qirtas
 
-Qirtas's full design (layout, sections, covers, photos, the printed issue) lives in **ISAL-EDT-01**, the Editorial Standards and Stylebook, kept by the Editor-in-Chief with the Design Editor, on this brand's base: editorial independence covers presentation, as in American student media. This book keeps only what the Society owns:
+Qirtas's full design (layout, sections, covers, photos, the printed issue) lives in **ISAL-EDT-01**, the Editorial Standards and Stylebook, kept by the Editor in Chief with the Design Editor, on this brand's base: editorial independence covers presentation, as in American student media. This book keeps only what the Society owns:
 
 - **The nameplate** is Kufam Bold, in the edition's language only («قرطاس» on Arabic pages); the paper's line ("Iraq's paper of news, letters, and art"), the volume and issue, and the date sit under a hairline, like a newspaper's dateline.
 - Qirtas's color is **clay**. Its pieces are set in **Scheherazade New**, the only place it is used; headlines, captions and the interface in Kufam.

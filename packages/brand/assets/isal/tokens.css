@@ -1,5 +1,5 @@
 /* Iraqi Society of Arts and Letters, ISAL-MED-02: design tokens. Generated from tokens.json (W3C Design Tokens) by packages/brand/scripts/tokens.ts; edit that file, not this one. */
-@import url('https://fonts.googleapis.com/css2?family=Kufam:wght@400;500;700&family=Scheherazade+New:wght@400;700&family=Ubuntu+Mono&family=Mrs+Saint+Delafield&family=Noto+Nastaliq+Urdu&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Kufam:wght@400;500;700&family=Scheherazade+New:wght@400;700&family=Ubuntu+Mono&family=Mrs+Saint+Delafield&family=Aref+Ruqaa&display=swap');
 :root, [data-theme="light"] {
   --lapis-5: #ebf3ff;
   --lapis-10: #d9e6ff;
@@ -171,7 +171,7 @@
   --font-read: "Scheherazade New", Kufam, serif;
   --font-mono: "Ubuntu Mono", ui-monospace, monospace;
   --font-sign-en: "Mrs Saint Delafield", cursive;
-  --font-sign-ar: "Noto Nastaliq Urdu", serif;
+  --font-sign-ar: "Aref Ruqaa", serif;
 }
 [data-theme="dark"] {
   --surface: #141a1d;

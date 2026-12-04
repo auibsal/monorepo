@@ -35,9 +35,9 @@
     monospace;
   --brand-font-signature:
     var(--font-mrs-saint, "Mrs Saint Delafield"),
-    var(--font-nastaliq, "Noto Nastaliq Urdu"), "Mrs Saint Delafield", cursive;
+    var(--font-ruqaa, "Aref Ruqaa"), "Mrs Saint Delafield", cursive;
   --brand-font-signature-ar:
-    var(--font-nastaliq, "Noto Nastaliq Urdu"), "Noto Nastaliq Urdu", serif;
+    var(--font-ruqaa, "Aref Ruqaa"), "Aref Ruqaa", serif;
   --type-display-xl-size: 120px;
   --type-display-xl-weight: 400;
   --type-display-xl-leading: 1.05;

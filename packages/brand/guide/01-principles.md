@@ -2,7 +2,7 @@
 
 ISAL-MED-02 Brand and Identity, Version 1, kept by the Director of Media; approved by the President on November 29, 2026, and adopted by the Board at its next meeting. For officers, committees, chapters, Qirtas's staff, the Company, Next Stop's crew, volunteers, partners and printers.
 
-**Use the files; never redraw.** **Start from the standard:** the guide adopts each standard it uses in full (USWDS and WCAG 2.2 AA for screens, the W3C Design Tokens format, Canada's Federal Identity Program for multilingual signs, Chicago and AP for writing, PDF/UA for documents, FOGRA39 for print, C2PA for photos, the DCMP Captioning Key); where this guide is silent, follow that standard, and where it is silent too, ask Media. **One language per piece.** **Check before it goes out.**
+**Use the files; never redraw.** **Start from the standard:** the guide adopts each standard it uses in full (USWDS and WCAG 2.2 AA for screens, the W3C Design Tokens format, Canada's Federal Identity Program for multilingual signs, Chicago and AP for writing, PDF/UA for documents, PSO Uncoated v3 (FOGRA52) for print, C2PA for photos, the DCMP Captioning Key); where this guide is silent, follow that standard, and where it is silent too, ask Media. **One language per piece.** **Check before it goes out.**
 
 ## The Society
 
@@ -13,9 +13,9 @@ The Iraqi Society of Arts and Letters publishes Qirtas, Iraq's paper of news, le
 | Qirtas | Iraq's paper of news, letters, and art | Editorial · clay |
 | The Company | The Society's theater | Artistic · crimson |
 | Next Stop | The Society's show, and its podcasts | Media · teal |
-| Events | Every event, open, by RSVP or private | Events · green |
+| Events | Every event, open, booked or private | Events · green |
 | The Typewriter Tour | The membership tradition | Membership · ochre |
-| Second Chapter | The partnerships tradition | Partnerships · plum |
+| Books for Good | The partnerships tradition | Partnerships · plum |
 | Chapters, the Board, governance, finance | The Society itself | lapis |
 
 ## The idea
@@ -39,6 +39,6 @@ What it should feel like: a well-read friend, warm, precise and never grand.
 | Sorani | کۆمەڵەی عێراقی بۆ هونەر و ئەدەب |
 | Badini | کۆمەلا عێراقی بۆ هونەر و ئەدەب |
 
-- The full name on first formal use; then "the Society." Never "the club"; "ISAL" only in codes (ISAL-MED-02).
+- The full name on first formal use; then "the Society." Never "the club"; "ISAL" only in codes (ISAL-MED-02) and chapter handles (@isalauib).
 - Online everywhere: @theiraqisal and theiraqisal.org.
-- Until registration: "Iraqi Society of Arts and Letters. Registration pending."; after: "A registered nonprofit organization in Iraq, No. [number]." © on print, ℗ on audio; ® only once the trademark is granted.
+- Once the registration file is in: "Registration pending."; after the certificate: "A nongovernmental organization registered in Iraq, No. <n>." © on the Society's works; ℗ on audio published by itself, never on video; ® only once the trademark is granted.

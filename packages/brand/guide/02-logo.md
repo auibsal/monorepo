@@ -1,6 +1,6 @@
 # The logo, chapters and partners
 
-The Bookmark and the name, in one color, drawn once and never altered. The Bookmark is a panel with a V-notch cut into its top: the tail of a ribbon bookmark («العلامة»). The name is four lines of Kufam Bold: the first line's top level with the Bookmark's top corners, the last baseline on its bottom edge, the gap equal to the notch's depth.
+The Bookmark and the name, in one color, drawn once and never altered. The Bookmark is a panel with a V-notch cut into its top: the tail of a ribbon bookmark («علامة الكتاب»). The name is four lines of Kufam Bold: the first line's top level with the Bookmark's top corners, the last baseline on its bottom edge, the gap equal to the notch's depth.
 
 ## The family
 
@@ -10,10 +10,10 @@ The Bookmark and the name, in one color, drawn once and never altered. The Bookm
 | Square spaces, stickers, merchandise | The stacked lockup (the Bookmark above the name at 70% of the name block's height, flush with the edge the name starts from) |
 | Avatars, favicons, app icons, very small sizes | The Bookmark alone |
 | Legal papers, certificates, charters | The seal, beside the horizontal lockup |
-| Permanent signs, banners and merchandise for two language communities | The multilingual lockup: English | Bookmark | Arabic in Baghdad and the south; Arabic | Bookmark | Kurdish in the Kurdistan Region |
+| Permanent signs, banners and merchandise | The multilingual lockup: English | Bookmark | Arabic in Baghdad and the south; Arabic | Bookmark | Kurdish in the Kurdistan Region |
 | A chapter's own pieces | Its chapter lockup |
 
-Removed from the first brand: the wordmarks alone and every one-line version.
+There is no wordmark alone and no one-line version.
 
 ## Colorways and grounds
 
@@ -21,7 +21,7 @@ Lapis (default, on white or paper: 10.7:1), ink (one-color print), white (on lap
 
 ## Placement
 
-Once per piece, at the reading start: top left in English, top right in Arabic, Sorani and Badini, in posts and photo posts too (at the panel's top start). Centered only on the video end card, avatars and icons, the loading screen, the seal, the multilingual sign, merchandise fronts, stickers, lecterns and backdrops, table covers and roll-ups, podcast covers, social banners and a carousel's closing slide; a step-and-repeat repeats it in a grid; a video watermark sits at the bottom end. Specimens of the logo itself are shown centered. Clear space one notch depth. Smallest: the Bookmark 16 px / 5 mm; the horizontal lockup 40 px / 45 mm; the stacked 25 mm; Hudhud 48 px / 15 mm.
+Once per piece, at the reading start: top left in English, top right in Arabic, Sorani and Badini, and only where nothing else names us: feed posts and stories carry none (the avatar and handle sign them). Centered only on the video end card, avatars and icons, the loading screen, the seal, the multilingual sign, merchandise fronts, stickers, lecterns and backdrops, table covers and roll-ups, podcast covers, social banners and a carousel's closing slide; a step-and-repeat repeats it in a grid; a video watermark sits at the bottom end. Specimens of the logo itself are shown centered. Clear space one notch depth. Smallest: the Bookmark 16 px / 5 mm; the horizontal lockup 40 px / 45 mm; the stacked 25 mm; Hudhud 48 px / 15 mm.
 
 ## Never
 
@@ -29,7 +29,7 @@ Stretch or squash it; recolor it or set it in a committee's color; put lapis or 
 
 ## The seal
 
-Round, like a stamp: the Bookmark at the center; the Arabic name on top with «· بغداد», the English name below in capitals with "· BAGHDAD", "20" and "27" at the sides for the year of founding; Kufam Bold. Only on legal papers, certificates and charters; the physical stamp is held by the Secretary; never on posts, merchandise or invitations.
+Round, like a stamp: the Bookmark set slightly low, with a heavier outer ring; the Arabic name on top with «· بغداد», the English name below in capitals with "· BAGHDAD", "20" and "27" at the sides for the year of founding; Kufam Bold. Only on legal papers, certificates and charters; the physical stamp is held by the Secretary; never on posts, merchandise or invitations.
 
 ## Chapters
 

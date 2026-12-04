@@ -385,11 +385,11 @@ export const renderIsalTokens = (root: DtcgNode) => {
     ),
     declaration(
       "brand-font-signature",
-      `var(--font-mrs-saint, "Mrs Saint Delafield"), var(--font-nastaliq, "Noto Nastaliq Urdu"), ${font("sign-en")}`
+      `var(--font-mrs-saint, "Mrs Saint Delafield"), var(--font-ruqaa, "Aref Ruqaa"), ${font("sign-en")}`
     ),
     declaration(
       "brand-font-signature-ar",
-      `var(--font-nastaliq, "Noto Nastaliq Urdu"), ${font("sign-ar")}`
+      `var(--font-ruqaa, "Aref Ruqaa"), ${font("sign-ar")}`
     ),
     ...take("typography.").flatMap(([path, value]) => {
       const style = value as TypographyValue;
@@ -424,7 +424,7 @@ export const renderIsalTokens = (root: DtcgNode) => {
 };
 
 const ISAL_FONTS =
-  "https://fonts.googleapis.com/css2?family=Kufam:wght@400;500;700&family=Scheherazade+New:wght@400;700&family=Ubuntu+Mono&family=Mrs+Saint+Delafield&family=Noto+Nastaliq+Urdu&display=swap";
+  "https://fonts.googleapis.com/css2?family=Kufam:wght@400;500;700&family=Scheherazade+New:wght@400;700&family=Ubuntu+Mono&family=Mrs+Saint+Delafield&family=Aref+Ruqaa&display=swap";
 
 /** packages/brand/assets/isal/tokens.css: documents, posts and the Design System's previews. */
 export const renderIsalBrandTokens = (root: DtcgNode) => {
