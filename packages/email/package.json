@@ -14,13 +14,13 @@
     "@t3-oss/env-nextjs": "^0.13.11",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "resend": "^6.41.0",
+    "resend": "^6.51.2",
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@types/node": "26.6.11",
-    "@types/react": "19.3.3",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
-    "typescript": "^7.0.2"
+    "typescript": "^7.1.2"
   }
 }
